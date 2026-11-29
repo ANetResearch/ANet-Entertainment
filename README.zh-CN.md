@@ -93,7 +93,7 @@ python tools/pipeline.py status                      # 已花费金额与 config
 | [`refs/`](refs) | 人物、场景、道具参考图与索引 |
 | [`lab/`](lab) | 实验，第一项即上面的工作流对比 |
 | [`tools/`](tools) | 生成、检查与剪辑流水线 |
-| [`kllm/`](kllm) | kLLM 样例清单、方案说明与对照页面生成器 |
+| [`kllm/`](kllm) | kLLM 对照页面生成器与 A05 系列配方 |
 | [`docs/`](docs) | 指南 |
 
 ## kLLM 样例
@@ -104,8 +104,9 @@ kLLM 是 ANet Research 研发的大模型推理引擎，以单个可执行程序
 |---|---|
 | 发布 [`kllm-samples`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/kllm-samples) | 既有测试报告中的样例，原样文件，含仅供对照的第三方输出 |
 | 发布 [`kllm-rc4-runs`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/kllm-rc4-runs) | 0.2.9-rc.4 开发构建的全部实测出片，随测试持续追加 |
-| [对照页面](https://anetresearch.github.io/ANet-Entertainment/kllm/) | 按系列与方案浏览，两到四个样例同步并排播放；内容已加密，需访问密钥 |
-| [`kllm/README.md`](kllm/README.md) | 样例的组织方式、清单字段与方案概览 |
+| 发布 [`kllm-rc4-full`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/kllm-rc4-full) | 0.2.9-rc.4 在单张 32 GB 显卡上经 ComfyUI 接口的全系列实测 |
+| [对照页面](https://anetresearch.github.io/ANet-Entertainment/kllm/) | 按方案以关键帧对照样例，并可同步播放；内容已加密，需访问密钥 |
+| [`kllm/README.md`](kllm/README.md) | 对照页面、发布与下载校验 |
 
 ## 本站使用
 

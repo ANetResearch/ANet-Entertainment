@@ -1,0 +1,1704 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>kLLM 样例对照</title>
+<style>
+:root {
+  --bg: #f6f6f4; --surface: #ffffff; --surface-2: #f0f1f3; --fg: #16181d; --muted: #5a606c; --line: #dadde3;
+  --accent: #c42a20; --accent-fg: #ffffff; --focus: #1f5fbf; --ok: #2f6f3e; --warn: #9a3412; --frame: #101216;
+  --shadow: 0 1px 2px rgba(16, 18, 24, .06), 0 2px 8px rgba(16, 18, 24, .05);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1115; --surface: #171a20; --surface-2: #1f232b; --fg: #eceef2; --muted: #9ca3af; --line: #2b3039;
+    --accent: #ef4135; --accent-fg: #ffffff; --focus: #7aa7ff; --ok: #6fbf80; --warn: #f0a36b; --frame: #07080a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1115; --surface: #171a20; --surface-2: #1f232b; --fg: #eceef2; --muted: #9ca3af; --line: #2b3039;
+  --accent: #ef4135; --accent-fg: #ffffff; --focus: #7aa7ff; --ok: #6fbf80; --warn: #f0a36b; --frame: #07080a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+}
+body.noscroll { overflow: hidden; }
+body.trayon { padding-bottom: 76px; }
+a { color: var(--focus); }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 16px; }
+header.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+header.top .wrap { display: flex; align-items: center; gap: 14px; min-height: 56px; flex-wrap: wrap; }
+.logo { height: 22px; width: auto; display: block; }
+.logo .k { fill: var(--fg); }
+.logo .llm { fill: #e93024; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand span { font-weight: 600; letter-spacing: .02em; }
+.spacer { flex: 1; }
+.btn {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px; cursor: pointer;
+  line-height: 1.4; white-space: nowrap; text-decoration: none; display: inline-block;
+}
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn.primary:hover { filter: brightness(1.05); }
+.btn.sm { padding: 3px 9px; font-size: 13px; }
+.btn[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn:disabled { opacity: .5; cursor: default; }
+.lnk { border: 0; background: none; padding: 0; color: var(--fg); cursor: pointer; text-align: left; font-weight: 600; }
+.lnk:hover { color: var(--focus); text-decoration: underline; }
+.hint { color: var(--muted); font-size: 13px; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+select, input[type="search"] {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 5px 8px; max-width: 100%;
+}
+/* lock */
+#lock { min-height: calc(100vh - 57px); display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+.lockcard {
+  width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 28px 24px; box-shadow: var(--shadow);
+}
+.lockcard h1 { font-size: 20px; margin: 0 0 6px; }
+.lockcard p { margin: 0 0 18px; color: var(--muted); }
+.lockcard label.f { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.lockcard input[type="password"] {
+  width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+}
+.lockcard .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.lockcard .chk { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.err { color: var(--warn); font-size: 14px; min-height: 1.6em; margin-top: 10px; }
+/* app frame */
+main.app { padding-bottom: 40px; }
+.lede { color: var(--muted); margin: 14px 0 0; font-size: 14px; }
+.dock {
+  position: sticky; top: 0; z-index: 30; margin: 8px -16px 0; padding: 0 16px;
+  background: var(--bg); background: color-mix(in srgb, var(--bg) 94%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+}
+.dock .in { display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 0 0 auto; max-width: 100%; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  border: 0; background: none; padding: 13px 12px 11px; cursor: pointer; color: var(--muted); font-weight: 600;
+  border-bottom: 2px solid transparent; white-space: nowrap; font-size: 15px;
+}
+.tab:hover { color: var(--fg); }
+.tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.qbox { flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 8px; justify-content: flex-end; font-size: 13px; padding: 6px 0; }
+.qbox .ttl { font-weight: 600; white-space: nowrap; }
+.qbox .st { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+.qbox .acts { display: flex; gap: 6px; flex: 0 0 auto; }
+.meter { height: 3px; margin: 0 -16px -1px; position: relative; }
+.meter > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s ease; }
+.dock.done .meter > i { background: var(--ok); }
+.cst { font-size: 12px; color: var(--ok); white-space: nowrap; }
+.cst:empty { display: none; }
+.view { padding-top: 18px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; box-shadow: var(--shadow); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.bar + .bar { margin-top: 10px; }
+.bar label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
+/* comparisons */
+.cmpgrid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
+.side {
+  position: sticky; top: calc(var(--dockh, 52px) + 12px); max-height: calc(100vh - var(--dockh, 52px) - 24px); overflow: auto;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
+}
+.side .sh { position: sticky; top: 0; z-index: 1; background: var(--surface); padding: 10px; border-bottom: 1px solid var(--line); }
+.side .sh input { width: 100%; }
+.cgrp { padding-bottom: 6px; }
+.cgrp h3 { margin: 0; padding: 10px 12px 4px; font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+.citem {
+  display: block; width: 100%; text-align: left; border: 0; border-left: 3px solid transparent; background: none;
+  padding: 6px 12px 6px 10px; cursor: pointer; font-size: 14px; line-height: 1.45;
+}
+.citem small { display: block; color: var(--muted); font-size: 12px; }
+.citem small .pend { color: var(--warn); }
+.citem:hover { background: var(--surface-2); }
+.citem[aria-current="true"] { background: var(--surface-2); border-left-color: var(--accent); font-weight: 600; }
+.citem[aria-current="true"] small { font-weight: 400; }
+.csel { display: none; width: 100%; padding: 8px 10px; margin-bottom: 12px; }
+.detail { min-width: 0; }
+.crumb { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.dhead h2 { font-size: 21px; margin: 4px 0 6px; line-height: 1.35; }
+.dhead p { margin: 2px 0; }
+.dhead .var { color: var(--muted); font-size: 14px; }
+.dhead .nt { color: var(--muted); font-size: 13px; border-left: 2px solid var(--line); padding-left: 8px; margin-top: 8px; }
+.dacts { display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; margin: 14px 0 0; }
+.badge { font-size: 12px; font-weight: 400; border: 1px solid var(--warn); color: var(--warn); border-radius: 999px; padding: 0 8px; line-height: 1.6; white-space: nowrap; vertical-align: middle; margin-left: 6px; }
+.matrix { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 2px 14px 4px; box-shadow: var(--shadow); }
+.mrow { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.mrow.mh { border-top: 0; padding: 8px 0 0; align-items: end; }
+.mlab { font-size: 13px; color: var(--muted); min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mlab b { color: var(--fg); font-size: 14px; line-height: 1.4; }
+.mlab .x { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; }
+.mlab .acts { margin-top: 4px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.mcells { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.matrix.pt .mcells { max-width: 760px; }
+.matrix.big .mcells.ls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.matrix.big .mrow.mh { display: none; }
+.matrix.big .fr[data-t]::after, .smstrip .fr[data-t]::after {
+  content: attr(data-t); position: absolute; left: 4px; bottom: 4px; font-size: 11px; line-height: 1.4; color: #fff;
+  background: rgba(0, 0, 0, .6); border-radius: 3px; padding: 0 5px;
+}
+.tk { border: 0; background: none; padding: 2px 0; font-size: 12px; color: var(--muted); cursor: zoom-in; font-variant-numeric: tabular-nums; text-align: center; }
+.tk:hover { color: var(--fg); }
+.fr {
+  display: block; width: 100%; padding: 0; border: 0; border-radius: 4px; background-color: var(--frame);
+  background-repeat: no-repeat; cursor: zoom-in; position: relative;
+}
+.fr:hover { box-shadow: 0 0 0 2px var(--accent); }
+.mpend { color: var(--muted); font-size: 13px; padding: 16px; border: 1px dashed var(--line); border-radius: 6px; text-align: center; }
+.sync { margin-top: 14px; }
+#seek { flex: 1 1 220px; min-width: 140px; accent-color: var(--accent); }
+.time { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; min-width: 104px; }
+.slots { display: grid; gap: 12px; margin-top: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.slots.n1 { grid-template-columns: minmax(0, 720px); }
+.slot { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface-2); display: flex; flex-direction: column; }
+.vwrap { background: #000; display: flex; align-items: center; justify-content: center; }
+.vwrap video { width: 100%; height: 100%; max-height: 70vh; display: block; background: #000; }
+.slot figcaption { padding: 8px 10px 10px; font-size: 13px; color: var(--muted); }
+.slot figcaption b { display: block; color: var(--fg); font-size: 14px; margin-bottom: 2px; }
+.slot .acts { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+.slot .vmsg { color: var(--warn); }
+/* browse */
+.filters { margin-top: 0; }
+#fq { min-width: 220px; flex: 1 1 220px; }
+.count { color: var(--muted); font-size: 13px; margin-left: auto; white-space: nowrap; }
+.series { margin-top: 22px; }
+.series > h2 { font-size: 18px; margin: 0 0 2px; }
+.series > p { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+details.grp { border-top: 1px solid var(--line); padding: 8px 0 6px; }
+details.grp > summary { cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+details.grp > summary::-webkit-details-marker { display: none; }
+details.grp > summary::before { content: "\25B8"; color: var(--muted); width: 1em; display: inline-block; transition: transform .15s; }
+details.grp[open] > summary::before { transform: rotate(90deg); }
+details.grp > summary .code { font-weight: 600; }
+details.grp > summary .desc { color: var(--muted); font-size: 14px; }
+details.grp > summary .cnt { color: var(--muted); font-size: 13px; margin-left: auto; }
+.sgrid { display: grid; gap: 12px; margin: 10px 0 6px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.sc { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; font-size: 13px; box-shadow: var(--shadow); }
+.sc.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.pst {
+  display: flex; justify-content: center; gap: 2px; aspect-ratio: 16 / 9; width: 100%; padding: 0; border: 0;
+  background: var(--frame); cursor: pointer; position: relative; overflow: hidden; color: #c9ced6; align-items: center;
+}
+.pst .pf { height: 100%; flex: 0 0 auto; background-repeat: no-repeat; background-color: var(--frame); }
+.pst .ticks { position: absolute; left: 8px; right: 8px; bottom: 6px; display: flex; gap: 3px; opacity: 0; transition: opacity .15s; }
+.pst:hover .ticks, .pst:focus-visible .ticks { opacity: 1; }
+.ticks i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .35); }
+.ticks i.on { background: #fff; }
+.pst .du { position: absolute; right: 6px; top: 6px; font-size: 11px; color: #fff; background: rgba(0, 0, 0, .6); border-radius: 4px; padding: 0 5px; line-height: 1.6; }
+.sb { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 1px; flex: 1; }
+.sb .t { font-size: 14px; line-height: 1.4; margin-bottom: 2px; }
+.sb .m { color: var(--muted); }
+.sb .nt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; }
+.sb .acts { margin-top: auto; padding-top: 7px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+/* table */
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); margin-top: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 6px 9px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; vertical-align: middle; }
+th { position: sticky; top: 0; background: var(--surface-2); font-weight: 600; cursor: pointer; user-select: none; }
+th.ns { cursor: default; }
+th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 10px; }
+th[aria-sort="descending"]::after { content: " \25BC"; font-size: 10px; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+td.w { white-space: normal; min-width: 220px; }
+tr.on td { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.th { display: block; height: 36px; border-radius: 3px; background-color: var(--frame); background-repeat: no-repeat; padding: 0; border: 0; cursor: pointer; }
+/* info */
+.info { display: grid; gap: 16px; max-width: 980px; }
+.info h2 { font-size: 17px; margin: 0 0 8px; }
+.info ol, .info ul { margin: 0; padding-left: 1.4em; }
+.info li { margin: 3px 0; }
+.legend { list-style: none; padding: 0 !important; display: grid; gap: 6px; }
+.legend b { margin-right: 6px; }
+.legend span { color: var(--muted); }
+/* tray */
+.tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -2px 12px rgba(0, 0, 0, .08); }
+.tray .wrap { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+.tray .ttl { font-weight: 600; white-space: nowrap; }
+.tray .n { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.tchips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1 1 300px; min-width: 0; }
+.tchip { display: inline-flex; align-items: center; gap: 4px; max-width: 280px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 4px 1px 10px; font-size: 12px; background: var(--surface-2); }
+.tchip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tchip button { border: 0; background: none; cursor: pointer; padding: 0 5px; font-size: 14px; line-height: 1.2; color: var(--muted); }
+.tchip button:hover { color: var(--fg); }
+/* overlays */
+.modal { position: fixed; inset: 0; z-index: 100; background: rgba(8, 9, 12, .985); color: #eceef2; display: flex; flex-direction: column; }
+.modal .mbar { display: flex; align-items: center; gap: 8px 12px; padding: 10px 16px; border-bottom: 1px solid rgba(255, 255, 255, .12); flex-wrap: wrap; }
+.modal .mbar b { font-size: 15px; min-width: 0; }
+.modal .mbar .k { color: #b8bec8; font-size: 14px; font-variant-numeric: tabular-nums; }
+.modal .btn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .2); color: #eceef2; }
+.modal .btn:hover { background: rgba(255, 255, 255, .16); }
+.modal .btn[aria-pressed="true"] { background: #eceef2; border-color: #eceef2; color: #111318; }
+.modal a { color: #9dbdff; }
+.lbgrid {
+  flex: 1; min-height: 0; display: grid; gap: 12px; padding: 12px 16px; align-content: center; align-content: safe center;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); overflow: auto;
+}
+.lbc { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.lbf { position: relative; background-color: #000; background-repeat: no-repeat; border-radius: 4px; overflow: hidden; max-width: 100%; }
+.lbf video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: transparent; }
+.lbf.busy::after {
+  content: "正在载入原始画面"; position: absolute; left: 8px; top: 8px; font-size: 12px; background: rgba(0, 0, 0, .7);
+  color: #fff; padding: 1px 8px; border-radius: 4px;
+}
+.lbc figcaption { font-size: 13px; color: #b8bec8; text-align: center; max-width: 100%; line-height: 1.45; }
+.lbc figcaption b { color: #fff; display: block; font-weight: 600; }
+.lbnav { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px 12px; flex-wrap: wrap; border-top: 1px solid rgba(255, 255, 255, .12); }
+.lbnav .note { flex: 1 0 100%; text-align: center; font-size: 12px; color: #8f96a1; margin: 2px 0 0; }
+.lbks { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.lbks .btn { font-variant-numeric: tabular-nums; }
+.smw { flex: 1; overflow: auto; padding: 16px; }
+.smin { max-width: 1100px; margin: 0 auto; display: grid; gap: 14px; }
+.smv { background: #000; border-radius: 6px; overflow: hidden; display: flex; justify-content: center; }
+.smv video { width: 100%; max-height: 62vh; display: block; background: #000; }
+.smstrip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.smstrip.pt { max-width: 720px; }
+.smstrip .fr { cursor: pointer; }
+.smstrip .fr:hover { box-shadow: 0 0 0 2px #eceef2; }
+.smmeta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 0; font-size: 14px; }
+.smmeta dt { color: #8f96a1; }
+.smmeta dd { margin: 0; color: #e3e6eb; }
+.smerr { color: #f0a36b; margin: 0; }
+footer.foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 18px 0 28px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .cmpgrid { grid-template-columns: minmax(0, 1fr); }
+  .side { display: none; }
+  .csel { display: block; }
+}
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  .lockcard { padding: 22px 18px; }
+  .tab { padding: 11px 9px 9px; font-size: 14px; }
+  .dock .in { gap: 0 12px; }
+  .qbox { flex: 1 1 100%; justify-content: flex-start; padding: 0 0 6px; }
+  .qbox .ttl { display: none; }
+  .qbox .st { white-space: normal; font-size: 12px; flex: 1 1 auto; }
+  .dhead h2 { font-size: 18px; }
+  .matrix { padding: 2px 10px 4px; }
+  .mrow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .mrow.mh { display: none; }
+  .mcells.ls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fr[data-t]::after {
+    content: attr(data-t); position: absolute; left: 3px; bottom: 3px; font-size: 10px; line-height: 1.4; color: #fff;
+    background: rgba(0, 0, 0, .6); border-radius: 3px; padding: 0 4px;
+  }
+  .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .slots.n1 { grid-template-columns: minmax(0, 1fr); }
+  .slot figcaption { padding: 7px 8px; font-size: 12px; }
+  #fq { min-width: 0; width: 100%; }
+  .bar label { flex: 1 1 auto; }
+  .count { margin-left: 0; }
+  .sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sb { padding: 6px 8px 8px; }
+  .sb .t { font-size: 13px; }
+  .sb .m2 { display: none; }
+  .tray .wrap { padding-top: 8px; padding-bottom: 8px; }
+  .tchips { flex-basis: 100%; order: 3; }
+  .modal .mbar { padding: 8px 12px; }
+  .lbgrid { padding: 10px; gap: 10px; }
+  .lbks { order: 3; flex: 1 0 100%; }
+  .lbnav .note { order: 4; }
+  .smw { padding: 12px; }
+  .smstrip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .smstrip.pt { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 459.63 100" role="img" aria-label="kLLM"><title>kLLM</title><path class="k" d="M17.63 0L57.63 0L51.64 34L11.64 34ZM74.11 20L114.11 20L112.34 30L102.34 30L101.64 34L61.64 34L62.34 30L72.34 30ZM10.58 40L90.58 40L88.82 50L78.82 50L77.93 55L7.93 55ZM6.88 61L86.88 61L85.29 70L95.29 70L94.23 76L54.23 76L55.29 70L45.29 70L44.23 76L4.23 76ZM3 83L43 83L40 100L0 100ZM63 83L103 83L100 100L60 100Z"/><path class="llm" d="M135.63 0L175.63 0L169.64 34L129.64 34ZM128.58 40L168.58 40L165.93 55L125.93 55ZM124.88 61L164.88 61L162.23 76L122.23 76ZM121 83L201 83L198 100L118 100ZM227.63 0L267.63 0L261.64 34L221.64 34ZM220.58 40L260.58 40L257.93 55L217.93 55ZM216.88 61L256.88 61L254.23 76L214.23 76ZM213 83L293 83L290 100L210 100ZM319.63 0L359.63 0L356.11 20L416.11 20L419.63 0L459.63 0L453.64 34L313.64 34ZM312.58 40L352.58 40L349.93 55L309.93 55ZM372.58 40L392.58 40L389.93 55L369.93 55ZM412.58 40L452.58 40L449.93 55L409.93 55ZM308.88 61L348.88 61L346.23 76L306.23 76ZM408.88 61L448.88 61L446.23 76L406.23 76ZM305 83L345 83L342 100L302 100ZM405 83L445 83L442 100L402 100Z"/></svg>
+    <span>样例对照</span>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn sm" id="forget" type="button" hidden>忘记密钥并锁定</button>
+</div></header>
+
+<section id="lock" aria-labelledby="lock-title">
+  <form class="lockcard" id="lockform" autocomplete="on">
+    <h1 id="lock-title">kLLM 样例对照</h1>
+    <p>本页内容已加密，输入访问密钥后在本浏览器内解密。</p>
+    <input type="text" name="username" value="kllm-samples" autocomplete="username" hidden>
+    <label class="f" for="key">访问密钥</label>
+    <input type="password" id="key" name="password" autocomplete="current-password" required spellcheck="false">
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="remember" checked> 在本浏览器记住密钥</label>
+      <button class="btn primary" id="unlock" type="submit">解锁</button>
+    </div>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+</section>
+
+<main class="app wrap" id="app" hidden>
+  <p class="lede" id="lede"></p>
+  <nav class="dock" id="dock" aria-label="页面导航">
+    <div class="in">
+      <div class="tabs" role="tablist" aria-label="视图">
+        <button class="tab" role="tab" id="tab-cmp" aria-controls="v-cmp" type="button">对比方案</button>
+        <button class="tab" role="tab" id="tab-browse" aria-controls="v-browse" type="button">浏览样例</button>
+        <button class="tab" role="tab" id="tab-data" aria-controls="v-data" type="button">全部数据</button>
+        <button class="tab" role="tab" id="tab-info" aria-controls="v-info" type="button">说明</button>
+      </div>
+      <div class="qbox" id="cache" aria-live="polite">
+        <span class="ttl">本地缓存</span>
+        <span class="st" id="qst">正在检查本机缓存</span>
+        <span class="acts">
+          <button class="btn sm" id="qtoggle" type="button" hidden>暂停</button>
+          <button class="btn sm" id="qclear" type="button" hidden>清除缓存</button>
+        </span>
+      </div>
+    </div>
+    <div class="meter" id="qbar" role="progressbar" aria-label="本地缓存进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+  </nav>
+
+  <section class="view" id="v-cmp" role="tabpanel" aria-labelledby="tab-cmp">
+    <div class="cmpgrid">
+      <aside class="side" aria-label="对比方案列表">
+        <div class="sh"><label class="sr" for="cq">搜索对比方案</label><input type="search" id="cq" placeholder="搜索对比方案"></div>
+        <div id="clist"></div>
+      </aside>
+      <div class="detail">
+        <label class="sr" for="csel">选择对比方案</label>
+        <select class="csel" id="csel"></select>
+        <div id="dbody"></div>
+        <section class="panel sync" id="sync" hidden aria-label="同步播放">
+          <div class="bar">
+            <button class="btn primary sm" id="play" type="button" disabled>播放</button>
+            <button class="btn sm" id="restart" type="button" disabled>从头</button>
+            <input type="range" id="seek" min="0" max="15" step="0.04" value="0" disabled aria-label="播放位置">
+            <span class="time" id="time">0.0 / 0.0 秒</span>
+            <label>速度 <select id="rate"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+            <label><input type="checkbox" id="loop"> 循环</label>
+            <button class="btn sm" id="syncx" type="button">收起</button>
+          </div>
+          <div class="slots" id="slots"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel filters" id="filters" hidden aria-label="筛选">
+    <div class="bar">
+      <div class="chips" id="serieschips" role="group" aria-label="系列"></div>
+    </div>
+    <div class="bar">
+      <label>分辨率 <select id="fres"><option value="all">全部</option></select></label>
+      <label>画幅 <select id="forient"><option value="all">全部</option><option value="landscape">横屏</option><option value="portrait">竖屏</option></select></label>
+      <label>样例集 <select id="fset"><option value="all">全部</option></select></label>
+      <label class="sr" for="fq">搜索</label>
+      <input type="search" id="fq" placeholder="搜索编号、标题或说明">
+      <span class="count" id="count"></span>
+    </div>
+  </section>
+
+  <section class="view" id="v-browse" role="tabpanel" aria-labelledby="tab-browse" hidden>
+    <p class="hint">将指针移到画面上可逐帧预览；点击画面查看视频与全部关键帧；选择“加入对比”后，可在底部栏一次对比最多 4 个样例。</p>
+    <div id="browse"></div>
+  </section>
+
+  <section class="view" id="v-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+    <p class="hint">点击表头排序；点击样例名称查看视频与关键帧。</p>
+    <div class="tw"><table id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="view" id="v-info" role="tabpanel" aria-labelledby="tab-info" hidden>
+    <div class="info">
+      <section class="panel">
+        <h2>使用方法</h2>
+        <ol>
+          <li>“对比方案”中每个方案只改变一个变量。左侧选择方案，右侧以关键帧矩阵并列显示各样例：每行一个样例，每列一个时刻。</li>
+          <li>点击任一画面进入逐帧对照：各样例在同一时刻的画面并列放大，可用左右方向键切换时刻；开启“原始画面”后显示视频在该时刻的原始分辨率画面。</li>
+          <li>“同步播放视频”同时播放本方案的全部视频，进度与拖动保持同步。</li>
+          <li>“浏览样例”按系列与编号列出全部样例；“全部数据”为可排序的明细表。两处均可加入对比，自选的样例在“对比方案”的“自选对比”中查看。</li>
+        </ol>
+      </section>
+      <section class="panel"><h2>术语与口径</h2><ul class="legend" id="legend"></ul></section>
+      <section class="panel"><h2>本地缓存</h2><p class="hint" id="qsub"></p></section>
+    </div>
+  </section>
+</main>
+
+<div class="tray" id="tray" hidden>
+  <div class="wrap">
+    <span class="ttl">自选对比</span>
+    <span class="n" id="trayn"></span>
+    <div class="tchips" id="traych"></div>
+    <button class="btn primary sm" id="traygo" type="button">对比所选</button>
+    <button class="btn sm" id="trayclr" type="button">清空</button>
+  </div>
+</div>
+
+<div class="modal" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbt">
+  <div class="mbar" id="lbbar">
+    <b id="lbt"></b><span class="k" id="lbk"></span><span class="spacer"></span>
+    <button class="btn sm" id="lbraw" type="button" aria-pressed="false">原始画面</button>
+    <button class="btn sm" id="lbx" type="button">关闭</button>
+  </div>
+  <div class="lbgrid" id="lbg"></div>
+  <div class="lbnav" id="lbnav">
+    <button class="btn sm" id="lbp" type="button">上一帧</button>
+    <div class="lbks" id="lbks" role="group" aria-label="关键帧时刻"></div>
+    <button class="btn sm" id="lbn" type="button">下一帧</button>
+    <p class="note" id="lbnote"></p>
+  </div>
+</div>
+
+<div class="modal" id="sm" hidden role="dialog" aria-modal="true" aria-labelledby="smt">
+  <div class="mbar">
+    <b id="smt"></b><span class="spacer"></span>
+    <button class="btn sm" id="smadd" type="button" aria-pressed="false">加入对比</button>
+    <a class="btn sm" id="smopen" href="#" target="_blank" rel="noopener">打开文件</a>
+    <button class="btn sm" id="smx" type="button">关闭</button>
+  </div>
+  <div class="smw"><div class="smin">
+    <div class="smv"><video id="smv" controls playsinline preload="metadata"></video></div>
+    <p class="smerr" id="smerr" hidden>视频暂时无法加载，可通过“打开文件”直接打开。</p>
+    <div class="smstrip" id="smstrip"></div>
+    <dl class="smmeta" id="smmeta"></dl>
+  </div></div>
+</div>
+
+<footer class="foot" id="foot" hidden><div class="wrap">
+  <p>视频为发布页面中的原样文件，未重新编码；关键帧是从视频中抽取的缩略画面。耗时与显存峰值为所列 GPU 上的实测值；画面质量只记录，不作评判。</p>
+</div></footer>
+
+<!--PAYLOAD-->
+<script>
+(function () {
+  "use strict";
+  var STORE = "kllm-samples-key";
+  var $ = function (id) { return document.getElementById(id); };
+  var S = null;
+
+  function store(op, v) {
+    try {
+      if (op === "get") return window.localStorage.getItem(STORE);
+      if (op === "set") window.localStorage.setItem(STORE, v);
+      if (op === "del") window.localStorage.removeItem(STORE);
+    } catch (e) { /* storage unavailable: the key is simply not remembered */ }
+    return null;
+  }
+  function b64(s) {
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function decrypt(pass) {
+    var box = JSON.parse($("payload").textContent);
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+      return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(box.salt), iterations: box.iter, hash: "SHA-256" },
+        base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    }).then(function (key) {
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(box.iv) }, key, b64(box.ct));
+    }).then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+  }
+
+  // ------------------------------------------------------------------ formatting
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function secs(s) {
+    if (s == null || isNaN(s)) return "—";
+    if (s < 60) return s.toFixed(1) + " 秒";
+    var r = Math.round(s), m = Math.floor(r / 60), x = r % 60;
+    if (m >= 60) return Math.floor(m / 60) + " 小时 " + (m % 60) + " 分";
+    return m + " 分 " + (x < 10 ? "0" : "") + x + " 秒";
+  }
+  function mb(b) { return b ? (b / 1e6).toFixed(1) + " MB" : "—"; }
+  function gib(g) { return g == null ? "—" : g.toFixed(1) + " GiB"; }
+  function orient(e) {
+    if (e.orientation === "portrait") return "竖屏";
+    if (e.orientation === "landscape") return "横屏";
+    return "—";
+  }
+  function res(e) { return e.width ? e.width + "×" + e.height : "—"; }
+  function dur(e) { return e.duration_s ? e.duration_s.toFixed(2) + " 秒" : "—"; }
+  function shortSide(e) { var s = e.width ? Math.min(e.width, e.height) : 0; return s === 1088 ? 1080 : s; }
+  function resLabel(s) { return !s ? "—" : s === 1440 ? "2K（1440p）" : s + "p"; }
+  function setTitle(id) { return (S.data.sets[id] || {}).title || id; }
+  function seriesTitle(id) { return (S.data.series[id] || {}).title || id; }
+  function natural(a, b) { return String(a).localeCompare(String(b), "zh-CN", { numeric: true }); }
+  function compLine(e) {
+    return e.series === "R" && /^原镜像/.test(e.group || "") ? "原镜像：平台原有 ComfyUI 镜像的输出" : "";
+  }
+  function extra(e) { return [e.note, compLine(e)].filter(function (x) { return x; }).join("；"); }
+
+  // ------------------------------------------------------------------ keyframes
+  // Each sample has one WebP strip (kf/<file stem>.webp): n frames side by side, taken at (i + 0.5) / n of the duration.
+  // A frame is shown as the strip in a box of one frame's aspect ratio, scaled to n times the box width and shifted.
+  function kf(file) { return S && S.data.keyframes && S.data.keyframes[file] || null; }
+  function kfUrl(file) {
+    var k = kf(file);
+    return k ? "kf/" + encodeURIComponent(file.replace(/\.mp4$/i, "")) + ".webp?v=" + encodeURIComponent(k.v) : "";
+  }
+  function kfPos(k, i) { return (k.n > 1 ? i / (k.n - 1) * 100 : 0).toFixed(4) + "% 0"; }
+  function kfStyle(file, i) {
+    var k = kf(file);
+    return "aspect-ratio:" + k.w + " / " + k.h + ";background-size:" + k.n * 100 + "% 100%;background-position:" + kfPos(k, i);
+  }
+  function kfAttrs(file, i, style) {
+    return ' data-kf="' + esc(kfUrl(file)) + '" style="' + kfStyle(file, i) + (style ? ";" + style : "") + '"';
+  }
+  var IO = null;
+  function kfShow(el) {
+    var u = el.getAttribute("data-kf");
+    if (u && !el.style.backgroundImage) el.style.backgroundImage = 'url("' + u + '")';
+  }
+  // Strips load when their element comes near the viewport.
+  function lazy(root) {
+    var els = root.querySelectorAll("[data-kf]");
+    if (!window.IntersectionObserver) { els.forEach(kfShow); return; }
+    if (!IO) IO = new IntersectionObserver(function (xs) {
+      xs.forEach(function (x) { if (x.isIntersecting) { IO.unobserve(x.target); kfShow(x.target); } });
+    }, { rootMargin: "600px 0px" });
+    els.forEach(function (el) { if (!el.style.backgroundImage) IO.observe(el); });
+  }
+  function unlazy(root) { if (IO) root.querySelectorAll("[data-kf]").forEach(function (el) { IO.unobserve(el); }); }
+
+  // ------------------------------------------------------------------ views and routing
+  var TABS = ["cmp", "browse", "data", "info"];
+  function dockH() { document.documentElement.style.setProperty("--dockh", $("dock").offsetHeight + "px"); }
+  function toViews() {
+    var y = $("lede").getBoundingClientRect().bottom + window.pageYOffset;
+    if (window.pageYOffset > y + 1) window.scrollTo(0, y);
+  }
+  function setTab(t) {
+    if (TABS.indexOf(t) < 0) t = "cmp";
+    var was = S.tab;
+    S.tab = t;
+    TABS.forEach(function (x) {
+      var b = $("tab-" + x);
+      b.setAttribute("aria-selected", x === t ? "true" : "false");
+      b.tabIndex = x === t ? 0 : -1;
+      $("v-" + x).hidden = x !== t;
+    });
+    $("filters").hidden = !(t === "browse" || t === "data");
+    if (t !== "cmp") syncClose();
+    if (t === "browse" && S.dirty.browse) renderBrowse();
+    if (t === "data" && S.dirty.data) renderTable();
+    if (t === "browse" || t === "data") $("v-" + t).insertBefore($("filters"), $("v-" + t).firstChild);
+    renderTray();
+    route();
+    if (was && was !== t) toViews();
+    dockH();
+  }
+  function route() {
+    var h;
+    if (S.tab === "cmp") h = S.ci >= 0 ? "#cmp=" + S.ci : "#sel=" + S.sel.map(encodeURIComponent).join(",");
+    else h = "#" + S.tab;
+    try { history.replaceState(null, "", h); } catch (e) { /* file: or sandboxed */ }
+  }
+  function parseRoute() {
+    var h = location.hash || "", m;
+    if ((m = /^#cmp=(\d+)/.exec(h))) return { tab: "cmp", ci: +m[1] };
+    if ((m = /^#(?:sel|c)=([^&]*)/.exec(h))) return { tab: "cmp", ci: -1, sel: m[1] ? m[1].split(",").map(decodeURIComponent) : [] };
+    if ((m = /^#(browse|data|info)$/.exec(h))) return { tab: m[1] };
+    return { tab: "cmp" };
+  }
+
+  // ------------------------------------------------------------------ comparison plans
+  function liveFiles(c) { return c.items.filter(function (it) { return it.file && S.byFile[it.file]; }).map(function (it) { return it.file; }); }
+  function firstLive() {
+    for (var i = 0; i < S.order.length; i++) if (liveFiles(S.data.comparisons[S.order[i]]).length >= 2) return S.order[i];
+    return S.order.length ? S.order[0] : -1;
+  }
+  function rowsOf(ci) {
+    if (ci < 0) return S.sel.map(function (f) { var e = S.byFile[f]; return { file: f, e: e, label: e.title }; });
+    var c = S.data.comparisons[ci];
+    return c.items.map(function (it) {
+      var e = it.file ? S.byFile[it.file] : null;
+      return { file: e ? it.file : null, e: e, label: it.label || (e ? e.title : "") };
+    });
+  }
+  function cmpSub(c) {
+    var n = liveFiles(c).length, all = c.items.length;
+    if (n === all) return esc(all + " 个样例");
+    return esc(n + " / " + all + " 个样例") + ' <span class="pend">' + (n ? "部分待出片" : "待出片") + "</span>";
+  }
+  function renderList() {
+    var q = $("cq").value.trim().toLowerCase(), out = [], opts = [];
+    if (S.sel.length) {
+      out.push('<div class="cgrp"><h3>自选</h3><button type="button" class="citem" data-ci="-1">自选对比<small>' +
+        S.sel.length + " 个样例</small></button></div>");
+      opts.push('<optgroup label="自选"><option value="-1">自选对比（' + S.sel.length + " 个样例）</option></optgroup>");
+    }
+    S.data.themes.forEach(function (th) {
+      var items = [], os = [];
+      S.data.comparisons.forEach(function (c, i) {
+        if (c.theme !== th) return;
+        var n = liveFiles(c).length;
+        os.push('<option value="' + i + '">' + esc(c.title) + (n < c.items.length ? (n ? "（部分待出片）" : "（待出片）") : "") + "</option>");
+        if (q && (c.title + " " + c.question + " " + c.variable).toLowerCase().indexOf(q) < 0) return;
+        items.push('<button type="button" class="citem" data-ci="' + i + '">' + esc(c.title) + "<small>" + cmpSub(c) + "</small></button>");
+      });
+      if (items.length) out.push('<div class="cgrp"><h3>' + esc(th) + "</h3>" + items.join("") + "</div>");
+      if (os.length) opts.push('<optgroup label="' + esc(th) + '">' + os.join("") + "</optgroup>");
+    });
+    $("clist").innerHTML = out.join("") || '<p class="hint" style="padding:12px">没有符合条件的对比方案。</p>';
+    $("csel").innerHTML = opts.join("");
+    markList();
+  }
+  function markList() {
+    $("clist").querySelectorAll("[data-ci]").forEach(function (b) {
+      if (+b.getAttribute("data-ci") === S.ci) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+    $("csel").value = String(S.ci);
+  }
+  function openCmp(i) {
+    if (i < 0 && !S.sel.length) i = firstLive();
+    S.ci = i;
+    syncClose();
+    renderDetail();
+    markList();
+    route();
+    sideReveal();
+    var files = rowsOf(i).filter(function (r) { return r.e; }).map(function (r) { return r.file; });
+    qPromote(files);
+  }
+  // Keeps the current plan visible in the side list (which scrolls on its own).
+  function sideReveal() {
+    var cur = $("clist").querySelector('[aria-current="true"]'), side = $("clist").parentNode;
+    if (!cur || !side.offsetParent) return;
+    var r = cur.getBoundingClientRect(), sr = side.getBoundingClientRect();
+    if (r.top < sr.top + 50 || r.bottom > sr.bottom) side.scrollTop += r.top - sr.top - 60;
+  }
+  function metaLine(e) { return [res(e), "耗时 " + secs(e.wall_s), e.gpu || ""].filter(function (x) { return x; }).join(" · "); }
+  function matrixHtml(rows) {
+    if (!rows.length) return '<div class="matrix"><p class="hint" style="padding:14px 0">尚未选择样例。在“浏览样例”或“全部数据”中选择“加入对比”。</p></div>';
+    var live = rows.filter(function (r) { return r.e; }), ref = null;
+    live.forEach(function (r) { if (!ref && kf(r.file)) ref = kf(r.file); });
+    var pt = live.length > 0 && live.every(function (r) { return r.e.orientation === "portrait"; });
+    var h = '<div class="matrix' + (pt ? " pt" : "") + (S.big ? " big" : "") + '">';
+    if (ref) {
+      h += '<div class="mrow mh"><div class="mlab">关键帧时刻</div><div class="mcells">';
+      for (var k = 0; k < ref.n; k++) h += '<button type="button" class="tk" data-k="' + k + '" title="并列放大此时刻">' + (k + 1) + " · " + ref.t[k].toFixed(1) + " 秒</button>";
+      h += "</div></div>";
+    }
+    rows.forEach(function (r) {
+      h += '<div class="mrow"><div class="mlab"><b>' + esc(r.label) + "</b>";
+      if (r.e) {
+        var x = extra(r.e);
+        h += "<span>" + esc(metaLine(r.e)) + "</span>" + (x ? '<span class="x" title="' + esc(x) + '">' + esc(x) + "</span>" : "") +
+          '<span class="acts"><button class="btn sm" type="button" data-open="' + esc(r.file) + '">播放</button>' +
+          (S.ci < 0 ? '<button class="btn sm" type="button" data-rmsel="' + esc(r.file) + '">移出</button>' : "") + cst(r.file) + "</span>";
+      }
+      h += "</div>";
+      var k2 = r.e ? kf(r.file) : null;
+      if (!r.e) h += '<div class="mpend">待出片</div>';
+      else if (!k2) h += '<div class="mpend">关键帧暂缺，可选择“播放”查看视频。</div>';
+      else {
+        h += '<div class="mcells' + (r.e.orientation === "portrait" ? "" : " ls") + '">';
+        for (var j = 0; j < k2.n; j++) {
+          h += '<button type="button" class="fr" data-k="' + j + '" data-t="' + k2.t[j].toFixed(1) + ' 秒" aria-label="' +
+            esc(r.label + "，第 " + (j + 1) + " 帧，" + k2.t[j].toFixed(1) + " 秒") + '"' + kfAttrs(r.file, j) + "></button>";
+        }
+        h += "</div>";
+      }
+      h += "</div>";
+    });
+    return h + "</div>";
+  }
+  function renderDetail() {
+    var box = $("dbody"), ci = S.ci, c = ci >= 0 ? S.data.comparisons[ci] : null, rows = rowsOf(ci);
+    var live = rows.filter(function (r) { return r.e && kf(r.file); }), playable = rows.filter(function (r) { return r.e; });
+    unlazy(box);
+    var h = '<div class="dhead">';
+    if (c) {
+      var p = S.order.indexOf(ci);
+      h += '<div class="crumb"><span>' + esc(c.theme) + "</span><span>·</span><span>第 " + (p + 1) + " / " + S.order.length + " 个方案</span>" +
+        '<span class="spacer"></span><button class="btn sm" type="button" data-nav="-1"' + (p <= 0 ? " disabled" : "") + ">上一个</button>" +
+        '<button class="btn sm" type="button" data-nav="1"' + (p >= S.order.length - 1 ? " disabled" : "") + ">下一个</button></div>" +
+        "<h2>" + esc(c.title) + (playable.length < rows.length ? '<span class="badge">' + (playable.length ? "部分待出片" : "待出片") + "</span>" : "") + "</h2>" +
+        '<p class="q">' + esc(c.question) + "</p>" +
+        '<p class="var">变量：' + esc(c.variable) + "</p>" + (c.note ? '<p class="nt">' + esc(c.note) + "</p>" : "");
+    } else {
+      h += '<div class="crumb"><span>自选</span></div><h2>自选对比</h2>' +
+        '<p class="q">从“浏览样例”或“全部数据”中加入的样例，最多 4 个。自选的样例条件不一定相同，比较时请留意各行的分辨率、时长与 GPU。</p>';
+    }
+    h += '<div class="dacts">' +
+      (live.length ? '<button class="btn primary sm" type="button" data-act="lb">逐帧对照</button>' : "") +
+      (playable.length ? '<button class="btn sm" type="button" data-act="sync" aria-controls="sync" aria-expanded="false">同步播放视频</button>' : "") +
+      (live.length ? '<button class="btn sm" type="button" data-act="big" aria-pressed="' + (S.big ? "true" : "false") + '" title="横屏样例每行显示 3 帧">大图</button>' : "") +
+      (ci < 0 && S.sel.length ? '<button class="btn sm" type="button" data-act="clrsel">清空自选</button>' : "") +
+      (live.length ? '<span class="hint">点击任一画面或时刻，按同一时刻放大对照。</span>' : "") + "</div></div>";
+    box.innerHTML = h + matrixHtml(rows);
+    lazy(box);
+  }
+  $("dbody").addEventListener("click", function (ev) {
+    var t = ev.target.closest("button");
+    if (!t || !S) return;
+    if (t.hasAttribute("data-k")) { openLb(+t.getAttribute("data-k")); return; }
+    if (t.hasAttribute("data-open")) { openSample(t.getAttribute("data-open")); return; }
+    if (t.hasAttribute("data-rmsel")) { toggleSel(t.getAttribute("data-rmsel")); return; }
+    if (t.hasAttribute("data-nav")) {
+      var p = S.order.indexOf(S.ci) + +t.getAttribute("data-nav");
+      if (p >= 0 && p < S.order.length) openCmp(S.order[p]);
+      return;
+    }
+    var act = t.getAttribute("data-act");
+    if (act === "lb") openLb(0);
+    else if (act === "sync") { if ($("sync").hidden) syncOpen(); else syncClose(); }
+    else if (act === "big") {
+      S.big = !S.big;
+      try { window.localStorage.setItem("kllm-samples-big", S.big ? "1" : "0"); } catch (e) { /* not remembered */ }
+      t.setAttribute("aria-pressed", S.big ? "true" : "false");
+      var mx = $("dbody").querySelector(".matrix");
+      if (mx) mx.classList.toggle("big", S.big);
+    }
+    else if (act === "clrsel") { S.sel = []; selChanged(); openCmp(firstLive()); }
+  });
+  $("clist").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-ci]");
+    if (b) openCmp(+b.getAttribute("data-ci"));
+  });
+  $("csel").addEventListener("change", function () { openCmp(+$("csel").value); });
+  var cqt = 0;
+  $("cq").addEventListener("input", function () { clearTimeout(cqt); cqt = setTimeout(renderList, 120); });
+
+  // ------------------------------------------------------------------ synchronized player
+  var C = { vids: [], timer: 0, playing: false, holding: false, dragging: false };
+
+  function master() {
+    var best = null;
+    C.vids.forEach(function (v) { if (!isNaN(v.duration) && (!best || v.duration > best.duration)) best = v; });
+    return best || C.vids[0];
+  }
+  function maxDur() { var m = master(); return m && !isNaN(m.duration) ? m.duration : 0; }
+  function setControls() {
+    var n = C.vids.length;
+    ["play", "restart", "seek"].forEach(function (id) { $(id).disabled = n === 0; });
+    $("play").textContent = C.playing ? "暂停" : "播放";
+    var d = maxDur();
+    $("seek").max = d ? d.toFixed(2) : "15";
+  }
+  function showTime() {
+    var m = master(), t = m ? m.currentTime : 0;
+    $("time").textContent = t.toFixed(1) + " / " + maxDur().toFixed(1) + " 秒";
+    if (!C.dragging) $("seek").value = t;
+  }
+  function seekAll(t) {
+    C.vids.forEach(function (v) {
+      var d = isNaN(v.duration) ? t : Math.max(0, v.duration - 0.04);
+      try { v.currentTime = Math.min(t, d); } catch (e) { /* not seekable yet */ }
+    });
+    showTime();
+  }
+  function playAll() {
+    var m = master();
+    if (m && !isNaN(m.duration) && m.currentTime >= m.duration - 0.05) seekAll(0);
+    C.playing = true; C.holding = false;
+    C.vids.forEach(function (v) {
+      if (!isNaN(v.duration) && v.currentTime >= v.duration - 0.05) return;
+      var p = v.play(); if (p && p.catch) p.catch(function () { });
+    });
+    setControls();
+  }
+  function pauseAll() {
+    C.playing = false; C.holding = false;
+    C.vids.forEach(function (v) { v.pause(); });
+    setControls();
+  }
+  function tick() {
+    if (!C.vids.length) return;
+    var m = master(), t = m.currentTime;
+    if (C.playing) {
+      var active = C.vids.filter(function (v) { return isNaN(v.duration) || t < v.duration - 0.05; });
+      var starving = active.some(function (v) { return v.readyState < 3; });
+      if (starving && !C.holding) {
+        C.holding = true; C.vids.forEach(function (v) { v.pause(); });
+      } else if (!starving && C.holding) {
+        C.holding = false;
+        active.forEach(function (v) { if (Math.abs(v.currentTime - t) > 0.05) v.currentTime = t; var p = v.play(); if (p && p.catch) p.catch(function () { }); });
+      } else if (!C.holding) {
+        active.forEach(function (v) {
+          if (v !== m && Math.abs(v.currentTime - t) > 0.2) v.currentTime = t;
+          if (v.paused && !v.ended) { var p = v.play(); if (p && p.catch) p.catch(function () { }); }
+        });
+      }
+      if (m.ended || (!isNaN(m.duration) && t >= m.duration - 0.05)) {
+        if ($("loop").checked) { seekAll(0); C.vids.forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () { }); }); }
+        else pauseAll();
+      }
+    }
+    showTime();
+  }
+  function audio(i) { C.vids.forEach(function (v, j) { v.muted = j !== i; }); }
+  function renderSlots() {
+    pauseAll();
+    C.vids.forEach(function (v) { v.removeAttribute("src"); v.load(); });
+    C.vids = [];
+    var box = $("slots");
+    box.innerHTML = "";
+    box.className = "slots" + (S && S.slots.length === 1 ? " n1" : "");
+    if (!S) { setControls(); showTime(); return; }
+    S.slots.forEach(function (r, i) {
+      var e = r.e, file = r.file;
+      var fig = document.createElement("figure");
+      fig.className = "slot";
+      var ar = e.width && e.height ? e.width + " / " + e.height : "16 / 9";
+      fig.innerHTML =
+        '<div class="vwrap" style="aspect-ratio:' + ar + '"><video playsinline preload="metadata"></video></div>' +
+        "<figcaption><b>" + esc(r.label) + "</b>" + esc(metaLine(e)) +
+        '<div class="vmsg" hidden>视频暂时无法加载，可通过“打开文件”直接打开。</div>' +
+        '<div class="acts"><label><input type="radio" name="aud" value="' + i + '"' + (i === 0 ? " checked" : "") + "> 声音</label>" +
+        '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">打开文件</a>' + cst(file) + "</div></figcaption>";
+      var v = fig.querySelector("video");
+      v.muted = i !== 0;
+      v.src = e.url;
+      v.addEventListener("loadedmetadata", function () { setControls(); showTime(); });
+      v.addEventListener("error", function () {
+        if (qEvictBroken(file, function () { v.src = e.url; v.load(); })) return;
+        fig.querySelector(".vmsg").hidden = false;
+      });
+      v.addEventListener("click", function () { C.playing ? pauseAll() : playAll(); });
+      C.vids.push(v);
+      box.appendChild(fig);
+    });
+    box.querySelectorAll("input[name=aud]").forEach(function (r) { r.addEventListener("change", function () { audio(+r.value); }); });
+    var rate = +$("rate").value;
+    C.vids.forEach(function (v) { v.playbackRate = rate; v.defaultPlaybackRate = rate; });
+    setControls(); showTime();
+  }
+  function syncBtn(open) {
+    var b = $("dbody").querySelector('[data-act="sync"]');
+    if (b) { b.setAttribute("aria-expanded", open ? "true" : "false"); b.textContent = open ? "收起播放器" : "同步播放视频"; }
+  }
+  function syncOpen() {
+    S.slots = rowsOf(S.ci).filter(function (r) { return r.e; }).slice(0, 4);
+    $("sync").hidden = false;
+    renderSlots();
+    syncBtn(true);
+    qPromote(S.slots.map(function (r) { return r.file; }));
+    $("sync").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function syncClose() {
+    if (!S || $("sync").hidden) return;
+    S.slots = [];
+    renderSlots();
+    $("sync").hidden = true;
+    syncBtn(false);
+  }
+  $("play").addEventListener("click", function () { C.playing ? pauseAll() : playAll(); });
+  $("restart").addEventListener("click", function () { seekAll(0); });
+  $("seek").addEventListener("input", function () { C.dragging = true; seekAll(+$("seek").value); });
+  $("seek").addEventListener("change", function () { C.dragging = false; seekAll(+$("seek").value); });
+  $("rate").addEventListener("change", function () {
+    var r = +$("rate").value; C.vids.forEach(function (v) { v.playbackRate = r; v.defaultPlaybackRate = r; });
+  });
+  $("syncx").addEventListener("click", syncClose);
+
+  // ------------------------------------------------------------------ overlays
+  var MOD = null, RET = null;
+  function modalOpen(id) {
+    if (MOD && MOD !== id) modalClose();
+    RET = document.activeElement;
+    MOD = id;
+    $(id).hidden = false;
+    document.body.classList.add("noscroll");
+    var x = $(id === "lb" ? "lbx" : "smx");
+    setTimeout(function () { x.focus(); }, 0);
+  }
+  function modalClose() {
+    if (!MOD) return;
+    var id = MOD;
+    MOD = null;
+    $(id).hidden = true;
+    document.body.classList.remove("noscroll");
+    if (id === "lb") lbRaw(false);
+    if (id === "sm") { var v = $("smv"); v.pause(); v.removeAttribute("src"); v.load(); }
+    if (RET && RET.focus && document.contains(RET)) RET.focus();
+    RET = null;
+  }
+  document.addEventListener("keydown", function (ev) {
+    if (!MOD) return;
+    if (ev.key === "Escape") { ev.preventDefault(); modalClose(); return; }
+    if (ev.key === "Tab") {
+      var f = Array.prototype.filter.call($(MOD).querySelectorAll("button, a[href], video[controls], input"), function (el) {
+        return !el.disabled && el.offsetParent !== null;
+      });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (ev.shiftKey && (document.activeElement === first || !$(MOD).contains(document.activeElement))) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && (document.activeElement === last || !$(MOD).contains(document.activeElement))) { ev.preventDefault(); first.focus(); }
+      return;
+    }
+    if (MOD !== "lb") return;
+    if (ev.key === "ArrowLeft") { ev.preventDefault(); lbGo(LB.k - 1); }
+    else if (ev.key === "ArrowRight") { ev.preventDefault(); lbGo(LB.k + 1); }
+    else if (/^[1-9]$/.test(ev.key) && +ev.key <= LB.n) lbGo(+ev.key - 1);
+  });
+
+  // Frame-by-frame view: the samples of the current comparison at one key time, side by side and as large as fits.
+  var LB = { rows: [], k: 0, n: 6, raw: false };
+  function openLb(k) {
+    var rows = rowsOf(S.ci).filter(function (r) { return r.e && kf(r.file); });
+    if (!rows.length) return;
+    pauseAll();
+    LB.rows = rows; LB.n = kf(rows[0].file).n; LB.k = Math.max(0, Math.min(k || 0, LB.n - 1)); LB.raw = false;
+    var c = S.ci >= 0 ? S.data.comparisons[S.ci] : null;
+    $("lbt").textContent = c ? c.title : "自选对比";
+    $("lbg").innerHTML = rows.map(function (r) {
+      var k2 = kf(r.file), ratio = (k2.w / k2.h).toFixed(5);
+      return '<figure class="lbc"><div class="lbf"' + kfAttrs(r.file, 0, "width:min(100%, calc(var(--fh, 360px) * " + ratio + "))") + "></div>" +
+        "<figcaption><b>" + esc(r.label) + "</b>" + esc(metaLine(r.e)) + "</figcaption></figure>";
+    }).join("");
+    $("lbg").querySelectorAll("[data-kf]").forEach(kfShow);
+    var ref = kf(rows[0].file), ks = [];
+    for (var i = 0; i < LB.n; i++) ks.push('<button class="btn sm" type="button" data-k="' + i + '" aria-pressed="false">' + (i + 1) + " · " + ref.t[i].toFixed(1) + " 秒</button>");
+    $("lbks").innerHTML = ks.join("");
+    $("lbraw").setAttribute("aria-pressed", "false");
+    modalOpen("lb");
+    lbLayout();
+    lbGo(LB.k);
+  }
+  function lbLayout() {
+    if (MOD !== "lb") return;
+    var n = LB.rows.length, W = window.innerWidth, H = window.innerHeight;
+    var pt = LB.rows.every(function (r) { return r.e.orientation === "portrait"; });
+    var cols = W < 700 ? (pt ? Math.min(n, 2) : 1) : pt ? Math.min(n, 4) : n <= 3 ? n : n === 4 ? 2 : 3;
+    var rows = Math.ceil(n / cols);
+    var cap = W < 700 ? 66 : 46;
+    var chrome = $("lbbar").offsetHeight + $("lbnav").offsetHeight + 24 + rows * cap + (rows - 1) * 12;
+    $("lbg").style.setProperty("--cols", cols);
+    $("lbg").style.setProperty("--fh", Math.max(110, Math.floor((H - chrome) / rows)) + "px");
+  }
+  function lbGo(k) {
+    if (k < 0 || k >= LB.n) return;
+    LB.k = k;
+    var ref = kf(LB.rows[0].file);
+    $("lbk").textContent = "关键帧 " + (k + 1) + " / " + LB.n + " · " + ref.t[k].toFixed(1) + " 秒";
+    var cells = $("lbg").querySelectorAll(".lbf");
+    LB.rows.forEach(function (r, i) {
+      var k2 = kf(r.file), j = Math.min(k, k2.n - 1), cell = cells[i];
+      cell.style.backgroundPosition = kfPos(k2, j);
+      var v = cell.querySelector("video");
+      if (v) lbSeek(v, k2.t[j], cell);
+    });
+    $("lbks").querySelectorAll("[data-k]").forEach(function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-k") === k ? "true" : "false"); });
+    $("lbp").disabled = k === 0;
+    $("lbn").disabled = k === LB.n - 1;
+    $("lbnote").textContent = LB.raw
+      ? "原始画面为视频在该时刻的画面，按视频原始分辨率显示；首次载入需要下载视频，已缓存的视频直接从本机读取。"
+      : "关键帧为缩略画面（长边 480 像素），用于快速对照构图与动作；比较清晰度请开启“原始画面”。";
+  }
+  function lbSeek(v, t, cell) {
+    if (v.readyState < 1) { v.setAttribute("data-t", t); return; }
+    cell.classList.add("busy");
+    try { v.currentTime = Math.min(t, Math.max(0, (v.duration || t) - 0.04)); } catch (e) { /* not seekable yet */ }
+  }
+  function lbRaw(on) {
+    LB.raw = on;
+    $("lbraw").setAttribute("aria-pressed", on ? "true" : "false");
+    var cells = $("lbg").querySelectorAll(".lbf");
+    LB.rows.forEach(function (r, i) {
+      var cell = cells[i];
+      if (!cell) return;
+      var v = cell.querySelector("video");
+      if (on && !v) {
+        v = document.createElement("video");
+        v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto";
+        v.addEventListener("loadedmetadata", function () { lbSeek(v, +(v.getAttribute("data-t") || 0), cell); });
+        v.addEventListener("seeked", function () { cell.classList.remove("busy"); });
+        v.addEventListener("error", function () {
+          if (qEvictBroken(r.file, function () { v.src = r.e.url; v.load(); })) return;
+          cell.classList.remove("busy");
+        });
+        var k2 = kf(r.file);
+        v.setAttribute("data-t", k2.t[Math.min(LB.k, k2.n - 1)]);
+        cell.classList.add("busy");
+        v.src = r.e.url;
+        cell.appendChild(v);
+      } else if (!on && v) {
+        v.removeAttribute("src"); v.load(); v.parentNode.removeChild(v);
+        cell.classList.remove("busy");
+      }
+    });
+    if (on) qPromote(LB.rows.map(function (r) { return r.file; }));
+    if (MOD === "lb") lbGo(LB.k);
+  }
+  $("lbx").addEventListener("click", modalClose);
+  $("lbp").addEventListener("click", function () { lbGo(LB.k - 1); });
+  $("lbn").addEventListener("click", function () { lbGo(LB.k + 1); });
+  $("lbks").addEventListener("click", function (ev) { var b = ev.target.closest("[data-k]"); if (b) lbGo(+b.getAttribute("data-k")); });
+  $("lbraw").addEventListener("click", function () { lbRaw(!LB.raw); });
+  window.addEventListener("resize", function () { lbLayout(); dockH(); });
+
+  // Sample view: the video, its key frames (click to jump there) and its record.
+  var SMF = null;
+  function openSample(file) {
+    var e = S.byFile[file];
+    if (!e) return;
+    pauseAll();
+    SMF = file;
+    $("smt").textContent = e.title;
+    $("smopen").href = e.url;
+    $("smerr").hidden = true;
+    var v = $("smv");
+    v.style.aspectRatio = e.width && e.height ? e.width + " / " + e.height : "16 / 9";
+    v.src = e.url;
+    var k = kf(file), st = $("smstrip");
+    st.className = "smstrip" + (e.orientation === "portrait" ? " pt" : "");
+    st.innerHTML = k ? Array.apply(null, Array(k.n)).map(function (_, j) {
+      return '<button type="button" class="fr" data-t="' + k.t[j].toFixed(1) + ' 秒" data-s="' + k.t[j] + '" aria-label="跳到 ' + k.t[j].toFixed(1) + ' 秒"' + kfAttrs(file, j) + "></button>";
+    }).join("") : "";
+    st.querySelectorAll("[data-kf]").forEach(kfShow);
+    var M = [
+      ["系列", seriesTitle(e.series)], ["编号或分组", e.group || "—"], ["样例集", setTitle(e.set)], ["引擎", e.engine || "—"],
+      ["GPU", e.gpu || "—"], ["分辨率", res(e) + " · " + orient(e)], ["时长", dur(e)], ["大小", mb(e.bytes)],
+      ["耗时", secs(e.wall_s)], ["显存峰值", gib(e.gpu_peak_gib)], ["种子", e.seed == null ? "—" : e.seed]
+    ];
+    if (e.note) M.push(["说明", e.note]);
+    if (compLine(e)) M.push(["来源", compLine(e)]);
+    $("smmeta").innerHTML = M.map(function (x) { return "<dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("");
+    smMark();
+    modalOpen("sm");
+    qPromote([file]);
+  }
+  function smMark() {
+    var on = SMF && S.sel.indexOf(SMF) >= 0;
+    $("smadd").setAttribute("aria-pressed", on ? "true" : "false");
+    $("smadd").textContent = on ? "已加入对比" : "加入对比";
+  }
+  $("smv").addEventListener("error", function () {
+    var f = SMF, v = $("smv");
+    if (MOD !== "sm" || !f) return;
+    if (qEvictBroken(f, function () { v.src = S.byFile[f].url; v.load(); })) return;
+    $("smerr").hidden = false;
+  });
+  $("smstrip").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-s]");
+    if (!b) return;
+    var v = $("smv");
+    try { v.currentTime = +b.getAttribute("data-s"); } catch (e) { /* not seekable yet */ }
+  });
+  $("smadd").addEventListener("click", function () { if (SMF) toggleSel(SMF); });
+  $("smx").addEventListener("click", modalClose);
+
+  // ------------------------------------------------------------------ selection
+  function toggleSel(file) {
+    var i = S.sel.indexOf(file);
+    if (i >= 0) S.sel.splice(i, 1);
+    else {
+      if (S.sel.length >= 4) S.sel.shift();
+      S.sel.push(file);
+    }
+    selChanged();
+  }
+  function selChanged() {
+    markOn(); renderTray(); smMark(); renderList();
+    if (S.tab === "cmp" && S.ci < 0) { if (S.sel.length) { syncClose(); renderDetail(); route(); } else openCmp(firstLive()); }
+  }
+  function renderTray() {
+    var show = S.sel.length > 0 && (S.tab === "browse" || S.tab === "data");
+    $("tray").hidden = !show;
+    document.body.classList.toggle("trayon", show);
+    if (!show) return;
+    $("trayn").textContent = "已选 " + S.sel.length + " / 4";
+    $("traych").innerHTML = S.sel.map(function (f) {
+      var e = S.byFile[f];
+      return '<span class="tchip"><span title="' + esc(e.title) + '">' + esc(e.title) + '</span><button type="button" data-rmsel="' +
+        esc(f) + '" aria-label="移出 ' + esc(e.title) + '">×</button></span>';
+    }).join("");
+  }
+  function markOn() {
+    document.querySelectorAll("[data-add]").forEach(function (b) {
+      var on = S.sel.indexOf(b.getAttribute("data-add")) >= 0;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "已加入对比" : "加入对比";
+      var host = b.closest(".sc, tr");
+      if (host) host.classList.toggle("on", on);
+    });
+  }
+  $("traych").addEventListener("click", function (ev) { var b = ev.target.closest("[data-rmsel]"); if (b) toggleSel(b.getAttribute("data-rmsel")); });
+  $("traygo").addEventListener("click", function () { setTab("cmp"); openCmp(-1); });
+  $("trayclr").addEventListener("click", function () { S.sel = []; selChanged(); });
+
+  // ------------------------------------------------------------------ browse and table
+  function filtered() {
+    var f = S.f, q = f.q.trim().toLowerCase();
+    return S.data.entries.filter(function (e) {
+      if (f.series !== "all" && e.series !== f.series) return false;
+      if (f.set !== "all" && e.set !== f.set) return false;
+      if (f.orient !== "all" && e.orientation !== f.orient) return false;
+      if (f.res !== "all" && String(shortSide(e)) !== f.res) return false;
+      if (q) {
+        var hay = [e.code, e.group, e.title, e.note, e.engine, e.gpu, setTitle(e.set), e.file].join(" ").toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+  function setRank(id) { var i = S.data.set_order.indexOf(id); return i < 0 ? 99 : i; }
+  var MID = 2;
+  function posterHtml(e) {
+    var k = kf(e.file);
+    if (!k) return '<span class="hint" style="color:#9ca3af">关键帧暂缺</span>';
+    if (e.orientation === "portrait") {
+      return [1, 3, 5].map(function (j) { return '<span class="pf"' + kfAttrs(e.file, Math.min(j, k.n - 1)) + "></span>"; }).join("");
+    }
+    var ticks = "";
+    for (var j = 0; j < k.n; j++) ticks += "<i" + (j === MID ? ' class="on"' : "") + "></i>";
+    return '<span class="pf" data-scrub="1"' + kfAttrs(e.file, Math.min(MID, k.n - 1)) + '></span><span class="ticks">' + ticks + "</span>";
+  }
+  function cardHtml(e) {
+    return '<article class="sc"><button type="button" class="pst" data-open="' + esc(e.file) + '" aria-label="查看 ' + esc(e.title) + '">' +
+      posterHtml(e) + (e.duration_s ? '<span class="du">' + Math.round(e.duration_s) + " 秒</span>" : "") + "</button>" +
+      '<div class="sb"><button type="button" class="lnk t" data-open="' + esc(e.file) + '">' + esc(e.title) + "</button>" +
+      '<div class="m">' + esc(resLabel(shortSide(e)) + " " + orient(e) + " · 耗时 " + secs(e.wall_s)) + "</div>" +
+      '<div class="m m2">' + esc((e.gpu || "—") + " · " + setTitle(e.set)) + "</div>" +
+      (e.note ? '<div class="m nt m2" title="' + esc(e.note) + '">' + esc(e.note) + "</div>" : "") +
+      '<div class="acts"><button class="btn sm" type="button" data-add="' + esc(e.file) + '" aria-pressed="false">加入对比</button>' +
+      cst(e.file) + "</div></div></article>";
+  }
+  function renderBrowse() {
+    S.dirty.browse = false;
+    var list = filtered();
+    $("count").textContent = "共 " + list.length + " 个样例";
+    var out = [];
+    S.data.series_order.forEach(function (sid) {
+      var xs = list.filter(function (e) { return e.series === sid; });
+      if (!xs.length) return;
+      var groups = {}, order = [];
+      xs.forEach(function (e) { var g = e.group || "其他"; if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(e); });
+      if ("ABH".indexOf(sid) >= 0) order.sort(natural);
+      var ser = S.data.series[sid] || {};
+      out.push('<section class="series"><h2>' + esc(ser.title || sid) + "</h2><p>" + esc(ser.description || "") + "</p>");
+      order.forEach(function (g) {
+        var ys = groups[g].slice().sort(function (a, b) { return setRank(a.set) - setRank(b.set) || natural(a.title, b.title); });
+        var sch = S.data.schemes[g];
+        out.push('<details class="grp" open><summary><span class="code">' + esc(g) + "</span>" +
+          (sch ? '<span class="desc">' + esc(sch.description) + "</span>" : "") +
+          '<span class="cnt">' + ys.length + " 个</span></summary><div class=\"sgrid\">" + ys.map(cardHtml).join("") + "</div></details>");
+      });
+      out.push("</section>");
+    });
+    unlazy($("browse"));
+    $("browse").innerHTML = out.join("") || '<p class="hint" style="margin-top:16px">没有符合筛选条件的样例。</p>';
+    lazy($("browse"));
+    markOn();
+  }
+  function scrubTo(pst, j) {
+    var pf = pst.querySelector("[data-scrub]");
+    if (!pf || !S) return;
+    var file = pst.getAttribute("data-open"), k = kf(file);
+    if (!k) return;
+    j = Math.max(0, Math.min(k.n - 1, j));
+    pf.style.backgroundPosition = kfPos(k, j);
+    pst.querySelectorAll(".ticks i").forEach(function (t, i) { t.className = i === j ? "on" : ""; });
+  }
+  $("browse").addEventListener("pointermove", function (ev) {
+    if (ev.pointerType && ev.pointerType !== "mouse" && ev.pointerType !== "pen") return;
+    var pst = ev.target.closest(".pst");
+    if (!pst) return;
+    var k = kf(pst.getAttribute("data-open")), r = pst.getBoundingClientRect();
+    if (k) scrubTo(pst, Math.floor((ev.clientX - r.left) / r.width * k.n));
+  });
+  $("browse").addEventListener("pointerleave", function (ev) {
+    if (ev.target.classList && ev.target.classList.contains("pst")) scrubTo(ev.target, MID);
+  }, true);
+  function onListClick(ev) {
+    var b = ev.target.closest("[data-add], [data-open]");
+    if (!b || !S) return;
+    if (b.hasAttribute("data-add")) toggleSel(b.getAttribute("data-add"));
+    else openSample(b.getAttribute("data-open"));
+  }
+  $("browse").addEventListener("click", onListClick);
+  $("tbl").addEventListener("click", onListClick);
+
+  var COLS = [
+    ["画面", null, null, "th"],
+    ["样例", function (e) { return e.title; }, function (e) { return e.title; }, "w"],
+    ["系列", function (e) { return seriesTitle(e.series); }, function (e) { return S.data.series_order.indexOf(e.series); }],
+    ["编号或分组", function (e) { return e.group || "—"; }, function (e) { return e.group || ""; }],
+    ["画幅", orient, function (e) { return e.orientation || ""; }],
+    ["分辨率", res, function (e) { return (e.width || 0) * (e.height || 0); }, "n"],
+    ["时长", dur, function (e) { return e.duration_s || 0; }, "n"],
+    ["耗时", function (e) { return secs(e.wall_s); }, function (e) { return e.wall_s == null ? -1 : e.wall_s; }, "n"],
+    ["显存峰值", function (e) { return gib(e.gpu_peak_gib); }, function (e) { return e.gpu_peak_gib == null ? -1 : e.gpu_peak_gib; }, "n"],
+    ["GPU", function (e) { return e.gpu || "—"; }, function (e) { return e.gpu || ""; }],
+    ["种子", function (e) { return e.seed == null ? "—" : e.seed; }, function (e) { return e.seed == null ? -1 : e.seed; }, "n"],
+    ["大小", function (e) { return mb(e.bytes); }, function (e) { return e.bytes || 0; }, "n"],
+    ["样例集", function (e) { return setTitle(e.set); }, function (e) { return setRank(e.set); }],
+    ["本机", function (e) { return Q.done[e.file] ? "已缓存" : ""; }, function (e) { return Q.done[e.file] ? 1 : 0; }, "q"],
+    ["", null, null, "add"]
+  ];
+  function renderTable() {
+    S.dirty.data = false;
+    var list = filtered();
+    $("count").textContent = "共 " + list.length + " 个样例";
+    var head = $("tbl").tHead.rows[0];
+    if (!head.cells.length) {
+      COLS.forEach(function (c, i) {
+        var th = document.createElement("th");
+        th.textContent = c[0];
+        th.scope = "col";
+        if (c[2]) th.addEventListener("click", function () {
+          S.sort = { i: i, dir: S.sort.i === i ? -S.sort.dir : 1 };
+          renderTable();
+        });
+        else th.className = "ns";
+        head.appendChild(th);
+      });
+    }
+    Array.prototype.forEach.call(head.cells, function (th, i) {
+      th.removeAttribute("aria-sort");
+      if (S.sort.i === i) th.setAttribute("aria-sort", S.sort.dir > 0 ? "ascending" : "descending");
+    });
+    var rows = list.slice();
+    if (S.sort.i != null) {
+      var key = COLS[S.sort.i][2], dir = S.sort.dir;
+      rows.sort(function (a, b) {
+        var x = key(a), y = key(b);
+        return (typeof x === "number" && typeof y === "number" ? x - y : natural(x, y)) * dir;
+      });
+    } else {
+      rows.sort(function (a, b) {
+        return S.data.series_order.indexOf(a.series) - S.data.series_order.indexOf(b.series) ||
+          natural(a.group, b.group) || setRank(a.set) - setRank(b.set) || natural(a.title, b.title);
+      });
+    }
+    var body = $("tbl").tBodies[0];
+    unlazy(body);
+    body.innerHTML = rows.map(function (e) {
+      return "<tr>" + COLS.map(function (c) {
+        if (c[3] === "th") {
+          return kf(e.file) ? '<td><button type="button" class="th" data-open="' + esc(e.file) + '" aria-label="查看 ' + esc(e.title) + '"' +
+            kfAttrs(e.file, MID) + "></button></td>" : "<td></td>";
+        }
+        if (c[3] === "add") return '<td><button class="btn sm" type="button" data-add="' + esc(e.file) + '" aria-pressed="false">加入对比</button></td>';
+        if (c[3] === "q") return "<td>" + cst(e.file) + "</td>";
+        if (c[3] === "w") return '<td class="w"><button type="button" class="lnk" data-open="' + esc(e.file) + '">' + esc(e.title) + "</button></td>";
+        return '<td class="' + (c[3] || "") + '">' + esc(c[1](e)) + "</td>";
+      }).join("") + "</tr>";
+    }).join("");
+    lazy(body);
+    markOn();
+  }
+  function refilter() {
+    S.dirty.browse = S.dirty.data = true;
+    if (S.tab === "browse") renderBrowse();
+    if (S.tab === "data") renderTable();
+  }
+
+  // ------------------------------------------------------------------ info
+  function renderInfo(data) {
+    var ser = data.series || {};
+    var L = [
+      ["系列", ["A", "B", "H"].map(function (k) { return (ser[k] ? ser[k].title : k) + (ser[k] ? String(ser[k].description || "").replace(/。$/, "") : ""); }).join("；") + "。" + (data.series_note || "")],
+      ["原镜像", "平台原有的 ComfyUI 镜像，以其自带工作流直接运行的输出，作为对照。"],
+      ["耗时", "端到端时间，从提交请求到取回成片，在所列 GPU 上实测；显存峰值为整卡已用显存。同一方案内 GPU 型号不同时，耗时不可直接比较。"],
+      ["同条件", "同一对比方案中的样例使用同一输入用例、种子、画幅与时长，只改变方案标明的变量。"],
+      ["关键帧", "每个样例在时长的 1/12、3/12 直至 11/12 处各取一帧，共 6 帧，长边 480 像素，用于快速浏览与对照；清晰度以原始画面或视频为准。"],
+      ["原始画面", "逐帧对照中开启后，显示视频在该时刻、按原始分辨率解码的画面。"],
+      ["待出片", "样例尚未发布；发布后方案自动补全。"]
+    ];
+    $("legend").innerHTML = L.map(function (x) { return "<li><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></li>"; }).join("");
+  }
+
+  // ------------------------------------------------------------------ local cache
+  // After unlocking, every sample video is queued and downloaded into the Cache Storage of this browser; the service
+  // worker (sw.js) then answers video requests from that cache, so later visits play from the local copy. The release
+  // downloads carry no CORS headers, so the copies are opaque: progress is counted per completed file from the sizes in
+  // the manifest, and the rate is the mean over recently completed files. An index records the SHA-256 each copy was
+  // downloaded for; copies whose file changed or left the manifest are deleted on the next visit. The key-frame strips
+  // are cached by the service worker as they are viewed (cache "kllm-samples-kf-v1"); strips of earlier versions are
+  // deleted here.
+  var QCACHE = "kllm-samples-media-v1", KFCACHE = "kllm-samples-kf-v1", QLOCK = "kllm-samples-media-queue", QCONC = 3, QWIN = 45000;
+  var QRETRY = [5000, 30000, 120000];
+  var Q = { done: {} };
+
+  function gb(b, ref) { return (ref || b) >= 1e9 ? (b / 1e9).toFixed(2) + " GB" : (b / 1e6).toFixed(1) + " MB"; }
+  function cst(file) { return '<span class="cst" data-cst="' + esc(file) + '">' + (Q.done[file] ? "已缓存" : "") + "</span>"; }
+  function qMark(file) {
+    document.querySelectorAll(".cst").forEach(function (el) {
+      if (file == null || el.getAttribute("data-cst") === file) el.textContent = Q.done[el.getAttribute("data-cst")] ? "已缓存" : "";
+    });
+  }
+  function qIndexUrl() { return new URL("kllm-media-index.json", location.href).href; }
+  function qSaveIndex() {
+    var cache = Q.cache;
+    if (!cache) return;
+    Q.idxChain = (Q.idxChain || Promise.resolve()).then(function () {
+      if (cache !== Q.cache) return;
+      return cache.put(qIndexUrl(), new Response(JSON.stringify(Q.index), { headers: { "Content-Type": "application/json" } }));
+    }).catch(function () { });
+  }
+  function qReadIndex(cache) {
+    return cache.match(qIndexUrl()).then(function (r) { return r ? r.json() : {}; }).catch(function () { return {}; });
+  }
+  // Reconciles the cache with the manifest: keeps the copies whose recorded SHA-256 matches, deletes the rest.
+  function qScan(prune) {
+    var cache = Q.cache, iu = qIndexUrl();
+    return Promise.all([cache.keys(), qReadIndex(cache)]).then(function (r) {
+      var keys = r[0], index = r[1], done = {}, kept = {}, dels = [];
+      keys.forEach(function (req) {
+        if (req.url === iu) return;
+        var e = Q.byUrl[req.url];
+        if (e && Object.prototype.hasOwnProperty.call(index, req.url) && index[req.url] === (e.sha256 || "")) { done[e.file] = 1; kept[req.url] = index[req.url]; }
+        else if (prune) dels.push(cache.delete(req));
+      });
+      return Promise.all(dels).then(function () {
+        Q.index = prune ? kept : index; Q.done = done; Q.scanned = true;
+        if (prune && dels.length) qSaveIndex();
+        qMark(null);
+      });
+    });
+  }
+  function qPruneKf() {
+    var want = {};
+    Object.keys(S.data.keyframes || {}).forEach(function (f) { want[new URL(kfUrl(f), location.href).href] = 1; });
+    caches.open(KFCACHE).then(function (c) {
+      return c.keys().then(function (ks) { ks.forEach(function (r) { if (!want[r.url]) c.delete(r); }); });
+    }).catch(function () { });
+  }
+  function qEstimate() {
+    if (!navigator.storage || !navigator.storage.estimate) return Promise.resolve();
+    return navigator.storage.estimate().then(function (x) { Q.quota = x.quota; Q.usage = x.usage; qRender(); }, function () { });
+  }
+  function qNext() {
+    for (var i = 0; i < Q.order.length; i++) {
+      var f = Q.order[i];
+      if (!Q.done[f] && !Q.inflight[f] && !Q.failed[f] && !Q.wait[f]) return f;
+    }
+    return null;
+  }
+  function qPending() { return !!qNext() || Object.keys(Q.inflight).length > 0 || Object.keys(Q.wait).length > 0; }
+  function qPump() {
+    if (!Q.files || !Q.cache) return;
+    if (!Q.run) { if (!Q.paused && !Q.full && !Q.save && qNext()) qAcquire(); qRender(); return; }
+    if (Q.paused || Q.full) { qRender(); return; }
+    while (Object.keys(Q.inflight).length < QCONC) {
+      var f = qNext();
+      if (!f) break;
+      var e = S.byFile[f], need = (e.bytes || 0) + 16e6, busy = 0;
+      Object.keys(Q.inflight).forEach(function (k) { busy += (S.byFile[k].bytes || 0) + 16e6; });
+      if (Q.quota != null && Q.quota - Q.usage - busy < need) { Q.full = true; break; }
+      qGet(f);
+    }
+    if (!qPending()) { Q.run = false; if (Q.release) { Q.release(); Q.release = null; } }
+    qRender();
+  }
+  function qGet(file) {
+    var e = S.byFile[file], ctl = window.AbortController ? new AbortController() : null, cache = Q.cache;
+    Q.inflight[file] = { ctl: ctl, t0: Date.now() };
+    fetch(e.url, { mode: "no-cors", cache: "no-store", credentials: "omit", signal: ctl ? ctl.signal : undefined }).then(function (r) {
+      return cache.put(e.url, r);
+    }).then(function () {
+      delete Q.inflight[file];
+      if (cache !== Q.cache) return;
+      Q.done[file] = 1; Q.index[e.url] = e.sha256 || ""; qSaveIndex(); qMark(file);
+      Q.hist.push([Date.now(), e.bytes || 0]);
+      Q.usage = (Q.usage || 0) + (e.bytes || 0);
+      qEstimate();
+    }, function (err) {
+      delete Q.inflight[file];
+      if (cache !== Q.cache || (err && err.name === "AbortError")) return;
+      if (err && err.name === "QuotaExceededError") { Q.full = true; return; }
+      var n = Q.tries[file] = (Q.tries[file] || 0) + 1;
+      if (n > QRETRY.length) { Q.failed[file] = 1; return; }
+      Q.wait[file] = setTimeout(function () { delete Q.wait[file]; qPump(); }, QRETRY[n - 1]);
+    }).then(qPump);
+  }
+  function qAbort() {
+    Object.keys(Q.inflight).forEach(function (f) { var x = Q.inflight[f]; if (x.ctl) x.ctl.abort(); });
+    Q.inflight = {};
+    Object.keys(Q.wait).forEach(function (f) { clearTimeout(Q.wait[f]); });
+    Q.wait = {};
+  }
+  function qRate() {
+    var now = Date.now(), from = Math.max(now - QWIN, Q.since), b = 0, n = 0;
+    Q.hist.forEach(function (h) { if (h[0] >= from) { b += h[1]; n++; } });
+    if (!n || now - from < 3000) return null;
+    return b / ((now - from) / 1000);
+  }
+  function qRender() {
+    if (!Q.files) return;
+    var total = 0, have = 0, nd = 0, nf = Object.keys(Q.failed).length;
+    Q.files.forEach(function (f) { var b = S.byFile[f].bytes || 0; total += b; if (Q.done[f]) { have += b; nd++; } });
+    var pct = total ? Math.min(100, have / total * 100) : 0, all = nd === Q.files.length;
+    var counts = "已缓存 " + nd + " / " + Q.files.length + " 个 · " + gb(have, total) + " / " + gb(total);
+    var st, tog = null;
+    if (Q.off) st = Q.off;
+    else if (!Q.scanned) st = "正在检查本机缓存";
+    else if (all) st = "全部样例已缓存到本机（" + Q.files.length + " 个，" + gb(total) + "），再次打开时直接从本机播放";
+    else if (Q.other) st = "本浏览器的另一个标签页正在管理缓存 · " + counts;
+    else if (Q.full) { st = "本机可用存储空间不足，缓存已停止 · " + counts + "；其余样例在线播放"; tog = "重试"; }
+    else if (Q.save && !Q.run) { st = "当前网络处于省流量模式，未自动缓存 · " + counts; tog = "开始缓存"; }
+    else if (Q.paused) { st = "已暂停 · " + counts; tog = "继续"; }
+    else if (!Q.run && nf && !qPending()) { st = nf + " 个样例下载失败 · " + counts; tog = "重试失败项"; }
+    else if (!Q.run) st = "正在准备 · " + counts;
+    else {
+      var r = qRate(), left = total - have;
+      st = "正在缓存 · " + counts + " · " + (r ? "速率约 " + (r / 1e6).toFixed(1) + " MB/s · 预计剩余 " + secs(left / r) : "正在测速");
+      if (nf) st += " · " + nf + " 个失败，稍后重试";
+      tog = "暂停";
+    }
+    $("qst").textContent = st;
+    $("qtoggle").hidden = !tog || !!Q.off; if (tog) $("qtoggle").textContent = tog;
+    $("qclear").hidden = !!Q.off || !!Q.other || nd === 0;
+    $("dock").classList.toggle("done", all && !Q.off);
+    $("qbar").firstChild.style.width = pct.toFixed(2) + "%";
+    $("qbar").setAttribute("aria-valuenow", pct.toFixed(0));
+    var sub = [];
+    if (!Q.off) {
+      sub.push(counts);
+      if (Q.quota != null) sub.push("本机可用存储约 " + gb(Math.max(0, Q.quota - Q.usage)));
+      if (Q.persisted === true) sub.push("已获准持久保存，浏览器不会自动清理");
+      else if (Q.persisted === false) sub.push("未获准持久保存，存储紧张时浏览器可能清理缓存");
+      sub.push("打开本页后，全部视频按当前查看的方案优先的顺序在后台下载到本浏览器；关键帧在浏览时缓存。缓存只保存在本浏览器，可随时暂停或清除");
+    } else sub.push(Q.off);
+    $("qsub").textContent = sub.join("；") + "。";
+    $("qst").title = st;
+  }
+  function qPromote(files) {
+    if (!Q.order) return;
+    var front = files.filter(function (f) { return S.byFile[f] && S.byFile[f].url && !Q.done[f]; });
+    if (!front.length) return;
+    Q.order = front.concat(Q.order.filter(function (f) { return front.indexOf(f) < 0; }));
+    front.forEach(function (f) { if (Q.failed[f]) { delete Q.failed[f]; Q.tries[f] = 0; } });
+    qPump();
+  }
+  // A cached copy that does not play is deleted once and the video is loaded from the network instead.
+  function qEvictBroken(file, then) {
+    var e = S && S.byFile[file];
+    if (!e || !Q.cache || !Q.done[file] || Q.evicted[file]) return false;
+    Q.evicted[file] = 1;
+    delete Q.done[file]; delete Q.index[e.url]; qSaveIndex(); qMark(file); qRender();
+    Q.cache.delete(e.url).then(then, then).then(qPump);
+    return true;
+  }
+  function qStartRun() {
+    Q.run = true; Q.since = Date.now(); Q.hist = [];
+    if (Q.persisted == null && navigator.storage && navigator.storage.persist) {
+      navigator.storage.persisted().then(function (p) { return p || navigator.storage.persist(); })
+        .then(function (p) { Q.persisted = !!p; qRender(); }, function () { });
+    }
+    if (!Q.timer) Q.timer = setInterval(qRender, 1000);
+    qEstimate().then(qPump);
+  }
+  // One tab downloads at a time (Web Locks); other tabs show the shared progress from the cache.
+  function qAcquire() {
+    if (Q.acq || Q.run) return;
+    Q.acq = true;
+    var gen = Q.gen;
+    function body(lock) {
+      if (gen !== Q.gen || !lock) return null;
+      Q.acq = false; Q.other = false;
+      if (Q.otherTimer) { clearInterval(Q.otherTimer); Q.otherTimer = 0; }
+      return qScan(false).then(function () {
+        if (gen !== Q.gen || Q.paused || !qNext()) { qRender(); return null; }
+        return new Promise(function (resolve) { Q.release = resolve; qStartRun(); });
+      });
+    }
+    if (!navigator.locks || !navigator.locks.request) { body(true); return; }
+    navigator.locks.request(QLOCK, { ifAvailable: true }, function (lock) {
+      if (lock) return body(lock);
+      if (gen !== Q.gen) return null;
+      Q.other = true; qRender();
+      Q.otherTimer = setInterval(function () { if (Q.cache) qScan(false).then(qRender); }, 4000);
+      navigator.locks.request(QLOCK, body);
+      return null;
+    });
+  }
+  function qInit(data, firstFiles) {
+    qStop();
+    Q = { done: {}, inflight: {}, wait: {}, failed: {}, tries: {}, evicted: {}, hist: [], index: {}, byUrl: {}, gen: (Q.gen || 0) + 1,
+      quota: null, usage: 0, persisted: null, since: Date.now() };
+    Q.files = data.entries.filter(function (e) { return e.url; }).map(function (e) { return e.file; });
+    data.entries.forEach(function (e) { if (e.url) Q.byUrl[e.url] = e; });
+    var first = [], seen = {};
+    function add(f) { if (f && S.byFile[f] && S.byFile[f].url && !seen[f]) { seen[f] = 1; first.push(f); } }
+    (firstFiles || []).forEach(add);
+    S.order.forEach(function (i) { data.comparisons[i].items.forEach(function (it) { add(it.file); }); });
+    Q.files.forEach(add);
+    Q.order = first;
+    var ok = window.isSecureContext && "caches" in window && "serviceWorker" in navigator && window.fetch && window.Promise;
+    if (!ok) { Q.off = "当前浏览器环境不支持本地缓存，样例在线播放"; qRender(); return; }
+    qRender();
+    var gen = Q.gen;
+    caches.open(QCACHE).then(function (cache) {
+      if (gen !== Q.gen) return;
+      Q.cache = cache;
+      qPruneKf();
+      return qScan(true).then(function () {
+        if (gen !== Q.gen) return;
+        var cn = navigator.connection;
+        Q.save = !!(cn && (cn.saveData || cn.type === "cellular" || /(^|-)2g$/.test(cn.effectiveType || "")));
+        qEstimate();
+        if (Q.save) { qRender(); return; }
+        qAcquire();
+      });
+    }).catch(function () { if (gen === Q.gen) { Q.off = "本浏览器未开放本地存储（例如处于无痕模式），样例在线播放"; qRender(); } });
+  }
+  function qStop() {
+    if (Q.inflight) qAbort();
+    if (Q.timer) clearInterval(Q.timer);
+    if (Q.otherTimer) clearInterval(Q.otherTimer);
+    if (Q.release) Q.release();
+    Q.gen = (Q.gen || 0) + 1; Q.run = false; Q.release = null; Q.cache = null;
+  }
+  $("qtoggle").addEventListener("click", function () {
+    if (!Q.files) return;
+    var label = $("qtoggle").textContent;
+    if (label === "暂停") { Q.paused = true; qAbort(); qRender(); return; }
+    if (label === "重试失败项") { Q.failed = {}; Q.tries = {}; }
+    if (label === "重试") { Q.full = false; }
+    Q.paused = false; Q.save = false; Q.since = Date.now(); Q.hist = [];
+    qEstimate().then(qPump);
+  });
+  $("qclear").addEventListener("click", function () {
+    var b = $("qclear");
+    if (b.getAttribute("data-confirm") !== "1") {
+      b.setAttribute("data-confirm", "1"); b.textContent = "确认清除";
+      setTimeout(function () { b.removeAttribute("data-confirm"); b.textContent = "清除缓存"; }, 4000);
+      return;
+    }
+    b.removeAttribute("data-confirm"); b.textContent = "清除缓存";
+    Q.paused = true; qAbort();
+    var cache = Q.cache;
+    Q.cache = null;
+    caches.delete(KFCACHE).catch(function () { });
+    caches.delete(QCACHE).then(function () { return caches.open(QCACHE); }).then(function (c) {
+      Q.cache = c; Q.done = {}; Q.index = {}; Q.failed = {}; Q.tries = {}; Q.full = false; Q.hist = [];
+      qMark(null); qEstimate(); qRender();
+    }, function () { Q.cache = cache; qRender(); });
+  });
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    try { navigator.serviceWorker.register("sw.js").catch(function () { }); } catch (e) { }
+  }
+
+  // ------------------------------------------------------------------ app
+  function start(data) {
+    data.themes = data.themes || [];
+    data.keyframes = data.keyframes || {};
+    var big = false;
+    try { big = window.localStorage.getItem("kllm-samples-big") === "1"; } catch (e) { /* default */ }
+    S = { data: data, byFile: {}, tab: null, ci: -1, sel: [], slots: [], order: [], dirty: { browse: true, data: true }, big: big,
+      f: { series: "all", set: "all", orient: "all", res: "all", q: "" }, sort: { i: null, dir: 1 } };
+    data.entries.forEach(function (e) { S.byFile[e.file] = e; });
+    data.themes.forEach(function (th) { data.comparisons.forEach(function (c, i) { if (c.theme === th) S.order.push(i); }); });
+    $("lock").hidden = true; $("app").hidden = false; $("foot").hidden = false; $("forget").hidden = false;
+    var nset = {}, nres = {};
+    data.entries.forEach(function (e) { nset[e.set] = 1; if (shortSide(e)) nres[shortSide(e)] = 1; });
+    $("lede").textContent = "MiniMax H3 视频生成样例，共 " + data.entries.length + " 个，分属 " + Object.keys(nset).length +
+      " 个样例集，系列按底模划分；每个样例附 6 个关键帧，用于快速对照。数据更新于 " + (data.generated || "—") + "。";
+    var chips = [["all", "全部系列"]].concat(data.series_order.filter(function (s) {
+      return data.entries.some(function (e) { return e.series === s; });
+    }).map(function (s) { return [s, seriesTitle(s)]; }));
+    $("serieschips").innerHTML = chips.map(function (c) {
+      return '<button class="btn sm" type="button" data-ser="' + esc(c[0]) + '" aria-pressed="' + (c[0] === "all") + '">' + esc(c[1]) + "</button>";
+    }).join("");
+    $("fset").innerHTML = '<option value="all">全部</option>' + data.set_order.filter(function (s) { return nset[s]; }).map(function (s) {
+      return '<option value="' + esc(s) + '">' + esc(setTitle(s)) + "</option>";
+    }).join("");
+    $("fres").innerHTML = '<option value="all">全部</option>' + Object.keys(nres).map(Number).sort(function (a, b) { return a - b; }).map(function (s) {
+      return '<option value="' + s + '">' + esc(resLabel(s)) + "</option>";
+    }).join("");
+    $("forient").value = "all"; $("fq").value = ""; $("cq").value = "";
+    renderInfo(data);
+    var r = parseRoute();
+    if (r.sel) S.sel = r.sel.filter(function (f, i, a) { return S.byFile[f] && a.indexOf(f) === i; }).slice(0, 4);
+    S.ci = r.ci === -1 ? (S.sel.length ? -1 : firstLive()) : r.ci != null && data.comparisons[r.ci] ? r.ci : firstLive();
+    renderList();
+    renderDetail();
+    setTab(r.tab);
+    sideReveal();
+    qInit(data, rowsOf(S.ci).filter(function (x) { return x.e; }).map(function (x) { return x.file; }));
+    if (!C.timer) C.timer = setInterval(tick, 200);
+    dockH();
+  }
+  function lock() {
+    modalClose();
+    qStop();
+    Q = { done: {}, gen: Q.gen };
+    if (S) { S.slots = []; renderSlots(); }
+    S = null;
+    [$("browse"), $("dbody"), $("tbl").tBodies[0]].forEach(function (el) { unlazy(el); el.innerHTML = ""; });
+    $("clist").innerHTML = ""; $("csel").innerHTML = ""; $("legend").innerHTML = "";
+    $("sync").hidden = true; $("tray").hidden = true; document.body.classList.remove("trayon");
+    $("app").hidden = true; $("foot").hidden = true; $("forget").hidden = true; $("lock").hidden = false;
+    $("key").value = ""; $("err").textContent = "";
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { }
+    $("key").focus();
+  }
+  function tryUnlock(pass, remember, quiet) {
+    $("unlock").disabled = true;
+    if (!quiet) $("err").textContent = "正在解密";
+    return decrypt(pass).then(function (data) {
+      $("err").textContent = "";
+      if (remember) store("set", pass); else store("del");
+      start(data);
+    }, function () {
+      if (quiet) store("del");
+      $("err").textContent = quiet ? "" : "密钥不正确，请重新输入。";
+    }).then(function () { $("unlock").disabled = false; });
+  }
+
+  $("lockform").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var pass = $("key").value.trim();
+    if (pass) tryUnlock(pass, $("remember").checked, false);
+  });
+  $("forget").addEventListener("click", function () { store("del"); lock(); });
+  TABS.forEach(function (t, i) {
+    var b = $("tab-" + t);
+    b.addEventListener("click", function () { if (S) setTab(t); });
+    b.addEventListener("keydown", function (ev) {
+      if (!S || (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft")) return;
+      ev.preventDefault();
+      var n = TABS[(i + (ev.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length];
+      setTab(n); $("tab-" + n).focus();
+    });
+  });
+  $("serieschips").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-ser]");
+    if (!b) return;
+    S.f.series = b.getAttribute("data-ser");
+    $("serieschips").querySelectorAll("[data-ser]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    refilter();
+  });
+  [["fset", "set"], ["forient", "orient"], ["fres", "res"]].forEach(function (p) {
+    $(p[0]).addEventListener("change", function () { S.f[p[1]] = $(p[0]).value; refilter(); });
+  });
+  var qt = 0;
+  $("fq").addEventListener("input", function () { clearTimeout(qt); qt = setTimeout(function () { S.f.q = $("fq").value; refilter(); }, 150); });
+  window.addEventListener("hashchange", function () {
+    if (!S) return;
+    var r = parseRoute();
+    if (r.sel) { S.sel = r.sel.filter(function (f, i, a) { return S.byFile[f] && a.indexOf(f) === i; }).slice(0, 4); selChanged(); }
+    if (r.tab === "cmp" && r.ci != null && (r.ci === -1 || S.data.comparisons[r.ci]) && r.ci !== S.ci) openCmp(r.ci);
+    if (r.tab !== S.tab) setTab(r.tab);
+  });
+
+  if (!window.crypto || !crypto.subtle) {
+    $("err").textContent = "当前浏览器不支持所需的加密接口，请使用最新版本的 Chrome、Edge、Safari 或 Firefox 通过 HTTPS 打开本页。";
+    $("unlock").disabled = true;
+    return;
+  }
+  var saved = store("get");
+  if (saved) tryUnlock(saved, true, true); else $("key").focus();
+})();
+</script>
+</body>
+</html>

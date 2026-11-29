@@ -100,7 +100,7 @@ Every take keeps its record: the full prompt, the seed and the list of input ima
 | [`refs/`](refs) | Character, location and prop reference images with an index |
 | [`lab/`](lab) | Experiments, starting with the workflow comparison above |
 | [`tools/`](tools) | The generation, checking and editing pipeline |
-| [`kllm/`](kllm) | kLLM sample manifest, scheme notes and the comparison-page generator |
+| [`kllm/`](kllm) | kLLM comparison-page generator and A05 series workflows |
 | [`docs/`](docs) | Guides |
 
 ## kLLM samples
@@ -111,8 +111,9 @@ kLLM is ANet Research's inference engine. It ships as a single executable, reads
 |---|---|
 | Release [`kllm-samples`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/kllm-samples) | Samples from existing test reports, files as returned, including third-party outputs kept for comparison |
 | Release [`kllm-rc4-runs`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/kllm-rc4-runs) | Every measured run of the 0.2.9-rc.4 development build, appended as testing continues |
-| [Comparison page](https://anetresearch.github.io/ANet-Entertainment/kllm/) | Browse by series and scheme, play two to four samples in sync; the data is encrypted and needs an access key |
-| [`kllm/README.md`](kllm/README.md) | How samples are organised, the manifest fields and the scheme overview (in Chinese) |
+| Release [`kllm-rc4-full`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/kllm-rc4-full) | Full-series runs of 0.2.9-rc.4 on a single 32 GB card through the ComfyUI interface |
+| [Comparison page](https://anetresearch.github.io/ANet-Entertainment/kllm/) | Key-frame comparison of the samples by scheme and synchronized playback; the data is encrypted and needs an access key |
+| [`kllm/README.md`](kllm/README.md) | The comparison page, the releases and how to verify downloads (in Chinese) |
 
 ## Built with
 
