@@ -6,7 +6,7 @@
 
 **围绕 [Agent Network](https://agentnetwork.org.cn/) 的 AI 科幻影像，连同做出它的全部材料一起公开：<br/>每一条提示词、每一个种子、每一条素材，以及决定怎么拍的那些实验。**
 
-[**在线观看**](https://anetresearch.github.io/ANet-Entertainment/) · [**实验室**](https://anetresearch.github.io/ANet-Entertainment/lab/zm-u24/) · [**成片发布**](https://github.com/ANetResearch/ANet-Entertainment/releases) · [**自己拍一条**](docs/pipeline.md) · [**English**](README.md)
+[**在线观看**](https://anetresearch.github.io/ANet-Entertainment/) · [**实验室**](https://anetresearch.github.io/ANet-Entertainment/lab/) · [**成片发布**](https://github.com/ANetResearch/ANet-Entertainment/releases) · [**自己拍一条**](docs/pipeline.md) · [**English**](README.md)
 
 <a href="https://anetresearch.github.io/ANet-Entertainment/"><img src="assets/readme/site-home.jpg" alt="ANET Entertainment 站点首页：短片《未熄》" /></a>
 
@@ -47,7 +47,7 @@
 
 《未熄》的画面看着发糊。为了找原因，我们挑了 6 个有人物、有动作的镜头，把请求原样再提交一次（提示词、种子、时长、分辨率、参考图逐字节相同），只换成同一平台上的另一个 H3 工作流。
 
-<a href="https://anetresearch.github.io/ANet-Entertainment/lab/zm-u24/"><img src="assets/readme/int8-vs-u24.jpg" alt="镜头 s05 的 100% 裁切：左 INT8，右 U24" /></a>
+<a href="https://anetresearch.github.io/ANet-Entertainment/lab/"><img src="assets/readme/lab-sharpness.jpg" alt="镜头 s05 的 100% 裁切：左为 INT8 工作流，右为升级画质工作流" /></a>
 
 | 镜头 | 清晰度（拉普拉斯方差） | 变化 | 视频码率 kb/s |
 |---|---|---|---|
@@ -58,11 +58,11 @@
 | s68 | 94 → **98** | +5% | 7,985 → 11,986 |
 | s80 | 229 → **347** | +51% | 7,570 → 7,448 |
 
-箭头左边是 INT8（`minimax_h3_adl_int8`），右边是 U24（`minimax_h3_zm_u24`）。两边输出都是 1344×768、24 帧，价格同为 ¥0.05/秒，所以糊不是分辨率的问题。
+箭头左边是拍片所用的 H3 INT8 工作流，右边是升级画质的 H3 工作流。两边输出都是 1344×768、24 帧，价格同为 ¥0.05/秒，所以糊不是分辨率的问题。
 
 这组结果说明不了的事：每个镜头只有一条，是抽样不是统计；同一个种子在两个工作流上不会出同一个画面，s41 和 s68 的调度也不一样；大幅运动的两个镜头（s56、s68）提升最小。
 
-**[打开交互对比页](https://anetresearch.github.io/ANet-Entertainment/lab/zm-u24/)**：同步并排播放、像素放大镜、滑动对比。原始片段、请求记录和测量脚本在 [`lab/zm_u24`](lab/zm_u24)。
+**[打开交互对比页](https://anetresearch.github.io/ANet-Entertainment/lab/)**：同步并排播放、像素放大镜、滑动对比。原始片段、请求记录和测量脚本在 [`lab/`](lab)。
 
 ## 自己拍一条
 
@@ -91,7 +91,7 @@ python tools/pipeline.py status                      # 已花费金额与 config
 | [`film/`](film) | 《未熄》的创作说明、镜头设计、剪辑表、配乐编排、旁白音频 |
 | [`music/`](music) | 8 个配乐主题的原始音轨与 12 秒无缝循环 |
 | [`refs/`](refs) | 人物、场景、道具参考图与索引 |
-| [`lab/`](lab) | 实验。[`zm_u24`](lab/zm_u24) 即上面的工作流对比 |
+| [`lab/`](lab) | 实验，第一项即上面的工作流对比 |
 | [`tools/`](tools) | 生成、检查与剪辑流水线 |
 | [`kllm/`](kllm) | kLLM 样例清单、方案说明与对照页面生成器 |
 | [`docs/`](docs) | 指南 |

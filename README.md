@@ -10,7 +10,7 @@
 [![Releases](https://img.shields.io/github/v/release/ANetResearch/ANet-Entertainment?style=flat-square&label=latest%20cut&color=1C1C1A)](https://github.com/ANetResearch/ANet-Entertainment/releases)
 [![Stars](https://img.shields.io/github/stars/ANetResearch/ANet-Entertainment?style=flat-square&color=1C1C1A)](https://github.com/ANetResearch/ANet-Entertainment/stargazers)
 
-[**Watch**](https://anetresearch.github.io/ANet-Entertainment/) · [**Lab**](https://anetresearch.github.io/ANet-Entertainment/lab/zm-u24/) · [**Releases**](https://github.com/ANetResearch/ANet-Entertainment/releases) · [**Make your own**](docs/pipeline.md) · [**简体中文**](README.zh-CN.md)
+[**Watch**](https://anetresearch.github.io/ANet-Entertainment/) · [**Lab**](https://anetresearch.github.io/ANet-Entertainment/lab/) · [**Releases**](https://github.com/ANetResearch/ANet-Entertainment/releases) · [**Make your own**](docs/pipeline.md) · [**简体中文**](README.zh-CN.md)
 
 <a href="https://anetresearch.github.io/ANet-Entertainment/"><img src="assets/readme/site-home.jpg" alt="The ANET Entertainment site: the short film 未熄 on the home page" /></a>
 
@@ -38,7 +38,7 @@ The dialogue is in Mandarin. *未熄* ships with an `.srt` and an embedded subti
 
 *未熄* looked soft. To find out why, six shots with people in motion were submitted again with byte-identical requests (prompt, seed, duration, resolution, reference images) to a second H3 workflow on the same platform.
 
-<a href="https://anetresearch.github.io/ANet-Entertainment/lab/zm-u24/"><img src="assets/readme/int8-vs-u24.jpg" alt="Shot s05 at 100%: INT8 on the left, U24 on the right" /></a>
+<a href="https://anetresearch.github.io/ANet-Entertainment/lab/"><img src="assets/readme/lab-sharpness.jpg" alt="Shot s05 at 100%: the INT8 workflow on the left, the enhanced-quality workflow on the right" /></a>
 
 | Shot | Sharpness (Laplacian variance) | Change | Video bitrate, kb/s |
 |---|---|---|---|
@@ -49,11 +49,11 @@ The dialogue is in Mandarin. *未熄* ships with an `.srt` and an embedded subti
 | s68 | 94 → **98** | +5% | 7,985 → 11,986 |
 | s80 | 229 → **347** | +51% | 7,570 → 7,448 |
 
-INT8 (`minimax_h3_adl_int8`) on the left of each arrow, U24 (`minimax_h3_zm_u24`) on the right. Both output 1344×768 at 24 fps and cost the same, ¥0.05 per second, so the softness is not a resolution problem.
+The H3 INT8 workflow used for the films is on the left of each arrow, the enhanced-quality H3 workflow on the right. Both output 1344×768 at 24 fps and cost the same, ¥0.05 per second, so the softness is not a resolution problem.
 
 What this does not show: one take per shot is a sample, not a statistic; the same seed does not give the same picture on two workflows, so s41 and s68 differ in staging as well as sharpness; and the two fast-motion shots (s56, s68) gained least.
 
-**[Open the interactive comparison](https://anetresearch.github.io/ANet-Entertainment/lab/zm-u24/)** for synced side-by-side playback, a pixel loupe and a wipe. Raw clips, request records and the measuring script are in [`lab/zm_u24`](lab/zm_u24).
+**[Open the interactive comparison](https://anetresearch.github.io/ANet-Entertainment/lab/)** for synced side-by-side playback, a pixel loupe and a wipe. Raw clips, request records and the measuring script are in [`lab/`](lab).
 
 ## Make your own shot
 
@@ -98,7 +98,7 @@ Every take keeps its record: the full prompt, the seed and the list of input ima
 | [`film/`](film) | *未熄*: treatment, shot design pass, cut lists, music cues, narration audio |
 | [`music/`](music) | Eight score themes as stems and 12-second seamless loops |
 | [`refs/`](refs) | Character, location and prop reference images with an index |
-| [`lab/`](lab) | Experiments. [`zm_u24`](lab/zm_u24): the workflow comparison above |
+| [`lab/`](lab) | Experiments, starting with the workflow comparison above |
 | [`tools/`](tools) | The generation, checking and editing pipeline |
 | [`kllm/`](kllm) | kLLM sample manifest, scheme notes and the comparison-page generator |
 | [`docs/`](docs) | Guides |
