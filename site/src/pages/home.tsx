@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion/reveal"
 import { SlidingTabs } from "@/components/motion/sliding-tabs"
 import { Tilt } from "@/components/motion/tilt"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { LinkButton } from "@/components/link-button"
 import { WorkCard } from "@/components/work-card"
 import { featured, kindLabel, lab, works, type Kind } from "@/data/catalog"
 import { asset, clock } from "@/lib/format"
@@ -28,12 +28,12 @@ function Hero() {
           <p className="mt-5 text-xl font-medium text-[#F0EFEB]/90 sm:text-2xl">{featured.tagline}</p>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#F0EFEB]/70 sm:text-base">{featured.synopsis[0]}</p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Button size="lg" className="h-11 rounded-full bg-[#F0EFEB] px-6 text-[15px] font-semibold text-[#1C1C1A] hover:bg-[#F0EFEB]/85" nativeButton={false} render={<a {...play} />}>
+            <LinkButton size="lg" className="h-11 rounded-full bg-[#F0EFEB] px-6 text-[15px] font-semibold text-[#1C1C1A] hover:bg-[#F0EFEB]/85" {...play}>
               <Icon name="play" size={17} /> 播放正片
-            </Button>
-            <Button size="lg" variant="ghost" className="h-11 rounded-full border border-[#F0EFEB]/30 px-5 text-[15px] text-[#F0EFEB] hover:bg-[#F0EFEB]/10 hover:text-[#F0EFEB]" nativeButton={false} render={<a {...more} />}>
+            </LinkButton>
+            <LinkButton size="lg" variant="ghost" className="h-11 rounded-full border border-[#F0EFEB]/30 px-5 text-[15px] text-[#F0EFEB] hover:bg-[#F0EFEB]/10 hover:text-[#F0EFEB]" {...more}>
               全部影片
-            </Button>
+            </LinkButton>
             <span className="tnum ml-1 text-sm text-[#F0EFEB]/65">{clock(featured.seconds)} · {featured.shots} 个镜头 · {featured.aspect}</span>
           </div>
         </Reveal>
@@ -124,9 +124,9 @@ export function Home() {
               <div className="kicker">Agent Network</div>
               <h2 id="anet-h" className="mt-1 text-3xl leading-tight font-extrabold tracking-[-0.03em]">这些片子在讲同一件事</h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">所有人只对着一个中心说话，中心一沉默，失去的不只是中心，而是彼此。ANET 是人与机器之间的一层薄协议，让它们不经过任何中心也能认出对方、分工、记账。</p>
-              <Button className="mt-5 rounded-full" variant="outline" nativeButton={false} render={<a href="https://agentnetwork.org.cn/" target="_blank" rel="noreferrer" />}>
+              <LinkButton className="mt-5 rounded-full" variant="outline" href="https://agentnetwork.org.cn/" target="_blank" rel="noreferrer">
                 了解 Agent Network <Icon name="arrow-up-right" />
-              </Button>
+              </LinkButton>
             </Reveal>
             <dl className="grid gap-px overflow-hidden rounded-[24px] bg-border sm:grid-cols-2">
               {pillars.map(([t, d], i) => (

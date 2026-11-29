@@ -6,7 +6,7 @@ import { TextSwap } from "@/components/motion/text-swap"
 import { Player } from "@/components/player"
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
-import { Button } from "@/components/ui/button"
+import { LinkButton } from "@/components/link-button"
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { WorkCard } from "@/components/work-card"
@@ -134,10 +134,10 @@ export function Watch({ id }: { id: string }) {
           </div>
           <div className="mt-6 flex flex-wrap gap-2">
             {download ? (
-              <Button className="rounded-full" nativeButton={false} render={<a href={download} />}><Icon name="download" /> 下载{ep ? "本集" : "原画质"}</Button>
+              <LinkButton className="rounded-full" href={download}><Icon name="download" /> 下载{ep ? "本集" : "原画质"}</LinkButton>
             ) : null}
             {w.links.map((l) => (
-              <Button key={l.url} variant="outline" className="rounded-full" nativeButton={false} render={<a href={l.url} target="_blank" rel="noreferrer" />}>{l.label} <Icon name="arrow-up-right" /></Button>
+              <LinkButton key={l.url} variant="outline" className="rounded-full" href={l.url} target="_blank" rel="noreferrer">{l.label} <Icon name="arrow-up-right" /></LinkButton>
             ))}
           </div>
           {w.srcNote ? <p className="mt-4 text-xs text-muted-foreground">{w.srcNote}</p> : null}

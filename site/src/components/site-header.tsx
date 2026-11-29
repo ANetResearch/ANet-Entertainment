@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Icon } from "@/components/icon"
 import { useTheme } from "@/components/theme"
+import { LinkButton } from "@/components/link-button"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
@@ -56,7 +57,7 @@ export function SiteHeader() {
             <TooltipContent>{theme === "dark" ? "浅色" : "深色"}</TooltipContent>
           </Tooltip>
           <Tooltip>
-            <TooltipTrigger render={<Button variant="ghost" size="icon" aria-label="GitHub 仓库" nativeButton={false} render={<a href={REPO} target="_blank" rel="noreferrer" />} />}>
+            <TooltipTrigger render={<LinkButton variant="ghost" size="icon" aria-label="GitHub 仓库" href={REPO} target="_blank" rel="noreferrer" />}>
               <Icon name="github" size={17} />
             </TooltipTrigger>
             <TooltipContent>GitHub</TooltipContent>

@@ -9,7 +9,7 @@ import { TextSwap } from "@/components/motion/text-swap"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
-import { Button } from "@/components/ui/button"
+import { LinkButton } from "@/components/link-button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { lab, REPO } from "@/data/catalog"
 import { pct } from "@/lib/format"
@@ -147,8 +147,8 @@ export function Lab() {
             放大到像素看，U24 保留了发丝、皮肤纹理和衣料织纹，INT8 那条被抹平了。两个工作流的名字分别标着“INT8”和“升级画质”，差别最可能来自模型权重的量化；这一点是推断，没有办法从外部验证。
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <Button className="rounded-full" nativeButton={false} render={<a href={`${REPO}/tree/main/lab/zm_u24`} target="_blank" rel="noreferrer" />}><Icon name="github" /> 原始文件与请求记录</Button>
-            <Button variant="outline" className="rounded-full" nativeButton={false} render={<a href={`${REPO}/blob/main/tools/ab_workflow.py`} target="_blank" rel="noreferrer" />}>复现脚本 <Icon name="arrow-up-right" /></Button>
+            <LinkButton className="rounded-full" href={`${REPO}/tree/main/lab/zm_u24`} target="_blank" rel="noreferrer"><Icon name="github" /> 原始文件与请求记录</LinkButton>
+            <LinkButton variant="outline" className="rounded-full" href={`${REPO}/blob/main/tools/ab_workflow.py`} target="_blank" rel="noreferrer">复现脚本 <Icon name="arrow-up-right" /></LinkButton>
           </div>
         </div>
         <Accordion defaultValue={["same"]} className="rounded-[24px] bg-card px-6 py-2">

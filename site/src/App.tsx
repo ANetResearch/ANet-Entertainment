@@ -1,7 +1,7 @@
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { ThemeProvider } from "@/components/theme"
-import { Button } from "@/components/ui/button"
+import { LinkButton } from "@/components/link-button"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { works } from "@/data/catalog"
 import { Router, useLink, useRoute } from "@/lib/router"
@@ -15,7 +15,7 @@ function NotFound() {
     <div className="mx-auto max-w-[1240px] px-4 py-32 text-center sm:px-6">
       <div className="kicker">404</div>
       <h1 className="mt-2 text-4xl font-extrabold tracking-[-0.03em]">这一页不在片库里</h1>
-      <Button className="mt-6 rounded-full" nativeButton={false} render={<a {...home} />}>回到首页</Button>
+      <LinkButton className="mt-6 rounded-full" {...home}>回到首页</LinkButton>
     </div>
   )
 }

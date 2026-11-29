@@ -24,4 +24,5 @@ if git -C "$WT" diff --cached --quiet; then echo "nothing to publish"; exit 0; f
 git -C "$WT" commit -q -m "Site: publish $(git -C "$REPO" rev-parse --short HEAD)"
 git -C "$WT" show --stat --oneline HEAD | tail -3
 if [ "${1:-}" = "--dry-run" ]; then echo "dry run: not pushed"; exit 0; fi
-git -C "$WT" push origin gh-pages
+# GIT_AUTH_HEADER="Authorization: Basic ..." lets a token-only environment push without a credential helper
+git -C "$WT" ${GIT_AUTH_HEADER:+-c "http.extraheader=$GIT_AUTH_HEADER"} push origin gh-pages

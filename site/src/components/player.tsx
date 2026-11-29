@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { Icon } from "@/components/icon"
-import { Button } from "@/components/ui/button"
+import { LinkButton } from "@/components/link-button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { asset } from "@/lib/format"
 import { cn } from "@/lib/utils"
@@ -36,9 +36,9 @@ export function Player({ src, poster, subtitles, title, download, className }: {
           <div>
             <p className="text-sm">这个浏览器无法直接播放该文件。</p>
             {download ? (
-              <Button className="mt-4" variant="secondary" nativeButton={false} render={<a href={download} target="_blank" rel="noreferrer" />}>
+              <LinkButton className="mt-4" variant="secondary" href={download} target="_blank" rel="noreferrer">
                 <Icon name="download" /> 下载观看
-              </Button>
+              </LinkButton>
             ) : null}
           </div>
         </div>

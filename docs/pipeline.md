@@ -47,8 +47,8 @@ Transcribes every take, compares it with the scripted line and flags takes where
 ## 5. Cut
 
 ```bash
-python tools/edit_film.py 1 release/ep01.mp4 --end release/end.png
-EP=ep14 python tools/edit_film2.py release/film.mp4 --vo --music --scope --subs --title release/title.png --end release/end.png
+python tools/edit_film.py 1 release/ep01.mp4 --end film/end.png
+EP=ep14 python tools/edit_film2.py release/film.mp4 --vo --music --scope --subs --title film/title.png --end film/end.png
 ```
 
 The editor picks the best checked take of each shot (or the one named in `film/cut_<EP>.json`), trims any cut the model put inside a clip, levels dialogue and ambience, and writes an `.srt` and an edit list next to the output. `--vo` mixes narration, `--music` lays the score from `film/cues.json` and ducks it under speech, `--scope` letterboxes to 2.39:1, `--subs` embeds a subtitle track.
