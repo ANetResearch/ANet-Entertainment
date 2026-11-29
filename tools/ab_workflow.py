@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """A/B a second AutoDL workflow against existing takes with byte-identical inputs (prompt, seed, duration, resolution, images).
-usage: ab_workflow.py WORKFLOW EP SHOT[,SHOT...] [take]   -> compare/<WORKFLOW>/<EP>_<SHOT>.mp4 + .json"""
+usage: ab_workflow.py WORKFLOW EP SHOT[,SHOT...] [take]   -> lab/<WORKFLOW>/<EP>_<SHOT>.mp4 + .json"""
 import hashlib, json, os, sys, time, requests
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pipeline as P
 wf, ep, shots = sys.argv[1], sys.argv[2], sys.argv[3].split(",")
 take = sys.argv[4] if len(sys.argv) > 4 else "a"
-out = f"{P.ROOT}/compare/{wf.replace('minimax_h3_', '')}"
+out = f"{P.ROOT}/lab/{wf.replace('minimax_h3_', '')}"
 os.makedirs(out, exist_ok=True)
 
 

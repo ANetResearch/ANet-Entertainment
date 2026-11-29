@@ -1,152 +1,134 @@
-# ANet Entertainment
+<div align="center">
 
-本仓库包含两部分内容：kLLM 视频生成产品的公开样例，以及围绕 Agent Network (ANET) 创作的影视作品素材库。
+<img src="assets/logos/anet-smiley.png" width="88" alt="ANET" />
 
-- [kLLM 产品](#kllm-产品)：kLLM 简介、样例视频、对照页面、样例的组织方式与方案概览。
-- [影视作品](#影视作品)：《流浪地球番外 · 未熄之网》系列短剧、短片《未熄》与番外《第一页》。
+# ANET Entertainment
 
-## kLLM 产品
+**AI-made science fiction about [Agent Network](https://agentnetwork.org.cn/), published with everything it took to make it:<br/>every prompt, every seed, every take, and the experiments that decided how to shoot.**
 
-### 简介
+[![Watch online](https://img.shields.io/badge/watch-online-1C1C1A?style=flat-square)](https://anetresearch.github.io/ANet-Entertainment/)
+[![Releases](https://img.shields.io/github/v/release/ANetResearch/ANet-Entertainment?style=flat-square&label=latest%20cut&color=1C1C1A)](https://github.com/ANetResearch/ANet-Entertainment/releases)
+[![Stars](https://img.shields.io/github/stars/ANetResearch/ANet-Entertainment?style=flat-square&color=1C1C1A)](https://github.com/ANetResearch/ANet-Entertainment/stargazers)
 
-kLLM 是 ANet Research 研发的大模型推理引擎，以单个可执行程序交付，直接读取模型发布方的原始权重运行，兼容 ComfyUI 工作流接口与统一的视频生成请求。在视频生成方向，kLLM 在单张 RTX 4080 SUPER 等显卡上运行 MiniMax H3 参考生成视频，并按方案编号提供多种画质与速度的组合。本仓库发布其视频生成样例：同一用例、同一硬件下 kLLM 的输出，原镜像等参照环境的同用例输出，以及每条样例的实测耗时与显存峰值。
+[**Watch**](https://anetresearch.github.io/ANet-Entertainment/) · [**Lab**](https://anetresearch.github.io/ANet-Entertainment/lab/zm-u24/) · [**Releases**](https://github.com/ANetResearch/ANet-Entertainment/releases) · [**Make your own**](docs/pipeline.md) · [**简体中文**](README.zh-CN.md)
 
-### 样例
+<a href="https://anetresearch.github.io/ANet-Entertainment/"><img src="assets/readme/site-home.jpg" alt="The ANET Entertainment site: the short film 未熄 on the home page" /></a>
 
-| 位置 | 内容 |
+</div>
+
+## What is this?
+
+A studio in a repository. Three titles so far, 621 shots, all generated with MiniMax H3 on [AutoDL](https://www.autodl.art/) from storyboards drawn by gpt-image. The films are fan-made side stories set in the world of *The Wandering Earth*; the characters and plots are original.
+
+They all tell one story: when everyone talks only to one centre and the centre goes silent, people lose each other, not just the centre. [Agent Network](https://agentnetwork.org.cn/) (ANET) is a thin protocol that lets people and machines recognise each other, split work and keep receipts without any centre.
+
+The repository also hosts the public samples of **kLLM**, ANet Research's inference engine for video generation. See [kLLM samples](#kllm-samples).
+
+## Watch
+
+| | Title | Kind | Length | Shots | Watch | Download |
+|---|---|---|---|---|---|---|
+| <img src="site/public/media/weixi/poster.jpg" width="150" alt="" /> | **未熄** *Unextinguished* | Short film, 2.39:1, narration, score, Chinese subtitles | 12:14 | 82 | [Play](https://anetresearch.github.io/ANet-Entertainment/watch/weixi/) | [`weixi-v3`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/weixi-v3) |
+| <img src="site/public/media/series/poster.jpg" width="150" alt="" /> | **未熄之网** *The Net That Stayed Lit* | Series, 12 episodes, mockumentary | 77 min | 497 | [Play](https://anetresearch.github.io/ANet-Entertainment/watch/series/) | [`series-v1`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/series-v1) |
+| <img src="site/public/media/sp01/poster.jpg" width="150" alt="" /> | **第一页** *Page One* | Special, rough cut | 6:06 | 42 | [Play](https://anetresearch.github.io/ANet-Entertainment/watch/sp01/) | [`episodes/sp01`](episodes/sp01) |
+
+The dialogue is in Mandarin. *未熄* ships with an `.srt` and an embedded subtitle track; episodes 5 to 12 of the series have `.srt` files in the release.
+
+## Lab: same input, two workflows
+
+*未熄* looked soft. To find out why, six shots with people in motion were submitted again with byte-identical requests (prompt, seed, duration, resolution, reference images) to a second H3 workflow on the same platform.
+
+<a href="https://anetresearch.github.io/ANet-Entertainment/lab/zm-u24/"><img src="assets/readme/int8-vs-u24.jpg" alt="Shot s05 at 100%: INT8 on the left, U24 on the right" /></a>
+
+| Shot | Sharpness (Laplacian variance) | Change | Video bitrate, kb/s |
+|---|---|---|---|
+| s05 | 293 → **412** | +41% | 7,852 → 7,511 |
+| s41 | 93 → **255** | +175% | 7,971 → 11,577 |
+| s51 | 64 → **132** | +105% | 7,988 → 9,167 |
+| s56 | 40 → **53** | +33% | 7,998 → 9,623 |
+| s68 | 94 → **98** | +5% | 7,985 → 11,986 |
+| s80 | 229 → **347** | +51% | 7,570 → 7,448 |
+
+INT8 (`minimax_h3_adl_int8`) on the left of each arrow, U24 (`minimax_h3_zm_u24`) on the right. Both output 1344×768 at 24 fps and cost the same, ¥0.05 per second, so the softness is not a resolution problem.
+
+What this does not show: one take per shot is a sample, not a statistic; the same seed does not give the same picture on two workflows, so s41 and s68 differ in staging as well as sharpness; and the two fast-motion shots (s56, s68) gained least.
+
+**[Open the interactive comparison](https://anetresearch.github.io/ANet-Entertainment/lab/zm-u24/)** for synced side-by-side playback, a pixel loupe and a wipe. Raw clips, request records and the measuring script are in [`lab/zm_u24`](lab/zm_u24).
+
+## Make your own shot
+
+The whole pipeline is in [`tools/`](tools). You need Python 3.10+ with `requests` and `Pillow`, `ffmpeg` for editing, an AutoDL API token and an image-model key.
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/ANetResearch/ANet-Entertainment
+cd ANet-Entertainment && git sparse-checkout set tools series refs assets
+cp tools/config.example.json tools/config.json      # fill in your keys; this file is git-ignored
+
+python tools/pipeline.py frames 1 --only s01         # draw the storyboard frame of episode 1, shot s01
+python tools/pipeline.py videos 1 --only s01 --dry   # print the exact prompt and inputs, spend nothing
+python tools/pipeline.py videos 1 --only s01         # shoot it: frame + 1 to 4 random reference images
+python tools/pipeline.py status                      # money spent against the budget in config.json
+```
+
+The sparse clone matters: the full repository carries about 13 GB of clips. [`docs/pipeline.md`](docs/pipeline.md) walks through scripts, storyboards, takes, audio checks, editing, narration and the looping score.
+
+## How a film gets made
+
+```mermaid
+flowchart LR
+  A["Script<br/>series/epNN.json"] --> B["Storyboard frame<br/>gpt-image"]
+  R["Reference images<br/>refs/"] --> C
+  B --> C["Video take<br/>MiniMax H3, 6 to 15 s, native audio"]
+  C --> D["Audio check<br/>dialogue transcript, music detection"]
+  D --> E["Cut<br/>tools/edit_film2.py"]
+  V["Narration<br/>IndexTTS2"] --> E
+  M["Looping score<br/>music/loops"] --> E
+  E --> F["Release + site"]
+```
+
+Every take keeps its record: the full prompt, the seed and the list of input images are in `episodes/<id>/prompts/`. The picked take of each shot is in `clips/`, the others in `alt/`.
+
+## Repository layout
+
+| Path | What is in it |
 |---|---|
-| [发布 `kllm-samples`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/kllm-samples) | 既有测试报告中的样例：全方案样例、15 秒交付矩阵、A05 一比一对照、B55 对照、下一版本多轮测试、部署实测、早期引擎与多卡实测、多实例调度实测，以及第三方接口的对照输出 |
-| [发布 `kllm-rc4-runs`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/kllm-rc4-runs) | 0.2.9-rc.4 开发构建的全部实测出片，随测试进行持续追加 |
-| [对照页面](https://anetresearch.github.io/ANet-Entertainment/) | 按系列与方案浏览，两到四个样例同步并排播放，以及全部样例的数据表；页面内容已加密，需访问密钥 |
-| [`kllm/samples/manifest.json`](kllm/samples/manifest.json) | 全部样例文件的清单：发布位置、SHA-256、方案编号、画幅、种子、分辨率、时长、大小、实测耗时、显存峰值与 GPU 型号 |
-| [`kllm/schemes.md`](kllm/schemes.md) | 方案说明，以及每个方案已发布样例的实测数据与下载链接 |
+| [`site/`](site) | The website (React, Tailwind, shadcn/ui). Add a title by adding one entry to [`site/src/data/catalog.ts`](site/src/data/catalog.ts) |
+| [`series/`](series) | Series bible and one script per title: shot length, storyboard prompt, action, dialogue, narration |
+| [`episodes/`](episodes) | Per title: picked clips, alternate takes, storyboards, submitted prompts, audio checks |
+| [`film/`](film) | *未熄*: treatment, shot design pass, cut lists, music cues, narration audio |
+| [`music/`](music) | Eight score themes as stems and 12-second seamless loops |
+| [`refs/`](refs) | Character, location and prop reference images with an index |
+| [`lab/`](lab) | Experiments. [`zm_u24`](lab/zm_u24): the workflow comparison above |
+| [`tools/`](tools) | The generation, checking and editing pipeline |
+| [`kllm/`](kllm) | kLLM sample manifest, scheme notes and the comparison-page generator |
+| [`docs/`](docs) | Guides |
 
-视频为测试服务返回的原样文件，未重新编码。画面质量只记录，不作评判；同一方案以不同种子运行，结果会有差异。
+## kLLM samples
 
-### 样例的组织方式
+kLLM is ANet Research's inference engine. It ships as a single executable, reads the model publisher's original weights and speaks the ComfyUI workflow interface. For video it runs MiniMax H3 reference-to-video on a single RTX 4080 SUPER class card. This repository publishes its samples with measured wall time and peak memory for each.
 
-每个样例属于一个样例集（一轮测试或一份报告）、一个系列，以及一个方案编号或分组。清单中的主要字段如下。
-
-| 字段 | 含义 |
+| Where | What |
 |---|---|
-| `set` | 样例集，例如 `rc4`（0.2.9-rc.4 实测出片）、`wp-rc2`（0.2.9-rc.2 全方案样例）、`parity`（A05 一比一对照） |
-| `series` | 系列：`A`、`B`、`H`；`O` 为官方工作流，`R` 为参照输出（原镜像 ComfyUI 环境、原样部署、开源框架基线，或 MiniMax 官方 API 等第三方接口的输出，后者由第三方生成，仅供对照），`X` 为早期引擎、多实例调度与部署实测 |
-| `code`、`group` | 方案编号（例如 `A05`、`B59`、`H06`），或参照输出与早期实测的分组名称 |
-| `width`、`height`、`duration_s`、`bytes` | 输出分辨率、时长（秒）与文件大小（字节） |
-| `wall_s` | 实测耗时（秒）：提交请求到取回成片的端到端时间，个别样例集为单条时延或多次实测均值，见该样例集的说明 |
-| `gpu_peak_gib`、`host_peak_gib`、`gpu` | 显存峰值、主机或容器内存峰值（GiB），以及运行所用的 GPU 型号 |
-| `sha256`、`url` | 文件的 SHA-256 与下载地址 |
+| Release [`kllm-samples`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/kllm-samples) | Samples from existing test reports, files as returned, including third-party outputs kept for comparison |
+| Release [`kllm-rc4-runs`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/kllm-rc4-runs) | Every measured run of the 0.2.9-rc.4 development build, appended as testing continues |
+| [Comparison page](https://anetresearch.github.io/ANet-Entertainment/kllm/) | Browse by series and scheme, play two to four samples in sync; the data is encrypted and needs an access key |
+| [`kllm/README.md`](kllm/README.md) | How samples are organised, the manifest fields and the scheme overview (in Chinese) |
 
-文件名由样例集前缀、方案编号、分辨率或画幅、种子与序号组成，例如 `rc4-a59-portrait-s42-01.mp4`、`rc2-b06-portrait.mp4`、`parity-kllm-a05-landscape.mp4`。
+## Built with
 
-主要样例使用统一测试用例：6 张参考图、3 段参考音频，输出 15 秒（362 帧、24 帧/秒、含音轨），竖屏 768×1344 或横屏 1344×768，种子 42 与第二种子。
+The site follows four open projects, each used for one job:
 
-### 方案概览
+- Charts and tables: [Lieflat Charts](https://github.com/larashero3-dotcom/lieflat-charts), mono palette, templates F5, F6 and F12
+- Motion: [transitions.dev](https://github.com/Jakubantalik/transitions.dev) recipes and motion tokens
+- Icons: [morphicons](https://github.com/guillermolg00/morphicons) with Lucide icon data
+- Components: [shadcn/ui](https://ui.shadcn.com) on Base UI
 
-系列按底模划分。
+Licences and attributions are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-| 系列 | 底模 | 方案 |
-|---|---|---|
-| A 系列 | INT8 | A01–A05 为社区工作流；A57 为测试构建（未发布）；A58 为原生 1080p 与 2K；A59 为 1536p 高分辨率方案 |
-| B 系列 | BF16 | B00 为官方 BF16 工作流的编号版本；B01–B17 为增强工作流；B54 为原镜像 A05 在 kLLM 中的原样复现（测试编号）；B55 为不加速的全精度参照；B59 与 B60 为高速与不加速的配置；B61 为 1536p 高分辨率方案 |
-| H 系列 | 混合权重 | H02、H04、H05、H06、H08、H55，流程分别与 B 系列的同号方案相同，底模为混合权重 |
-| 官方工作流 | INT8 或 BF16 | MiniMax H3 官方参考生成视频工作流（官方 INT8、官方 BF16），在 kLLM 上运行 |
+## Contributing
 
-各方案的详细说明与实测数据见 [`kllm/schemes.md`](kllm/schemes.md)。
+Issues and pull requests are welcome: a better cut, a subtitle fix, a translation, a new experiment for the lab. For anything that spends generation budget, open an issue first.
 
-### `kllm/` 目录
+## Disclaimer
 
-| 路径 | 内容 |
-|---|---|
-| `kllm/samples/manifest.json` | 样例清单（由同步脚本生成） |
-| `kllm/samples/comparisons.json` | 对比方案：按主题分组的卡片，每张注明比较的变量与同条件的样例 |
-| `kllm/schemes.md` | 方案说明、各方案的组件与已发布样例的实测数据（由同步脚本生成） |
-| `kllm/tools/build_page.py`、`kllm/tools/page.html` | 对照页面生成器：把清单与对比记录加密后写入页面（PBKDF2-SHA256 派生密钥，AES-256-GCM） |
-
-## 影视作品
-
-### 流浪地球番外 · 未熄之网
-
-围绕 [Agent Network (ANET)](https://agentnetwork.org.cn/) 的 12 集伪纪录片体科幻科普短剧素材库。故事贴着《流浪地球》的事件线（2058 互联网重启 → 2075 木星危机 → 点燃木星）讲述一条原创支线：MOSS 沉默之后，一群小人物用回收的旧机器搭起一张不属于任何人的网，把孤立的地下城重新连了起来。
-
-所有镜头**没有字幕、没有旁白**，提示词要求不配乐，只保留现场对白和环境声，供后期统一配字幕和 BGM。是否混入了配乐由模型自动试听判断，结果见各集 `audio_qc.json`，建议人工复听。
-
-#### 目录
-
-| 路径 | 内容 |
-|---|---|
-| `series/bible.md` | 系列设定：世界观、人物、分集大纲、提示词规范 |
-| `series/epNN.json` | 每集分镜脚本：镜头时长、分镜图提示词、视频描述、现场对白、旁白建议（`vo`）、模板字段（`tpl`） |
-| `refs/` | 人物、场景、道具参考图，`refs.json` 是索引 |
-| `assets/logos/` | ANET 笑脸标志、Agent Network 字标、AutoDL 标志 |
-| `episodes/epNN/clips/` | 每个镜头选用的一条原始视频，`epNN_sNN.mp4`，按镜头号顺序剪辑即可 |
-| `episodes/epNN/alt/` | 同一镜头的其他条（备选） |
-| `episodes/epNN/storyboard/` | 分镜图（JPEG） |
-| `episodes/epNN/prompts/` | 每条视频实际提交的完整提示词、随机种子和输入图列表 |
-| `episodes/epNN/script.json` | 该集分镜脚本副本 |
-| `episodes/epNN/audio_qc.json` | 自动试听结果：听到的对白、是否疑似有配乐、标记 |
-| [`compare/`](compare/) | 两个 H3 工作流的同输入清晰度对比（6 个镜头，含并排视频和指标），说明见对比目录中的 `README.md` |
-| `tools/` | 生成流水线脚本（`config.example.json` 填入自己的密钥后改名为 `config.json`） |
-
-#### 分集
-
-| 集 | 标题 | 科普概念 |
-|---|---|---|
-| 01 | 孤岛 | 中心化单点信任、围墙花园 |
-| 02 | 自证 | 自证明身份 |
-| 03 | 发现 | agent:// 能力发现 |
-| 04 | 委派 | 任务委派与协作 |
-| 05 | 回执 | 密码学可验证回执 |
-| 06 | 窄腰 | 轻薄协议层、异构互联 |
-| 07 | 二点六 | 廉价异构网络 vs 强同质模型 |
-| 08 | 木星 | 单点失效 |
-| 09 | 微光 | 共享认知平面 |
-| 10 | 饱和 | 大规模协作与贡献署名 |
-| 11 | 点燃 | 跨域协作与结算 |
-| 12 | 属于所有人 | 开放治理 |
-
-#### 人物
-
-阿牧（主角，通信维护工程师）、波爷（老协议工程师，导师）、小满（学徒）、金老板（地表车队老板）、邢总督（地下城总督）、周研究员（苏拉威西转向发动机驻站研究员）、“螺丝”（ANET 的第一个节点，一台旧维修机器人）、MOSS（红色镜头）。
-
-#### 制作方式
-
-- 视频：AutoDL 上的 MiniMax H3 INT8 工作流，768p 横屏，单镜头 6–15 秒，原生带声音。
-- 每条视频的输入图 = 该镜头分镜图 + 随机若干张参考图，总数随机 2–5 张。
-- 分镜图与参考图：gpt-image-2.6-sunburst，伪纪录片画面风格。
-- 对白准确性与配乐情况由脚本自动转写检查，见 `audio_qc.json`。
-
-### 短片《未熄》
-
-约 12 分 30 秒、82 个镜头的独立短片，把 12 集的故事压成一部：人类的赞歌就是勇气的赞歌，ANET 是具身智能与人类智能的团结。
-
-| 路径 | 内容 |
-|---|---|
-| `film/TREATMENT.md` | 创作说明：立意、三个贯穿意象、五段结构与节奏、音乐编排 |
-| `film/weixi-roughcut.mp4` | 按镜头顺序拼的粗剪（无字幕、无配乐，1024 宽压缩版） |
-| `film/roughcut_takes.json` | 粗剪每个镜头用的是哪一条 |
-| `film/build_film.py` | 生成分镜脚本 `series/ep13.json` 的脚本 |
-| `episodes/ep13/` | 短片的原始片段（`clips/` 选用条，`alt/` 备选条）、分镜图、提示词、试听结果 |
-| `tools/gen_music.py` | 主题音乐与三首歌（《未熄》《勇气的赞歌》《螺丝》）的曲目提示词和歌词 |
-
-### 番外《第一页》
-
-约 5 分钟、42 个镜头的特别篇，同样无字幕、无旁白、无配乐。2048 年，一个六岁的女孩问父亲：“爸爸，550W会不会有一天有自己的想法呀？”父亲宋工笑了，却把她的画贴进了笔记本的第一页，并在 MOSS 反叛之前开始研究由许多小机器自证身份、彼此发现、分工协作、留下回执的网络。二十七年后，这句话应验了。片中交代了波爷交给阿牧的那只旧铁盒的来历。
-
-| 路径 | 内容 |
-|---|---|
-| `episodes/sp01/TREATMENT.md` | 创作说明：人物、结构、科普点、每个年代锁定的影像外观、转场与声音设计、制作记录与对照观察 |
-| `episodes/sp01/sp01-roughcut.mp4` | 粗剪（无字幕、无配乐，已做年代调色、转场、响度统一和片尾标志卡）；`roughcut_edl.json` 为剪辑表 |
-| `series/sp01.json` | 分镜脚本（与 `series/ep13.json` 同一格式，另有 `era`、`act` 与 `edit` 字段） |
-| `refs/sp01/` | 新增人物（宋工、宋念三个年龄段、2058 年的波爷）、场景与道具参考图 |
-| `episodes/sp01/clips/`、`alt/` | 每个镜头的选用条与全部备选条，`takes.json` 为选用表 |
-| `episodes/sp01/storyboard/` | 分镜图（JPEG），`superseded/` 为被替换的版本 |
-| `episodes/sp01/prompts/` | 每条视频实际提交的提示词、种子与输入图；导演台记录（检索到的词条编号与标题、模型输出、校验与修复）；MiniMax IR 对照文档 |
-| `episodes/sp01/audio_qc.json` | 自动试听：对白逐字比对、三模型投票判断是否有配乐 |
-| `episodes/sp01/tools/` | 本片的流水线、导演台（DeepSeek 提示词编译、校验与修复、小型检索、固定风格预设）和剪辑脚本 |
-
-制作方式：分镜图与参考图由 gpt-image-2.6-sunburst 生成；视频由 AutoDL 上的 MiniMax H3 INT8 工作流生成，每条输入为分镜图加随机参考图，共 2 至 5 张；提示词由导演台按标准六段格式编写，每个年代锁定一套外观组合（风格预设），检索到的镜头语言词汇只作参考。
-
-### 声明
-
-本作品为同人性质的番外创作，人物与情节均为原创，不代表《流浪地球》官方。
+These are fan works. Characters and plots are original and are not affiliated with or endorsed by the makers of *The Wandering Earth*.

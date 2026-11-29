@@ -2,3 +2,6 @@ tools/config.json
 .venv/
 __pycache__/
 *.part
+site/node_modules/
+site/dist/
+.gh-pages/

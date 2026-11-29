@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Build the site and publish it to the gh-pages branch (GitHub Pages serves that branch's root).
+#   site/scripts/deploy.sh            build + commit + push
+#   site/scripts/deploy.sh --dry-run  build + commit locally, no push
+# The kLLM sample page lives at /kllm/ and is owned by another publisher. Whatever sits at
+# kllm/ on the branch is kept. If that publisher has written its page over the root index.html
+# again, the page is moved to kllm/index.html before the site is laid down.
+set -euo pipefail
+SITE="$(cd "$(dirname "$0")/.." && pwd)"; REPO="$(cd "$SITE/.." && pwd)"; WT="$REPO/.gh-pages"
+cd "$SITE"
+[ -f public/media/weixi/weixi-v3-web.mp4 ] || { echo "public/media is missing the video files: run site/scripts/build_media.py first" >&2; exit 1; }
+npm run build
+git -C "$REPO" fetch -q origin gh-pages
+[ -d "$WT" ] || git -C "$REPO" worktree add -q -B gh-pages "$WT" origin/gh-pages
+git -C "$WT" checkout -q gh-pages
+git -C "$WT" reset -q --hard origin/gh-pages
+if [ -f "$WT/index.html" ] && grep -q "<title>kLLM" "$WT/index.html"; then
+  mkdir -p "$WT/kllm"; mv "$WT/index.html" "$WT/kllm/index.html"; echo "moved the kLLM page from / to /kllm/"
+fi
+find "$WT" -mindepth 1 -maxdepth 1 ! -name .git ! -name kllm -exec rm -rf {} +
+cp -a dist/. "$WT/"
+git -C "$WT" add -A
+if git -C "$WT" diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+git -C "$WT" commit -q -m "Site: publish $(git -C "$REPO" rev-parse --short HEAD)"
+git -C "$WT" show --stat --oneline HEAD | tail -3
+if [ "${1:-}" = "--dry-run" ]; then echo "dry run: not pushed"; exit 0; fi
+git -C "$WT" push origin gh-pages

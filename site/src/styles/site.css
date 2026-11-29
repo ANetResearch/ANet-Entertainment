@@ -1,0 +1,102 @@
+/* Site glue. Motion here only re-uses transitions.dev tokens (see transitions.css);
+   chart classes are the Lieflat Charts mono-token animation classes. */
+
+/* ── Lieflat Charts: MOTION.css from mono-tokens.js ── */
+.lf-chart .pop{transform-box:fill-box;transform-origin:center;animation:lf-pop .5s cubic-bezier(.2,.7,.3,1.3) both}
+@keyframes lf-pop{from{transform:scale(0)}to{transform:none}}
+.lf-chart .fade{animation:lf-fade .9s ease both}
+@keyframes lf-fade{from{opacity:0}}
+.lf-chart .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:lf-draw 1s cubic-bezier(.4,0,.2,1) both}
+@keyframes lf-draw{to{stroke-dashoffset:0}}
+.lf-chart svg{width:100%;display:block;margin:0 auto;cursor:pointer}
+.lf-chart svg text{font-family:'Inter Variable','Inter',-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+@media (prefers-reduced-motion:reduce){
+  .lf-chart .pop,.lf-chart .fade{animation:none}
+  .lf-chart .draw{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
+}
+
+/* ── shadcn popups driven by transitions.dev tokens (Base UI exposes data-starting-style / data-ending-style) ── */
+[data-slot="dialog-content"]{
+  animation:none !important;
+  transition:opacity var(--modal-open-dur) var(--modal-ease), scale var(--modal-open-dur) var(--modal-ease);
+  will-change:opacity, scale;
+}
+[data-slot="dialog-content"][data-starting-style]{opacity:0;scale:var(--modal-scale)}
+[data-slot="dialog-content"][data-ending-style]{opacity:0;scale:var(--modal-scale-close);transition-duration:var(--modal-close-dur)}
+[data-slot="dialog-overlay"],[data-slot="sheet-overlay"]{
+  animation:none !important;
+  transition:opacity var(--modal-open-dur) var(--modal-ease);
+}
+[data-slot="dialog-overlay"][data-starting-style],[data-slot="sheet-overlay"][data-starting-style],
+[data-slot="dialog-overlay"][data-ending-style],[data-slot="sheet-overlay"][data-ending-style]{opacity:0}
+[data-slot="dialog-overlay"][data-ending-style],[data-slot="sheet-overlay"][data-ending-style]{transition-duration:var(--modal-close-dur)}
+
+[data-slot="sheet-content"]{
+  animation:none !important;
+  transition:opacity var(--panel-open-dur) var(--panel-ease), translate var(--panel-open-dur) var(--panel-ease), filter var(--panel-open-dur) var(--panel-ease) !important;
+  will-change:opacity, translate, filter;
+}
+[data-slot="sheet-content"][data-starting-style],[data-slot="sheet-content"][data-ending-style]{opacity:0;filter:blur(var(--panel-blur))}
+[data-slot="sheet-content"][data-side="right"][data-starting-style],[data-slot="sheet-content"][data-side="right"][data-ending-style]{translate:var(--panel-translate-y) 0}
+[data-slot="sheet-content"][data-side="top"][data-starting-style],[data-slot="sheet-content"][data-side="top"][data-ending-style]{translate:0 calc(var(--panel-translate-y) * -1)}
+[data-slot="sheet-content"][data-ending-style]{transition-duration:var(--panel-close-dur) !important}
+
+[data-slot="tooltip-content"]{
+  animation:none !important;
+  background:var(--tt-bg);color:var(--tt-fg);
+  transition:opacity var(--tt-in-dur) var(--tt-in-ease), scale var(--tt-in-dur) var(--tt-in-ease);
+}
+[data-slot="tooltip-content"][data-starting-style]{opacity:0;scale:var(--tt-scale)}
+[data-slot="tooltip-content"][data-ending-style]{opacity:0;scale:1;transition-duration:var(--tt-out-dur);transition-timing-function:var(--tt-out-ease)}
+[data-slot="tooltip-content"][data-instant]{transition-duration:0ms}
+
+[data-slot="select-content"]{
+  animation:none !important;
+  transition:opacity var(--dropdown-open-dur) var(--dropdown-ease), scale var(--dropdown-open-dur) var(--dropdown-ease);
+}
+[data-slot="select-content"][data-starting-style]{opacity:0;scale:var(--dropdown-pre-scale)}
+[data-slot="select-content"][data-ending-style]{opacity:0;scale:var(--dropdown-closing-scale);transition-duration:var(--dropdown-close-dur)}
+
+[data-slot="accordion-content"]{
+  animation:none !important;
+  height:var(--accordion-panel-height);
+  transition:height var(--acc-expand) var(--acc-ease);
+}
+[data-slot="accordion-content"][data-starting-style],[data-slot="accordion-content"][data-ending-style]{height:0}
+[data-slot="accordion-content"][data-ending-style]{transition-duration:var(--acc-collapse)}
+[data-slot="accordion-trigger-icon"]{transition:transform var(--acc-chevron) var(--acc-ease)}
+
+[data-slot="skeleton"]{animation:t-skel-pulse var(--pulse-dur) var(--ease-linear, linear) infinite}
+
+@media (prefers-reduced-motion:reduce){
+  [data-slot="dialog-content"],[data-slot="dialog-overlay"],[data-slot="sheet-overlay"],[data-slot="sheet-content"],
+  [data-slot="tooltip-content"],[data-slot="select-content"],[data-slot="accordion-content"],[data-slot="accordion-trigger-icon"]{transition:none !important}
+  [data-slot="skeleton"]{animation:none}
+}
+
+/* ── route change: page side-by-side tokens (enter only; the outgoing page unmounts) ── */
+.route-enter{animation:route-in var(--page-slide-dur) var(--page-slide-ease) both}
+@keyframes route-in{from{opacity:0;transform:translateX(var(--page-slide-distance));filter:blur(var(--page-blur))}to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.route-enter{animation:none}}
+
+/* ── sliding tabs on the site palette (recipe geometry untouched) ── */
+.t-tabs{max-width:100%}
+.t-tab{font:inherit;font-size:13px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.t-tab:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.t-tabs-pill{box-shadow:0 1px 2px rgb(0 0 0 / .08)}
+
+/* hover media zoom uses the resize tokens */
+.media-zoom{transition:transform var(--resize-dur) var(--resize-ease)}
+.group:hover .media-zoom{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.media-zoom{transition:none}.group:hover .media-zoom{transform:none}}
+
+.kicker{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground)}
+.src-line{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#76756F}
+.dark .src-line{color:#8F8E88}
+.tnum{font-variant-numeric:tabular-nums}
+.hero-scrim{background:linear-gradient(180deg,rgb(20 20 18 / .35) 0%,rgb(20 20 18 / 0) 30%,rgb(20 20 18 / .55) 68%,rgb(20 20 18 / .96) 100%)}
+video::cue{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-size:.92em;background:rgb(0 0 0 / .55);color:#F0EFEB}
+
+/* cards sit in scrolling grids: keep touch scrolling, tilt is pointer-only */
+.t-tilt{touch-action:auto}
+.t-tilt-card{border-radius:24px}
