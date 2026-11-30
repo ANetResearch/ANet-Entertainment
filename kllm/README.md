@@ -2,14 +2,14 @@
 
 kLLM 是 ANet Research 研发的大模型推理引擎，以单个可执行程序交付，直接读取模型发布方的原始权重运行，兼容 ComfyUI 工作流接口与统一的视频生成请求。在视频生成方向，kLLM 在单张 RTX 4080 SUPER 等显卡上运行 MiniMax H3 参考生成视频，并按方案编号提供多种画质与速度的组合。本仓库发布其视频生成样例。
 
-本目录收录对照页面的生成器与 A05 系列配方。视频文件存放在本仓库的发布页面，不进入 Git 历史；样例的说明与实测数据只在加密的对照页面中提供。
+本目录收录对照页面的生成器与 MiniMax H3 工作流配方。视频文件存放在本仓库的发布页面，不进入 Git 历史；样例的说明与实测数据只在加密的对照页面中提供。
 
 | 路径 | 内容 |
 |---|---|
 | [`tools/build_page.py`](tools/build_page.py) | 对照页面生成器：把样例数据用访问密钥加密后写入页面 |
 | [`tools/page.html`](tools/page.html) | 对照页面模板：输入访问密钥后在浏览器内解密；以关键帧矩阵并列显示每个对比方案的样例，提供逐帧对照、同步播放、按系列浏览与可排序的明细表，并把样例视频依次缓存到本浏览器 |
 | [`tools/sw.js`](tools/sw.js) | 对照页面的 Service Worker：已缓存的样例视频与关键帧从本机缓存读取，未缓存的照常在线加载 |
-| [`a05/`](a05/) | A05 系列配方：各分辨率（480p、768p、960p、1080p、2K）的 ComfyUI API 格式 JSON（横屏与竖屏各一份）、README 与 ZIP，页面列出功能、分辨率与预计时长，发布于 <https://anetresearch.github.io/ANet-Entertainment/kllm/a05/> |
+| [`workflows/`](workflows/) | MiniMax H3 工作流配方，按系列列出（现有 A05 系列：480p、768p、960p、1080p、2K）：ComfyUI API 格式 JSON（横屏与竖屏各一份）、README 与 ZIP，页面列出功能、分辨率与预计时长，发布于 <https://anetresearch.github.io/ANet-Entertainment/kllm/workflows/> |
 
 ## 发布
 
