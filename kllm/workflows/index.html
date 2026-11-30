@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MiniMax H3 工作流配方</title>
+<style>
+:root {
+  --bg: #f6f6f4; --surface: #ffffff; --surface-2: #f0f1f3; --fg: #16181d; --muted: #5a606c; --line: #dadde3;
+  --accent: #c42a20; --accent-fg: #ffffff; --focus: #1f5fbf; --code: #eef0f3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1115; --surface: #171a20; --surface-2: #1f232b; --fg: #eceef2; --muted: #9ca3af; --line: #2b3039;
+    --accent: #ef4135; --accent-fg: #ffffff; --focus: #7aa7ff; --code: #232831;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1115; --surface: #171a20; --surface-2: #1f232b; --fg: #eceef2; --muted: #9ca3af; --line: #2b3039;
+  --accent: #ef4135; --accent-fg: #ffffff; --focus: #7aa7ff; --code: #232831;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+}
+a { color: var(--focus); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+header { border-bottom: 1px solid var(--line); background: var(--surface); }
+header .wrap { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+header b { font-size: 17px; }
+header span { color: var(--muted); font-size: 14px; }
+main.wrap { padding-top: 24px; padding-bottom: 40px; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+h2 { font-size: 18px; margin: 28px 0 4px; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.sd { color: var(--muted); margin: 0 0 10px; font-size: 14px; }
+.acts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
+.btn { display: inline-block; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 6px; padding: 7px 14px; text-decoration: none; font-size: 14px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn small { opacity: .8; margin-left: 6px; }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 9px 11px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.n { font-variant-numeric: tabular-nums; }
+td.w { white-space: normal; min-width: 220px; }
+.note { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+.box { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 4px 18px; font-size: 14px; }
+.box p { margin: 10px 0; }
+.box ul { margin: 10px 0; padding-left: 20px; }
+.box li { margin: 6px 0; }
+code { background: var(--code); border-radius: 4px; padding: 1px 5px; font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 16px 0 28px; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>kLLM</b><span>MiniMax H3 · 工作流配方</span></div></header>
+<main class="wrap">
+  <h1>MiniMax H3 工作流配方</h1>
+  <p class="lede">适用于 kLLM 0.2.9-rc.4 及以后的版本。每个配方为一份 ComfyUI API 格式的工作流 JSON，横屏与竖屏各一份；同一系列的配方生成方式相同，按分辨率区分。</p>
+  <div class="acts">
+    <a class="btn primary" href="kllm-h3-workflows-0.2.9-rc.4.zip" download>下载全部配方（ZIP）<small>9 KB</small></a>
+    <a class="btn" href="README.md">README</a>
+  </div>
+  <section id="a05">
+  <h2>A05 系列</h2>
+  <p class="sd">参考图与参考音频生成有声视频。480p 至 960p 为 A05，1080p 与 2K 为 A58，两者的底模与生成方式相同。</p>
+  <div class="tw"><table>
+    <thead><tr><th>配方</th><th>功能</th><th>分辨率（横屏 / 竖屏）</th><th>预计时长</th><th>下载</th></tr></thead>
+    <tbody>
+      <tr><td><b>A05</b> · 480p</td><td class="w">参考图与参考音频生成有声视频，快速出片</td><td class="n">864×480 / 480×864</td><td class="n">约 3.5–4.5 分钟</td><td><a href="a05-480p-landscape.json" download>横屏</a> · <a href="a05-480p-portrait.json" download>竖屏</a></td></tr>
+      <tr><td><b>A05</b> · 768p</td><td class="w">参考图与参考音频生成有声视频，标准画质</td><td class="n">1344×768 / 768×1344</td><td class="n">约 9–10 分钟</td><td><a href="a05-768p-landscape.json" download>横屏</a> · <a href="a05-768p-portrait.json" download>竖屏</a></td></tr>
+      <tr><td><b>A05</b> · 960p</td><td class="w">参考图与参考音频生成有声视频，较高画质</td><td class="n">1728×960 / 960×1728</td><td class="n">约 16 分钟</td><td><a href="a05-960p-landscape.json" download>横屏</a> · <a href="a05-960p-portrait.json" download>竖屏</a></td></tr>
+      <tr><td><b>A58</b> · 1080p</td><td class="w">与 A05 相同的底模与生成方式，原生 1080p 高清</td><td class="n">1920×1088 / 1088×1920</td><td class="n">约 23–25 分钟</td><td><a href="a58-1080p-landscape.json" download>横屏</a> · <a href="a58-1080p-portrait.json" download>竖屏</a></td></tr>
+      <tr><td><b>A58</b> · 2K（1440p）</td><td class="w">与 A05 相同的底模与生成方式，原生 2K 超高清</td><td class="n">2560×1440 / 1440×2560</td><td class="n">约 56–58 分钟</td><td><a href="a58-2k-landscape.json" download>横屏</a> · <a href="a58-2k-portrait.json" download>竖屏</a></td></tr>
+    </tbody>
+  </table></div>
+  </section>
+  <p class="note">预计时长为生成一段 15 秒视频的耗时，在 RTX 4080 SUPER 32 GB 上以 kLLM 0.2.9-rc.4 实测，横屏与竖屏均已测试；视频越短，耗时越短。切换配方后的第一个作业另需约 1 分钟加载模型。</p>
+  <h2>使用</h2>
+  <div class="box"><p>将 JSON 作为工作流图提交到实例的 ComfyUI 接口（<code>POST /prompt</code>）。节点 259 填写提示词、时长与参考文件，节点 63 填写随机种子，其余字段不修改。适用于 kLLM 0.2.9-rc.4 及以后的版本。</p></div>
+  <h2>输入说明</h2>
+  <div class="box"><ul>
+    <li>必填项：提示词（<code>prompt</code>，任意非空文本，不限最短长度）与第一张参考图（<code>ref_image_0</code>）。</li>
+    <li>时长（<code>seconds</code>）：1 至 15 秒的整数。模型按固定的帧数间隔生成，所请求的时长向上取整：1 秒输出 39 帧（约 1.6 秒），5 秒输出 124 帧（约 5.2 秒），15 秒输出 362 帧（约 15.1 秒）。768p 下 5 秒视频约 3 分钟。</li>
+    <li>参考槽位：A05 的文件为 <code>ref_image_0</code> 至 <code>ref_image_5</code>，A58 的文件为 <code>ref_image_0</code> 至 <code>ref_image_8</code>，均有 <code>ref_audio_0</code> 至 <code>ref_audio_2</code>。图片与音频之间没有配对要求，可任意组合，例如 2 张图片与 3 段音频。</li>
+    <li>不使用的槽位：保留键名，值填空字符串 <code>&quot;&quot;</code>。不要删除节点 259 的键或节点 303 的连线，否则请求不被识别。空槽位以空白图片或空白音频参与生成，因此提示词中的 <code>&lt;Picture n&gt;</code> 与 <code>&lt;Audio n&gt;</code> 始终对应第 n 个槽位（<code>ref_image_{n-1}</code>、<code>ref_audio_{n-1}</code>）。</li>
+  </ul></div>
+</main>
+<footer><div class="wrap">kLLM 0.2.9-rc.4</div></footer>
+</body>
+</html>
