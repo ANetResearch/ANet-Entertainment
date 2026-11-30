@@ -1,0 +1,92 @@
+{
+  "259": {
+    "class_type": "ReferenceInputs",
+    "_meta": {
+      "title": "参考输入"
+    },
+    "inputs": {
+      "prompt": "在此填写完整的提示词。",
+      "seconds": 15,
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.44,
+      "ref_image_0": "ref_image_0.jpg",
+      "ref_image_1": "ref_image_1.jpg",
+      "ref_image_2": "ref_image_2.jpg",
+      "ref_image_3": "ref_image_3.jpg",
+      "ref_image_4": "ref_image_4.png",
+      "ref_image_5": "ref_image_5.png",
+      "ref_audio_0": "ref_audio_0.wav",
+      "ref_audio_1": "ref_audio_1.wav",
+      "ref_audio_2": "ref_audio_2.wav"
+    }
+  },
+  "63": {
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "随机种子"
+    },
+    "inputs": {
+      "noise_seed": 42
+    }
+  },
+  "303": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "_meta": {
+      "title": "MiniMax H3 参考生视频"
+    },
+    "inputs": {
+      "prompt": [
+        "259",
+        18
+      ],
+      "width": [
+        "259",
+        19
+      ],
+      "height": [
+        "259",
+        20
+      ],
+      "length": [
+        "259",
+        21
+      ],
+      "ref_images.ref_image_0": [
+        "259",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "259",
+        1
+      ],
+      "ref_images.ref_image_2": [
+        "259",
+        2
+      ],
+      "ref_images.ref_image_3": [
+        "259",
+        3
+      ],
+      "ref_images.ref_image_4": [
+        "259",
+        4
+      ],
+      "ref_images.ref_image_5": [
+        "259",
+        5
+      ],
+      "ref_audios.ref_audio_0": [
+        "259",
+        15
+      ],
+      "ref_audios.ref_audio_1": [
+        "259",
+        16
+      ],
+      "ref_audios.ref_audio_2": [
+        "259",
+        17
+      ]
+    }
+  }
+}
