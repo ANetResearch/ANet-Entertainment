@@ -1,0 +1,4034 @@
+<!doctype html>
+<html lang="zh-CN" data-media="https://github.com/ANetResearch/ANet-Entertainment/releases/download/kllm-tecagi2026/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kLLM 高效可信推理引擎 · C 版 · BP 结构</title>
+<meta name="description" content="TEC-AGI 2026 路演演示稿（C 版 · BP 结构）">
+<link rel="stylesheet" href="runtime/base.css">
+<style>
+:root {
+  --bg: #F0EFEB;
+  --surface: #FFFFFF;
+  --surface-alt: #E7E5DE;
+  --ink: #161616;
+  --ink-2: #3F3E3A;
+  --ink-3: #63615B;
+  --line: #D5D2CA;
+  --line-strong: #B8B4AA;
+  --red: #E0201B;
+  --red-bright: #E93024;
+  --red-soft: rgba(224, 32, 27, 0.08);
+  --dark: #161616;
+  --dark-2: #222220;
+  --dark-line: rgba(255, 255, 255, 0.16);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--cjk);
+  padding: 32px 60px 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.slide-dark {
+  background: var(--dark);
+  color: #F5F4F0;
+  padding: 0;
+}
+
+/* Header */
+.hd {
+  flex-shrink: 0;
+  margin-bottom: 12px;
+}
+
+.hd-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hd-bar {
+  width: 7px;
+  height: 54px;
+  background: var(--red);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.hd-title {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.hd-title .sec {
+  color: var(--red);
+}
+
+.hd-sub {
+  margin-top: 6px;
+  padding-left: 23px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+/* Top KPI Strip */
+.kpi-strip {
+  flex-shrink: 0;
+  display: flex;
+  align-items: stretch;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  margin-bottom: 14px;
+  padding: 12px 10px;
+}
+
+.kpi-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2px 24px;
+  border-right: 1px solid var(--line);
+}
+
+.kpi-item:last-child {
+  border-right: none;
+}
+
+.kpi-num {
+  font-family: var(--num), var(--cjk);
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 1.02;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.kpi-num.accent {
+  color: var(--red);
+}
+
+.kpi-num .unit {
+  font-family: var(--cjk);
+  font-size: 28px;
+  font-weight: 700;
+  margin-left: 4px;
+  letter-spacing: 0;
+}
+
+.kpi-num .pre {
+  font-family: var(--cjk);
+  font-size: 32px;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.kpi-lbl {
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.28;
+  color: var(--ink-2);
+}
+
+.kpi-strip-media {
+  padding: 12px 16px;
+  gap: 18px;
+  align-items: center;
+}
+
+.kpi-vid-box {
+  position: relative;
+  width: 288px;
+  height: 162px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #0E0E0E;
+}
+
+.kpi-vid-box video {
+  width: 288px;
+  height: 162px;
+  object-fit: cover;
+  display: block;
+}
+
+.kpi-vid-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 4px 10px;
+  background: rgba(22, 22, 22, 0.82);
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Main Body */
+.bd {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row-2 {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+}
+
+.row-3 {
+  display: flex;
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Panels */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.panel-dark {
+  background: var(--dark);
+  color: #F5F4F0;
+  border: 1px solid #2C2C2A;
+}
+
+.panel-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.panel-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.panel-tag {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+/* Tables (minimum 22px body, 20px+ header) */
+.bp-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  table-layout: fixed;
+}
+
+.bp-table-fill {
+  flex: 1;
+  height: 100%;
+}
+
+.bp-table th {
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  text-align: left;
+  padding: 14px 18px;
+  border-bottom: 2px solid var(--ink);
+  border-right: 1px solid var(--line);
+  line-height: 1.25;
+}
+
+.bp-table th:last-child {
+  border-right: none;
+}
+
+.bp-table td {
+  font-size: 23px;
+  line-height: 1.4;
+  color: var(--ink);
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.bp-table td:last-child {
+  border-right: none;
+}
+
+.bp-table tr:last-child td {
+  border-bottom: none;
+}
+
+.bp-table td.col-key {
+  font-weight: 700;
+  color: var(--ink);
+  background: #FAF9F6;
+}
+
+.bp-table td.col-red {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.bp-table td .subline {
+  display: block;
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink-2);
+  line-height: 1.35;
+}
+
+.bp-table-compact th {
+  padding: 11px 16px;
+  font-size: 21px;
+}
+
+.bp-table-compact td {
+  padding: 11px 16px;
+  font-size: 22px;
+  line-height: 1.34;
+}
+
+/* Competitor Matrix (Slide 13) */
+.bp-matrix {
+  width: 100%;
+  flex: 1;
+  height: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  table-layout: fixed;
+}
+
+.bp-matrix th {
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 21px;
+  font-weight: 700;
+  text-align: center;
+  padding: 14px 12px;
+  border-bottom: 2px solid var(--ink);
+  border-right: 1px solid var(--line);
+  line-height: 1.28;
+}
+
+.bp-matrix th .th-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.bp-matrix th:first-child {
+  text-align: left;
+  padding-left: 20px;
+}
+
+.bp-matrix th.col-ours {
+  background: var(--dark);
+  color: #FFFFFF;
+  border-bottom-color: var(--red);
+}
+
+.bp-matrix th.col-ours .th-sub {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.bp-matrix td {
+  font-size: 22px;
+  line-height: 1.32;
+  text-align: center;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.bp-matrix td:first-child {
+  text-align: left;
+  padding-left: 20px;
+  font-weight: 700;
+  background: #FAF9F6;
+}
+
+.bp-matrix td.col-ours {
+  background: var(--red-soft);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sym-ok {
+  display: inline-block;
+  color: var(--red);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.sym-ok-dark {
+  color: var(--ink);
+}
+
+.sym-part {
+  display: inline-block;
+  color: var(--ink-2);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sym-none {
+  display: inline-block;
+  color: #A09D95;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.sym-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+/* Maturity Badges (Slide 11) */
+.m-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 3px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.m-prod {
+  background: var(--red);
+  color: #FFFFFF;
+}
+
+.m-online {
+  background: var(--dark);
+  color: #FFFFFF;
+}
+
+.m-pilot {
+  background: #FAF9F6;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+
+.m-plan {
+  background: var(--surface-alt);
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+}
+
+/* Bars & Charts */
+.bar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bar-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.bar-meta strong {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bar-meta .val-red {
+  color: var(--red);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.bar {
+  width: 100%;
+  height: 16px;
+  background: #E4E1D9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--red);
+  border-radius: 4px;
+  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.25s);
+}
+
+.bar.bar-base > i {
+  background: #68665F;
+}
+
+.bar.bar-dark > i {
+  background: var(--ink);
+}
+
+.slide.active .bar > i,
+html.static .bar > i {
+  width: var(--w);
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 20px;
+  color: var(--ink-2);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 16px;
+  height: 12px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Downward Arrow Connector (Slide 3) */
+.down-arrow-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* Conclusion Bar */
+.cbar {
+  flex-shrink: 0;
+  margin-top: 10px;
+  background: var(--dark);
+  color: #FFFFFF;
+  padding: 11px 22px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ctag {
+  background: var(--red);
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ctxt {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.28;
+  color: #FFFFFF;
+}
+
+/* Footnotes (only place allowed at 16px) */
+.fn {
+  flex-shrink: 0;
+  margin-top: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fn p {
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--ink-3);
+}
+
+.fn strong {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+/* Unified Footer */
+.ft {
+  flex-shrink: 0;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  color: var(--ink-3);
+  height: 30px;
+}
+
+.ft-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.ft-logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+.ft-slogan {
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+
+.ft-pg {
+  font-family: var(--num), var(--cjk);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.ft-pg strong {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.slide-dark .ft {
+  border-top-color: var(--dark-line);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.slide-dark .ft-left,
+.slide-dark .ft-slogan {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.slide-dark .ft-pg {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Cover & Ending (Slides 1 & 20) */
+.full-bg-vid {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.cover-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 16, 16, 0.94) 0%,
+    rgba(16, 16, 16, 0.84) 40%,
+    rgba(16, 16, 16, 0.36) 66%,
+    rgba(16, 16, 16, 0.14) 100%
+  );
+}
+
+.cover-layer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 52px 72px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cover-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cover-event {
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.88);
+  padding-left: 16px;
+  border-left: 4px solid var(--red-bright);
+}
+
+.cover-vid-note {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(22, 22, 22, 0.76);
+  padding: 7px 16px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.cover-main {
+  max-width: 960px;
+}
+
+.cover-wordmark {
+  height: 92px;
+  width: auto;
+  display: block;
+  margin-bottom: 22px;
+}
+
+.cover-kicker {
+  font-size: 28px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 14px;
+}
+
+.cover-h1 {
+  font-size: 68px;
+  font-weight: 800;
+  line-height: 1.16;
+  color: #FFFFFF;
+  margin-bottom: 22px;
+}
+
+.cover-claim {
+  display: inline-block;
+  font-size: 32px;
+  font-weight: 700;
+  color: #FFFFFF;
+  padding-bottom: 10px;
+  border-bottom: 4px solid var(--red-bright);
+  margin-bottom: 24px;
+}
+
+.cover-desc {
+  font-size: 24px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 780px;
+}
+
+.cover-brand-row {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cover-anet {
+  height: 38px;
+  width: auto;
+  display: block;
+}
+
+.cover-facts {
+  display: flex;
+  gap: 28px;
+  margin-top: 18px;
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.cover-facts strong {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+/* Slide 2: Market Status */
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.stage-card {
+  background: #FAF9F6;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--ink);
+  border-radius: 3px;
+  padding: 18px 20px;
+}
+
+.stage-card.active-stage {
+  border-top-color: var(--red);
+  background: #FFFFFF;
+}
+
+.stage-num {
+  font-family: var(--num), var(--cjk);
+  font-size: 42px;
+  color: var(--red);
+  line-height: 1;
+}
+
+.stage-name {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 6px;
+}
+
+.stage-rows {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+.stage-row-band {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 156px repeat(3, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.stage-row-lbl {
+  background: var(--surface-alt);
+  border-radius: 3px;
+  padding: 16px;
+  font-size: 23px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+}
+
+.stage-cell {
+  background: #FAF9F6;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 18px 20px;
+  font-size: 23px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+}
+
+.stage-cell.hl {
+  background: var(--red-soft);
+  border-color: rgba(224, 32, 27, 0.35);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.stage-arrow-bar {
+  margin-top: 16px;
+  background: var(--dark);
+  color: #FFFFFF;
+  padding: 14px 20px;
+  border-radius: 3px;
+  font-size: 21px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.ev-stat-box {
+  background: #FAF9F6;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--red);
+  border-radius: 3px;
+  padding: 18px 20px;
+  flex-shrink: 0;
+}
+
+.ev-stat-num {
+  font-family: var(--num), var(--cjk);
+  font-size: 72px;
+  line-height: 1;
+  color: var(--red);
+}
+
+.ev-stat-num .u {
+  font-family: var(--cjk);
+  font-size: 30px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.ev-stat-desc {
+  margin-top: 6px;
+  font-size: 22px;
+  color: var(--ink);
+  line-height: 1.32;
+}
+
+.vid-frame {
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #111111;
+  border: 1px solid var(--line);
+}
+
+.vid-frame video,
+.vid-frame img {
+  display: block;
+}
+
+.vid-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  background: rgba(22, 22, 22, 0.84);
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 2px;
+  line-height: 1.25;
+}
+
+/* Slide 4: Bottom Visual + Value Row */
+.val-row-4 {
+  display: flex;
+  gap: 18px;
+  height: 262px;
+  flex-shrink: 0;
+}
+
+.val-vid-4 {
+  position: relative;
+  width: 466px;
+  height: 262px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #111111;
+}
+
+.val-vid-4 video {
+  width: 466px;
+  height: 262px;
+  object-fit: cover;
+  display: block;
+}
+
+.val-panel-4 {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 16px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.val-grid-4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+}
+
+/* Slide 5: Solution Architecture */
+.arch-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.arch-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 280px 1fr 290px;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.arch-side {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.arch-side-title {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--ink);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--red);
+  flex-shrink: 0;
+}
+
+.arch-pill {
+  flex: 1;
+  background: #FAF9F6;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 12px 14px;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.arch-pill strong {
+  color: var(--ink);
+  font-size: 22px;
+  margin-bottom: 2px;
+}
+
+.arch-console {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.arch-console-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.arch-products {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  flex: 1;
+}
+
+.arch-prod {
+  border-radius: 4px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--line-strong);
+  background: #FAF9F6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.arch-prod.primary {
+  border-color: var(--red);
+  background: var(--red-soft);
+}
+
+.arch-prod-name {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.arch-prod.primary .arch-prod-name {
+  color: var(--red);
+}
+
+.arch-prod-desc {
+  font-size: 22px;
+  line-height: 1.44;
+  color: var(--ink-2);
+}
+
+.arch-actions {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.arch-act {
+  background: var(--dark);
+  color: #FFFFFF;
+  border-radius: 3px;
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.arch-feedback {
+  background: var(--surface-alt);
+  border: 1px dashed var(--ink-2);
+  border-radius: 3px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.arch-base {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.arch-base-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--red);
+  border-radius: 3px;
+  padding: 14px 18px;
+}
+
+.arch-base-card h4 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.arch-base-card p {
+  font-size: 22px;
+  color: var(--ink-2);
+  line-height: 1.32;
+}
+
+/* Slide 6: Product 1 kLLM */
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.donut-svg {
+  width: 124px;
+  height: 124px;
+  flex-shrink: 0;
+}
+
+.donut-arc {
+  stroke-dasharray: 314;
+  stroke-dashoffset: 314;
+  transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.slide.active .donut-arc,
+html.static .donut-arc {
+  stroke-dashoffset: 9.4;
+}
+
+.mini-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.mini-list li {
+  font-size: 22px;
+  line-height: 1.38;
+  color: var(--ink-2);
+  padding-left: 16px;
+  position: relative;
+}
+
+.mini-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 7px;
+  height: 7px;
+  background: var(--red);
+  border-radius: 1px;
+}
+
+.mini-list strong {
+  color: var(--ink);
+}
+
+.flow-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+  flex-shrink: 0;
+}
+
+.flow-4-step {
+  background: #FAF9F6;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--red);
+  border-radius: 3px;
+  padding: 12px 6px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.kpi-grid-6 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  flex: 1;
+}
+
+.kpi-box {
+  background: #FAF9F6;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.kpi-box-num {
+  font-family: var(--num), var(--cjk);
+  font-size: 54px;
+  line-height: 1.02;
+  color: var(--ink);
+}
+
+.kpi-box-num.red {
+  color: var(--red);
+}
+
+.kpi-box-lbl {
+  font-size: 20px;
+  color: var(--ink-2);
+  margin-top: 5px;
+  line-height: 1.24;
+}
+
+.deliver-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.deliver-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
+  border-radius: 3px;
+  padding: 12px 16px;
+}
+
+.deliver-item strong {
+  display: block;
+  font-size: 22px;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+
+.deliver-item span {
+  font-size: 22px;
+  color: var(--ink-2);
+  line-height: 1.3;
+}
+
+/* Slide 7: Tech 1 */
+.mech-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.mech-step {
+  background: #FAF9F6;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 12px 14px;
+}
+
+.mech-step-tag {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+
+.mech-step-txt {
+  font-size: 22px;
+  color: var(--ink);
+  line-height: 1.32;
+}
+
+.val-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.val-3-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--ink);
+  border-radius: 3px;
+  padding: 12px 16px;
+}
+
+.val-3-card strong {
+  display: block;
+  font-size: 22px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.val-3-card span {
+  font-size: 22px;
+  color: var(--ink-2);
+  line-height: 1.3;
+}
+
+/* Slide 8: Product 2 Token Hub */
+.step-card-v {
+  flex: 1;
+  background: #FAF9F6;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--red);
+  border-radius: 3px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.step-card-v h4 {
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.step-card-v p {
+  font-size: 22px;
+  line-height: 1.36;
+  color: var(--ink-2);
+}
+
+/* Slide 9: Tech 2 Model Sealing */
+.seal-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.seal-step {
+  background: #FAF9F6;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
+  border-radius: 3px;
+  padding: 12px 16px;
+}
+
+.seal-step h4 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.seal-step p {
+  font-size: 22px;
+  line-height: 1.32;
+  color: var(--ink-2);
+}
+
+.key-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+}
+
+.key-card {
+  background: #141414;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #2A2A28;
+}
+
+.key-card-hd {
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: #1E1E1C;
+}
+
+.key-card-hd.ok {
+  border-bottom: 2px solid var(--red);
+}
+
+.metric-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.metric-tile {
+  flex: 1;
+  background: #FAF9F6;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--ink);
+  border-radius: 3px;
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.metric-tile.accent {
+  border-left-color: var(--red);
+  background: var(--red-soft);
+}
+
+.metric-tile-num {
+  font-family: var(--num), var(--cjk);
+  font-size: 56px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.metric-tile.accent .metric-tile-num {
+  color: var(--red);
+}
+
+.metric-tile-lbl {
+  font-size: 22px;
+  color: var(--ink-2);
+  margin-top: 5px;
+  line-height: 1.3;
+}
+
+.venue-chip-dark {
+  background: #161616;
+  padding: 6px 14px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+}
+
+.venue-chip-light {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+}
+
+.venue-chip-dark img,
+.venue-chip-light img {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+
+/* Slide 10: Memory Side Card */
+.mem-stack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mem-card {
+  flex: 1;
+  background: #FAF9F6;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ink);
+  border-radius: 3px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mem-card.accent {
+  border-left-color: var(--red);
+  background: var(--red-soft);
+}
+
+.mem-card strong {
+  font-size: 23px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.mem-card.accent strong {
+  color: var(--red);
+}
+
+.mem-card span {
+  font-size: 22px;
+  line-height: 1.36;
+  color: var(--ink-2);
+}
+
+/* Slide 14: 19-Partner Logo Wall */
+.logo-wall-c {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.logo-wall-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.logo-grid-19 {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+}
+
+.logo-cell {
+  background: #FFFFFF;
+  border: 1px solid #E5E2DA;
+  border-radius: 3px;
+  height: 50px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-cell img {
+  max-width: 100%;
+  max-height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+.logo-cell-summary {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  height: 50px;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+/* Slide 15: Business Model 3 Columns */
+.biz-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+}
+
+.biz-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--ink);
+  border-radius: 4px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.biz-card.featured {
+  border-top-color: var(--red);
+}
+
+.biz-num {
+  font-family: var(--num), var(--cjk);
+  font-size: 48px;
+  line-height: 1;
+  color: var(--red);
+}
+
+.biz-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.biz-target {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-2);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-top: 6px;
+}
+
+.biz-sec-lbl {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--red);
+  margin-bottom: 6px;
+}
+
+.biz-text {
+  font-size: 23px;
+  line-height: 1.44;
+  color: var(--ink);
+}
+
+.biz-foot {
+  background: #FAF9F6;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ink);
+  border-radius: 3px;
+  padding: 12px 14px;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.32;
+}
+
+.biz-card.featured .biz-foot {
+  background: var(--red-soft);
+  border-left-color: var(--red);
+}
+
+/* Slide 16: Team Table */
+.team-person {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.team-photo {
+  width: 96px;
+  height: 120px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.team-name {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.team-role {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--red);
+  margin-left: 8px;
+}
+
+.team-cred {
+  margin-top: 6px;
+  font-size: 21px;
+  line-height: 1.36;
+  color: var(--ink-2);
+}
+
+.uni-bar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.uni-bar-lbl {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.uni-logos {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.uni-logos img {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Slide 17: Innovation Achievements */
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+.ach-col {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--ink);
+  border-radius: 4px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ach-col.hl {
+  border-top-color: var(--red);
+}
+
+.ach-num {
+  font-family: var(--num), var(--cjk);
+  font-size: 40px;
+  color: var(--red);
+  line-height: 1;
+}
+
+.ach-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.ach-foot {
+  background: #FAF9F6;
+  border-top: 1px solid var(--line);
+  padding: 10px 12px;
+  margin: 0 -20px -18px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.venue-bar-dark {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+/* Slide 18: GTM 5-Step Flow */
+.step-flow-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.step-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--ink);
+  border-radius: 3px;
+  padding: 12px 14px;
+}
+
+.step-box.accent {
+  border-left-color: var(--red);
+  background: var(--red-soft);
+}
+
+.step-box strong {
+  display: block;
+  font-size: 21px;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+
+.step-box span {
+  font-size: 20px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+/* Slide 19: Milestones & Hefei Support */
+.tl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.tl-item {
+  flex: 1;
+  background: #FAF9F6;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--ink);
+  border-radius: 3px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tl-item.done {
+  border-left-color: var(--red);
+  background: #FFFFFF;
+}
+
+.tl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.tl-stage {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.tl-item.done .tl-stage {
+  color: var(--red);
+}
+
+.tl-date {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.tl-desc {
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.support-item {
+  background: #FAF9F6;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--red);
+  border-radius: 3px;
+  padding: 12px 12px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.32;
+}
+
+/* Slide 20: Ending */
+.end-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 26px 0 30px;
+  max-width: 1020px;
+}
+
+.end-pt {
+  background: rgba(22, 22, 22, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-top: 3px solid var(--red-bright);
+  border-radius: 3px;
+  padding: 18px 20px;
+}
+
+.end-pt strong {
+  display: block;
+  font-size: 24px;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+
+.end-pt span {
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.38;
+}
+
+.end-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.end-qr {
+  width: 118px;
+  height: 118px;
+  background: #FFFFFF;
+  padding: 8px;
+  border-radius: 4px;
+  display: block;
+}
+
+.end-info {
+  font-size: 22px;
+  line-height: 1.56;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.end-info strong {
+  color: #FFFFFF;
+}
+.team-cred {
+  font-size: 22px;
+  line-height: 1.36;
+}
+
+.deliver-photo-row {
+  display: flex;
+  gap: 16px;
+  height: 132px;
+  flex-shrink: 0;
+  align-items: stretch;
+}
+
+.deliver-photo-box {
+  width: 235px;
+  height: 132px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #141414;
+}
+
+.deliver-photo-box img {
+  width: 235px;
+  height: 132px;
+  object-fit: cover;
+  display: block;
+}
+
+.deliver-cards-2 {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.deliver-cards-2 .val-3-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="stage">
+<!-- Slide 1: Cover -->
+<section class="slide slide-dark" data-title="项目封面">
+  <video class="full-bg-vid" data-src="g3-p01-martial-duel-v.mp4" poster="img/gen/g3-p01-courtyard-wide.jpg" muted loop playsinline preload="none"></video>
+  <div class="cover-scrim"></div>
+  <div class="cover-layer">
+    <div class="cover-top fade" style="--d:.1s">
+      <div class="cover-event">TEC-AGI 2026 全国通用人工智能创新应用大赛 · AI+元宇宙专项赛</div>
+      <div class="cover-vid-note">本页视频由 kLLM 驱动的 AutoDL MiniMax H3 服务生成</div>
+    </div>
+
+    <div class="cover-main">
+      <img class="cover-wordmark rise" style="--d:.18s" src="img/brand/kllm-wordmark-light.svg" alt="kLLM">
+      <div class="cover-kicker rise" style="--d:.26s">kLLM 高效可信推理引擎 × Token Hub</div>
+      <h1 class="cover-h1 rise" style="--d:.34s">面向大语言模型与视频生成的<br>异构推理基础设施</h1>
+      <div class="cover-claim rise" style="--d:.44s">让可信智能，成为普惠的生产力。</div>
+      <p class="cover-desc rise" style="--d:.52s">让同样的显卡产出更多，让模型敢交付第三方算力，让企业用得起、管得住。</p>
+      <div class="cover-facts rise" style="--d:.6s">
+        <span>AutoDL 生产记录：<strong>7 种卡型</strong></span>
+        <span>消费级 RTX 4080 SUPER 承担 <strong>97%</strong> 任务</span>
+        <span>两周生成 <strong>38 小时以上</strong>视频</span>
+      </div>
+      <div class="cover-brand-row fade" style="--d:.68s">
+        <img class="cover-anet" src="img/brand/anet-logo.svg" alt="Agent Network">
+      </div>
+    </div>
+
+    <footer class="ft">
+      <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+      <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+      <div class="ft-pg"><strong>01</strong> / 20</div>
+    </footer>
+  </div>
+  <aside class="notes">（右侧武术对决视频自动起播）各位评委好，我是查特查特科技 CEO 宋金珂，我们的使命是让可信智能成为普惠的生产力。眼前这段高速交锋画面，正是由我们在 AutoDL 上的 kLLM 视频服务生成。我们打造的是面向大语言模型与视频生成的异构推理基础设施。（约 18 秒）</aside>
+</section>
+
+<!-- Slide 2: Market Status -->
+<section class="slide" data-title="市场现状">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">市场现状</span>：AI 推理迈入多模态高并发，算力主战场转向高效运营</h2>
+    </div>
+    <p class="hd-sub">应用形态向长视频与智能体演进，推理基础设施正从单一调用走向异构协同与全链路治理</p>
+  </header>
+
+  <div class="bd">
+    <div class="row-2">
+      <div class="panel rise" style="flex: 0 0 65%; --d:.15s">
+        <div class="panel-hd">
+          <span class="panel-title">应用形态与推理基础设施诉求演进</span>
+          <span class="panel-tag">从单点调用到异构运营</span>
+        </div>
+
+        <div class="stage-grid">
+          <div class="stage-card">
+            <div class="stage-num">01</div>
+            <div class="stage-name">文本对话与知识检索</div>
+          </div>
+          <div class="stage-card">
+            <div class="stage-num">02</div>
+            <div class="stage-name">视频生成与长上下文</div>
+          </div>
+          <div class="stage-card active-stage">
+            <div class="stage-num">03</div>
+            <div class="stage-name">企业智能体与跨端协同</div>
+          </div>
+        </div>
+
+        <div class="stage-rows">
+          <div class="stage-row-band">
+            <div class="stage-row-lbl">业务能力</div>
+            <div class="stage-cell">单轮问答、文档总结与基础知识库</div>
+            <div class="stage-cell">480p 至 2K 视频生成、多参考素材与复杂推理</div>
+            <div class="stage-cell hl">多模型协同调用、业务流程执行与终端联动</div>
+          </div>
+          <div class="stage-row-band">
+            <div class="stage-row-lbl">设施诉求</div>
+            <div class="stage-cell">基于通用推理栈完成单机或小集群部署</div>
+            <div class="stage-cell">消费级与多代际异构显卡提速，缩短生成等待</div>
+            <div class="stage-cell hl">模型资产密封交付、按题选模降费与四级审计</div>
+          </div>
+        </div>
+
+        <div class="stage-arrow-bar">
+          <span>并发量、异构复杂度与可信边界要求持续扩大</span>
+          <span>2027 年智能终端与智能体普及率超 70% [3]</span>
+        </div>
+      </div>
+
+      <div class="panel rise" style="flex: 1; gap: 14px; --d:.25s">
+        <div class="panel-hd" style="margin-bottom: 2px;">
+          <span class="panel-title">外部需求证据</span>
+          <span class="panel-tag">国内公开统计</span>
+        </div>
+
+        <div class="ev-stat-box">
+          <div class="ev-stat-num"><span class="count" data-to="140">140</span><span class="u">万亿+</span></div>
+          <div class="ev-stat-desc">我国日均 Token 调用量（2026-03）[1]</div>
+        </div>
+
+        <div class="ev-stat-box">
+          <div class="ev-stat-num"><span class="count" data-to="16">16</span><span class="u">倍</span></div>
+          <div class="ev-stat-desc">中国企业级 MaaS 调用量年增长（2025）[2]</div>
+        </div>
+
+        <div class="vid-frame" style="flex: 1; min-height: 280px; width: 100%;">
+          <video data-src="g3-p03-lakeside-dawn-v.mp4" poster="img/gen/g3-p03-lakeside-dawn.jpg" muted loop playsinline preload="none" style="width: 100%; height: 100%; object-fit: cover;"></video>
+          <div class="vid-badge">本页视频由 kLLM 驱动 AutoDL 服务生成</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.35s">
+    <span class="ctag">市场判断</span>
+    <span class="ctxt">需求重心正向推理侧转移，行业需要在存量异构显卡上同步补齐效率、可信与治理能力。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>[1] 2026-03 公开报道；[2] IDC《中国 AI 云市场》2025；[3]《国务院关于深入实施“人工智能+”行动的意见》（国发〔2025〕11 号，2025-08）。</p>
+    <p><strong>口径：</strong>外部统计反映宏观推理趋势，不代表本公司业绩或可获收入；本页视频由 kLLM 驱动的 AutoDL MiniMax H3 服务生成。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>02</strong> / 20</div>
+  </footer>
+  <aside class="notes">（三阶段演进与外部大数字依次显现）市场现状看，AI 推理已迈入多模态高并发阶段，算力主战场正转向高效运营。我国日均 Token 调用量超一百四十万亿，企业级 MaaS 年增十六倍，行业亟需把已建算力真正用好，右下角航拍视频亦由我们在 AutoDL 上的服务生成。（约 20 秒）</aside>
+</section>
+
+<!-- Slide 3: Market Pain Points -->
+<section class="slide" data-title="市场痛点">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">市场痛点</span>：智算平均使用率约三成，推理落地存在三道缺口</h2>
+    </div>
+    <p class="hd-sub">重资产智算集群建成后未能充分产出，根源在于部署前、运行中与调用后的核心能力缺失</p>
+  </header>
+
+  <div class="kpi-strip kpi-strip-media rise" style="--d:.12s">
+    <div class="kpi-vid-box">
+      <video data-src="g3-p02-idle-datacenter-v.mp4" poster="img/gen/g3-p02-idle-datacenter.jpg" muted loop playsinline preload="none"></video>
+      <div class="kpi-vid-cap">kLLM 驱动 AutoDL 生成</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num accent"><span class="pre">约</span><span class="count" data-to="30">30</span><span class="unit">%</span></div>
+      <div class="kpi-lbl">智算中心平均算力使用率（行业测算）[1]</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="pre">约</span><span class="count" data-to="77">77</span><span class="unit">分钟</span></div>
+      <div class="kpi-lbl">单卡原样工作流生成 15 秒视频（背景实测）[2]</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num">3<span class="unit">道缺口</span></div>
+      <div class="kpi-lbl">跑得慢 · 不敢交 · 管不住</div>
+    </div>
+  </div>
+
+  <div class="bd">
+    <table class="bp-table bp-table-fill rise" style="--d:.22s">
+      <colgroup>
+        <col style="width: 15%">
+        <col style="width: 28%">
+        <col style="width: 27%">
+        <col style="width: 30%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>生命周期阶段</th>
+          <th>典型缺口与发生环节</th>
+          <th>对业务与算力方的影响</th>
+          <th>需要补齐的能力</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-key">部署上线前</td>
+          <td>异构卡型适配繁琐，通用视频工作流框架依赖重</td>
+          <td>存量消费级与多代际显卡难以直接投入规模生产</td>
+          <td class="col-red">单文件离线交付与自动显存放置<span class="subline">按显存自动调度，降低跨代部署门槛</span></td>
+        </tr>
+        <tr>
+          <td class="col-key">异构运行中</td>
+          <td>单卡节点吞吐偏低；第三方算力缺少权重边界保护</td>
+          <td>单机产出不足，模型持有方不敢向第三方算力交付</td>
+          <td class="col-red">大模型与视频双加速 + 模型密封<span class="subline">提高单位算力产出，保障权重与租约边界</span></td>
+        </tr>
+        <tr>
+          <td class="col-key">企业调用后</td>
+          <td>普遍统一调用强模型，缺少预算熔断与审计沉淀</td>
+          <td>调用费用难以控制，有效处置流程无法沉淀复用</td>
+          <td class="col-red">按题选模网关与四级预算审计<span class="subline">插件接入既有网关，沉淀可审核 SOP</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="down-arrow-wrap fade" style="--d:.32s">
+      <svg width="44" height="22" viewBox="0 0 44 22" fill="none">
+        <path d="M4 3L22 18L40 3" stroke="#E0201B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.36s">
+    <span class="ctag">痛点本质</span>
+    <span class="ctxt">已建成的算力没有被充分用好，亟需统一推理基础设施打通“跑得快、敢交付、管得住”。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>[1] 浪潮人工智能研究院行业测算；[2] 团队 2026-11 实测（单张 RTX 4080 SUPER，官方原样工作流，2 图，4,601 秒）。</p>
+    <p><strong>口径：</strong>约 77 分钟为官方原样工作流背景事实，仅作问题说明，不与后文 kLLM 实测相除；本页视频由 kLLM 驱动的 AutoDL MiniMax H3 服务生成。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>03</strong> / 20</div>
+  </footer>
+  <aside class="notes">（约 30% 横幅与三行缺口表展开）痛点非常清晰：行业测算智算平均使用率仅约三成，存在部署前、运行中、调用后三道缺口。官方原样工作流单张 RTX 4080 SUPER 生成十五秒视频背景实测约七十七分钟，同时存在模型不敢交付与企业调用缺乏管控的问题。（约 21 秒）</aside>
+</section>
+
+<!-- Slide 4: Market Space -->
+<section class="slide" data-title="市场空间">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">市场空间</span>：安徽已建 8.55 万 P 底座，万 P 算力提效释放亿元级价值</h2>
+    </div>
+    <p class="hd-sub">以芜湖与合肥两市为首个区域市场，契合国家“人工智能+”推动智能算力普惠高效的政策导向</p>
+  </header>
+
+  <div class="kpi-strip rise" style="--d:.12s">
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="6.4" data-dec="1">6.4</span><span class="unit">万 P</span></div>
+      <div class="kpi-lbl">芜湖集群智能算力（2026-07）[1]</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="2.15" data-dec="2">2.15</span><span class="unit">万 P</span></div>
+      <div class="kpi-lbl">合肥自建智算能力（2026-09）[2]</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="8.55" data-dec="2">8.55</span><span class="unit">万 P</span></div>
+      <div class="kpi-lbl">芜湖 + 合肥首个区域市场合计</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num accent">1.3–4.1<span class="unit">亿元/年</span></div>
+      <div class="kpi-lbl">1 万 P 释放价值（情景测算，非收入预测）[3]</div>
+    </div>
+  </div>
+
+  <div class="bd">
+    <table class="bp-table bp-table-fill rise" style="--d:.2s">
+      <colgroup>
+        <col style="width: 21%">
+        <col style="width: 24%">
+        <col style="width: 26%">
+        <col style="width: 29%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>区域与政策板块</th>
+          <th>可核验规模与现状</th>
+          <th>重点产业与载体</th>
+          <th>与 kLLM 采购和运营的关联</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-key">长三角枢纽芜湖集群</td>
+          <td>智能算力 6.4 万 P（2026-07）[1]</td>
+          <td>文创大视听、工业制造、医疗健康词元三大专区</td>
+          <td class="col-red">文创视听与词元推理密集，需提升单位 P 产出</td>
+        </tr>
+        <tr>
+          <td class="col-key">合肥自建智算底座</td>
+          <td>自建智算 2.15 万 P（2026-09）[2]</td>
+          <td>“巢湖明月”量超融合、“飞星一号”集群</td>
+          <td class="col-red">适合城市算力池基准测试与联合运营试点</td>
+        </tr>
+        <tr>
+          <td class="col-key">国家与省级政策信号</td>
+          <td>安徽全省 3.5 万 P（2025-06）；国发〔2025〕11 号 [4]</td>
+          <td>强化算力统筹与供需匹配，培育 MaaS 与智能体服务</td>
+          <td class="col-red">鼓励创新算力运营模式，推动供给普惠高效</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="val-row-4 rise" style="--d:.3s">
+      <div class="val-vid-4">
+        <video data-src="g3-p14-valley-compute-v.mp4" poster="img/gen/g3-p14-valley-compute.jpg" muted loop playsinline preload="none"></video>
+        <div class="vid-badge">kLLM 驱动 AutoDL 服务生成</div>
+      </div>
+
+      <div class="val-panel-4">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--ink); padding-bottom: 8px;">
+          <span style="font-size: 24px; font-weight: 800; color: var(--ink);">已适配 1 万 P 推理算力年释放算力价值</span>
+          <span style="font-size: 20px; font-weight: 700; color: var(--red);">情景测算，非收入预测 [3]</span>
+        </div>
+
+        <div class="val-grid-4">
+          <div class="bar-row">
+            <div class="bar-meta"><span>Kimi K3 · 8×B300（1.27×）</span><span class="val-red">1.30 亿元</span></div>
+            <div class="bar" style="height: 18px;"><i style="--w: 32%; --d:.35s"></i></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>GLM-5.3-Flash · 8×H200（1.68×）</span><span class="val-red">2.48 亿元</span></div>
+            <div class="bar" style="height: 18px;"><i style="--w: 61%; --d:.42s"></i></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>GLM-5.3 · 8×H200（2.36×）</span><span class="val-red">3.53 亿元</span></div>
+            <div class="bar" style="height: 18px;"><i style="--w: 87%; --d:.49s"></i></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>GLM-5.3 · 8×B300（2.95×）</span><span class="val-red">4.05 亿元</span></div>
+            <div class="bar" style="height: 18px;"><i style="--w: 100%; --d:.56s"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.38s">
+    <span class="ctag">机会判断</span>
+    <span class="ctxt">芜湖与合肥已具备 8.55 万 P 现成算力基础，在存量集群上提升推理产出具备直接的业务价值。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>[1] 芜湖集群 2026-07 公开数据；[2] 合肥 2026-09 公开数据；[3] 团队 24/70/6 流量容量建模；[4] 国务院国发〔2025〕11 号。</p>
+    <p><strong>口径：</strong>区域算力规模不等于本公司可获收入；1.3–4.1 亿元为情景测算（非收入预测），按 1 万 P、全年 8,760 小时、70% 利用率与统一的算力单价假设，乘以（1 − 1/建模倍数）测算，不等于利润；本页视频由 kLLM 驱动的 AutoDL MiniMax H3 服务生成。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>04</strong> / 20</div>
+  </footer>
+  <aside class="notes">（顶部数字条、供给表与下方山谷航拍显现）看市场空间，芜湖与合肥已建成八点五五万 P 智算能力，构成首个区域市场。按已适配一万 P 推理算力做情景测算，每年可释放一点三至四点一亿元算力价值；这是情景测算而非收入预测，体现为少购设备或承接新增业务。（约 22 秒）</aside>
+</section>
+
+<!-- Slide 5: Solution Architecture -->
+<section class="slide" data-title="解决方案总图">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">解决方案</span>：kLLM 与 Token Hub 闭环协同，重构异构推理基础设施</h2>
+    </div>
+    <p class="hd-sub">向下统筹消费级至数据中心异构显卡，向上承接企业按题选模与合规治理，全链路形成计量与校准闭环</p>
+  </header>
+
+  <div class="bd">
+    <div class="arch-wrap">
+      <div class="arch-main rise" style="--d:.15s">
+        <div class="arch-side">
+          <div class="arch-side-title">任务与多模态输入</div>
+          <div class="arch-pill"><strong>大语言模型推理</strong>对话、长上下文与知识检索</div>
+          <div class="arch-pill"><strong>视频生成任务</strong>480p–2K、2–15 秒、最多 12 个参考素材</div>
+          <div class="arch-pill"><strong>企业多模型调用</strong>跨部门与跨项目网关流量</div>
+        </div>
+
+        <div class="arch-console">
+          <div class="arch-console-hd">
+            <span>统一异构推理与治理中枢</span>
+            <span style="font-size: 20px; color: var(--red); font-weight: 700;">兼容 vLLM / SGLang / ComfyUI / 既有网关</span>
+          </div>
+
+          <div class="arch-products">
+            <div class="arch-prod primary">
+              <div class="arch-prod-name">kLLM 高效可信推理引擎</div>
+              <div class="arch-prod-desc">视频侧：Rust/CUDA 单文件离线引擎<br>大模型侧：SGLang 企业版优化配方<br>可信侧：模型密封与在线签名租约</div>
+            </div>
+            <div class="arch-prod">
+              <div class="arch-prod-name">Token Hub 企业大模型网关</div>
+              <div class="arch-prod-desc">选模侧：质量预测与成本决策解耦<br>治理侧：四级预算配额、熔断与审计<br>知识侧：外发检查与可审核 SOP</div>
+            </div>
+          </div>
+
+          <div class="arch-actions">
+            <div class="arch-act">自动显存放置<br>32–96 GB</div>
+            <div class="arch-act">密钥派生密封<br>一单位一密钥</div>
+            <div class="arch-act">签名租约下发<br>工作流加密</div>
+            <div class="arch-act">逐题成本选模<br>调预算不重训</div>
+            <div class="arch-act">四级配额熔断<br>哈希链审计</div>
+          </div>
+
+          <div class="arch-feedback">
+            <span>闭环回流：逐任务加密计量与审计链</span>
+            <span style="color: var(--red);">↺ 平台对账反馈 &nbsp;|&nbsp; ↺ 行业质量校准</span>
+          </div>
+        </div>
+
+        <div class="arch-side">
+          <div class="arch-side-title">可信产出与生态</div>
+          <div class="arch-pill"><strong>智算中心与云商</strong>提升单位 P 产出与闲卡变现</div>
+          <div class="arch-pill"><strong>企业与模型持有方</strong>权重可控交付与调用治理</div>
+          <div class="arch-pill"><strong>ANet 开源生态</strong>接入 10 余硬件平台、12,315 种设备</div>
+        </div>
+      </div>
+
+      <div class="arch-base rise" style="--d:.28s">
+        <div class="arch-base-card">
+          <h4>技术底座 1：异构推理加速</h4>
+          <p>覆盖四代显卡架构；生产出现 7 种卡型（国产算力规划中）</p>
+        </div>
+        <div class="arch-base-card">
+          <h4>技术底座 2：密封与机密推理</h4>
+          <p>源自 SCX 与 STIP 顶会机制；运行态按需组合可信硬件</p>
+        </div>
+        <div class="arch-base-card">
+          <h4>技术底座 3：感知选模与治理</h4>
+          <p>插件接入既有网关；既有隐私平台获 8 项信通院认证经历</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.36s">
+    <span class="ctag">系统优势</span>
+    <span class="ctxt">不要求客户替换现有生态，可与 vLLM、SGLang、可信硬件及既有网关灵活组合。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>查特查特产品架构基线；Agent Network 开源智能体网络生态统计。</p>
+    <p><strong>口径：</strong>覆盖四代架构（Ampere、Ada、Hopper、Blackwell）与 AutoDL 生产出现 7 种卡型分别统计；Magi-2、国产算力与闲时分布式推理处于规划中；信通院认证属既有隐私平台经历。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>05</strong> / 20</div>
+  </footer>
+  <aside class="notes">（闭环架构图与底层三栏底座展开）我们的解决方案是 kLLM 与 Token Hub 双产品闭环。中央双核联动五项控制动作，底部通过加密计量与哈希链审计形成回流反馈，可与主流推理栈、既有网关及可信硬件灵活组合，并向上对接开源智能体网络生态。（约 20 秒）</aside>
+</section>
+
+<!-- Slide 6: Product 1 kLLM -->
+<section class="slide" data-title="产品 1-kLLM">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">产品 1-kLLM</span>：一个文件离线部署，两周生产交付超 38 小时视频</h2>
+    </div>
+    <p class="hd-sub">以 Rust/CUDA 原生视频引擎与 SGLang 大模型配方为底座，贯通异构加速、密封授权与计量对账</p>
+  </header>
+
+  <div class="bd">
+    <div class="row-3">
+      <div class="panel rise" style="flex: 0 0 29%; --d:.14s">
+        <div class="panel-hd">
+          <span class="panel-title">异构硬件底座</span>
+          <span class="panel-tag">AutoDL 占比</span>
+        </div>
+        <div class="donut-wrap">
+          <svg class="donut-svg" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#E4E1D9" stroke-width="14"/>
+            <circle class="donut-arc" cx="60" cy="60" r="50" fill="none" stroke="#E0201B" stroke-width="14" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+            <text x="60" y="68" text-anchor="middle" fill="#161616" font-family="Bebas Neue, sans-serif" font-size="38" font-weight="700">97%</text>
+          </svg>
+          <div>
+            <div style="font-size: 22px; font-weight: 700; color: var(--ink);">消费级卡主力生产</div>
+            <div style="font-size: 20px; color: var(--ink-2); margin-top: 4px; line-height: 1.3;">97% 任务跑在 RTX 4080 SUPER</div>
+          </div>
+        </div>
+        <ul class="mini-list">
+          <li><strong>覆盖四代架构：</strong>Ampere、Ada、Hopper、Blackwell</li>
+          <li><strong>生产出现 7 种卡型：</strong>4080S / 4080 / 5090 / PRO 6000 / PRO 5000 / A40 / vGPU</li>
+          <li><strong>模型进展：</strong>MiniMax H3 在产；Magi-2 适配规划中</li>
+        </ul>
+      </div>
+
+      <div class="panel rise" style="flex: 0 0 41%; justify-content: space-between; --d:.2s">
+        <div class="panel-hd">
+          <span class="panel-title">AutoDL 生产服务与运行闭环</span>
+          <span class="panel-tag">2026-11-18 上线</span>
+        </div>
+        <div class="vid-frame" style="flex: 1; width: 100%; min-height: 350px;">
+          <video data-src="g3-p12-rain-combat-v.mp4" poster="img/gen/g3-p12-rain-attire.jpg" muted loop playsinline preload="none" style="width: 100%; height: 100%; object-fit: cover;"></video>
+          <div class="vid-badge">本页视频由 kLLM 驱动 AutoDL 服务生成</div>
+        </div>
+        <div class="flow-4">
+          <div class="flow-4-step">1. 在线激活</div>
+          <div class="flow-4-step">2. 签名租约</div>
+          <div class="flow-4-step">3. 加密下发</div>
+          <div class="flow-4-step">4. 计量对账</div>
+        </div>
+      </div>
+
+      <div class="panel rise" style="flex: 1; --d:.26s">
+        <div class="panel-hd">
+          <span class="panel-title">两周生产指标</span>
+          <span class="panel-tag">逐作业计量</span>
+        </div>
+        <div class="kpi-grid-6">
+          <div class="kpi-box">
+            <div class="kpi-box-num red"><span class="count" data-to="13000">13000</span>+</div>
+            <div class="kpi-box-lbl">两周累计任务</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-num red"><span class="count" data-to="99">99</span>%</div>
+            <div class="kpi-box-lbl">任务完成率</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-num"><span class="count" data-to="38">38</span>h+</div>
+            <div class="kpi-box-lbl">累计视频时长</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-num"><span class="count" data-to="6300">6300</span>+</div>
+            <div class="kpi-box-lbl">单日峰值任务</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-num"><span class="count" data-to="100">100</span>+</div>
+            <div class="kpi-box-lbl">在线实例峰值</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-num"><span class="count" data-to="35">35</span>个</div>
+            <div class="kpi-box-lbl">480p–2K 工作流</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="deliver-4 rise" style="--d:.32s">
+      <div class="deliver-item">
+        <strong>离线单文件交付</strong>
+        <span>Rust 与 CUDA 内置内核，不依赖 Python 或 ComfyUI</span>
+      </div>
+      <div class="deliver-item">
+        <strong>兼容既有接口</strong>
+        <span>兼容 ComfyUI 接口，2–15 秒、最多 12 参考素材</span>
+      </div>
+      <div class="deliver-item">
+        <strong>开源社区版</strong>
+        <span>Apache-2.0（PyPI 0.1.0），配合 vLLM/SGLang</span>
+      </div>
+      <div class="deliver-item">
+        <strong>大模型集群配方</strong>
+        <span>基于 SGLang 优化，GLM-5.3 已在东南亚云商上线</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.38s">
+    <span class="ctag">产品验证</span>
+    <span class="ctxt">kLLM 已在 AutoDL 生产服务中运行，GLM-5.3 推理服务已在某东南亚领先云服务商上线。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>AutoDL 我方面板逐作业计量（2026-11-18 至 2026-12-01，单日峰值在 2026-11-30）；kLLM 产品交付记录。</p>
+    <p><strong>口径：</strong>覆盖四代架构与 AutoDL 生产出现 7 种卡型分别统计，Hopper（H200）不在 AutoDL 生产卡型中；本页视频由 kLLM 驱动的 AutoDL MiniMax H3 服务生成。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>06</strong> / 20</div>
+  </footer>
+  <aside class="notes">（雨夜格斗视频起播，右侧六格生产数字显现）先看产品一 kLLM，单个离线文件交付，不依赖 Python、PyTorch 或 ComfyUI。它在 AutoDL 两周交付一万三千余任务、完成率百分之九十九、累计生成超三十八小时视频，九成七任务跑在消费级显卡，这段雨夜打斗正由该服务生成。（约 22 秒）</aside>
+</section>
+
+<!-- Slide 7: Core Tech 1 Acceleration -->
+<section class="slide" data-title="核心技术 1-推理加速">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">核心技术 1-推理加速</span>：大模型输出最高 4.89×，单卡视频提速约三分之一</h2>
+    </div>
+    <p class="hd-sub">大模型侧按卡型与流量优化集群配方，视频侧以原生引擎接管全链路，不换硬件释放更高产能</p>
+  </header>
+
+  <div class="bd">
+    <div class="row-2">
+      <div class="panel rise" style="flex: 0 0 49%; justify-content: space-between; --d:.14s">
+        <div>
+          <div class="panel-hd" style="margin-bottom: 10px;">
+            <span class="panel-title">同请求、同张 RTX 4080 SUPER 视频实测</span>
+            <span class="panel-tag">768p · 15 秒</span>
+          </div>
+          <div class="vid-frame" style="width: 826px; height: 288px; margin: 0 auto;">
+            <video data-src="compare.mp4" poster="img/poster/compare-poster.jpg" muted loop playsinline preload="none" style="width: 826px; height: 288px; object-fit: contain; background: #0E0E0E;"></video>
+          </div>
+          <div style="margin-top: 10px; font-size: 21px; color: var(--ink-2); display: flex; justify-content: space-between;">
+            <span>左：原镜像 ComfyUI <strong>921 秒</strong>（15.4 分）</span>
+            <span>右：kLLM <strong style="color: var(--red);">601 秒</strong>（10.0 分，快 35%）</span>
+          </div>
+        </div>
+
+        <div class="mech-3">
+          <div class="mech-step">
+            <div class="mech-step-tag">现有方法限制</div>
+            <div class="mech-step-txt">脚本框架重、通用配方未适配流量</div>
+          </div>
+          <div class="mech-step">
+            <div class="mech-step-tag">我们的新做法</div>
+            <div class="mech-step-txt">原生视频引擎 + SGLang 定制配方</div>
+          </div>
+          <div class="mech-step">
+            <div class="mech-step-tag">带来的能力</div>
+            <div class="mech-step-txt">消费级卡商用，集群产出倍增</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel rise" style="flex: 1; justify-content: space-between; --d:.22s">
+        <div>
+          <div class="panel-hd" style="margin-bottom: 10px;">
+            <span class="panel-title">基准实测对比</span>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:#68665F"></i>基线配置</span>
+              <span><i class="legend-dot" style="background:#E0201B"></i>kLLM 方案</span>
+            </div>
+          </div>
+
+          <div style="font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 10px;">一、大语言模型输出吞吐（对照原版 SGLang，2026-09）</div>
+          <div class="bar-group">
+            <div class="bar-row">
+              <div class="bar-meta"><span>GLM-5.3 · 8×B300 输出</span><span class="val-red">3,894 → 19,047 tok/s（4.89×）</span></div>
+              <div class="bar bar-base" style="height: 11px;"><i style="--w: 20.4%; --d:.25s"></i></div>
+              <div class="bar" style="height: 15px;"><i style="--w: 100%; --d:.32s"></i></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>GLM-5.3 · 8×H200 满载输出</span><span class="val-red">1,746 → 6,866 tok/s（3.93×）</span></div>
+              <div class="bar bar-base" style="height: 11px;"><i style="--w: 25.4%; --d:.36s"></i></div>
+              <div class="bar" style="height: 15px;"><i style="--w: 100%; --d:.42s"></i></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>24/70/6 流量建模（8×B300）</span><span class="val-red">2.21M → 6.52M tok/分（2.95×）</span></div>
+              <div class="bar bar-base" style="height: 11px;"><i style="--w: 33.9%; --d:.46s"></i></div>
+              <div class="bar" style="height: 15px;"><i style="--w: 100%; --d:.52s"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding-top: 12px; border-top: 1px solid var(--line);">
+          <div style="font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 10px;">二、消费级单卡视频用时（RTX 4080S · 768p · 15 秒）</div>
+          <div class="bar-group">
+            <div class="bar-row">
+              <div class="bar-meta"><span>原镜像 ComfyUI（同一请求）</span><strong>921 秒（15.4 分）</strong></div>
+              <div class="bar bar-base" style="height: 14px;"><i style="--w: 100%; --d:.56s"></i></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>kLLM 同一请求实测</span><span class="val-red">601 秒（快 35%）</span></div>
+              <div class="bar" style="height: 16px;"><i style="--w: 65.3%; --d:.62s"></i></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>kLLM 生产环境热态中位</span><span class="val-red">约 460 秒（7.7 分）</span></div>
+              <div class="bar" style="height: 16px;"><i style="--w: 50%; --d:.68s"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="val-3 rise" style="--d:.34s">
+      <div class="val-3-card">
+        <strong>多档吞吐同步提升</strong>
+        <span>8×B300 冷输入 2.03×、缓存读 1.67×；H200 成本建模降 57.7%</span>
+      </div>
+      <div class="val-3-card">
+        <strong>多卡型跨阶段验证</strong>
+        <span>早期单卡 A40（768p/4 秒）由 1,245 秒缩至 998 秒（−19.8%）</span>
+      </div>
+      <div class="val-3-card">
+        <strong>双场景共享底座</strong>
+        <span>同一基础设施同时覆盖大模型集群与视频生成</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.38s">
+    <span class="ctag">产品化价值</span>
+    <span class="ctxt">大语言模型与视频生成双路径均取得可核验的实测提速，直接提升现有显卡产出。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>团队 2026-09 大模型实测、2026-10-25 A40 记录与 2026-11 同请求（6 图 3 音）实测；AutoDL 1,400 余个同规格生产任务中位。</p>
+    <p><strong>口径：</strong>8×B300 为企业版 NVFP4 对照原版 SGLang 官方 FP8（非同精度，各 5 次中位）；24/70/6 为流量容量建模；视频画质仅客观记录不评判，不同实验不合并。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>07</strong> / 20</div>
+  </footer>
+  <aside class="notes">（左侧同屏对比视频起播，右侧对比条展开）核心技术一是异构推理加速。大模型侧 GLM-5.3 八卡 B300 输出吞吐达四点八九倍，属非同精度五次中位对比，冷输入两倍、缓存读一点六七倍；八卡 H200 满载三点九三倍。视频侧同卡同请求由九百二十一秒缩至六百零一秒，生产热态中位约七点七分钟。（约 23 秒）</aside>
+</section>
+
+<!-- Slide 8: Product 2 Token Hub -->
+<section class="slide" data-title="产品 2-Token Hub">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">产品 2-Token Hub</span>：每一道题交给合适模型，用得起更管得住留得下</h2>
+    </div>
+    <p class="hd-sub">以插件无缝接入企业既有大模型网关，将逐题成本选模、四级预算审计与经验沉淀合为一体</p>
+  </header>
+
+  <div class="kpi-strip rise" style="--d:.12s">
+    <div class="kpi-item">
+      <div class="kpi-num accent">−<span class="count" data-to="66">66</span><span class="unit">%</span></div>
+      <div class="kpi-lbl">制造企业 1,000 题生产回放单题费用 [1]</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num accent">+<span class="count" data-to="2.2" data-dec="1">2.2</span><span class="unit">pp</span></div>
+      <div class="kpi-lbl">同批回答质量评分（0.658 → 0.680）[1]</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num">4<span class="unit">级管控</span></div>
+      <div class="kpi-lbl">组织 / 团队 / 项目 / 成员配额与熔断</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="2">2</span><span class="unit">家企业</span></div>
+      <div class="kpi-lbl">已开通 Token Hub 企业账户</div>
+    </div>
+  </div>
+
+  <div class="bd">
+    <div class="row-2">
+      <div class="panel panel-dark rise" style="flex: 0 0 52%; justify-content: space-between; --d:.18s">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <span style="font-size: 23px; font-weight: 700; color: #FFFFFF;">网关路由器插件架构与真实工作台</span>
+          <span style="font-size: 20px; color: var(--red-bright); font-weight: 700;">质量与成本解耦</span>
+        </div>
+        <div style="background: #FFFFFF; border-radius: 3px; padding: 8px; flex: 1; min-height: 290px; display: flex; align-items: center; justify-content: center;">
+          <img src="img/fig/qa-gateway.jpg" alt="Router Plugin 架构" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;">
+        </div>
+        <div style="display: flex; gap: 16px; align-items: center; margin-top: 12px;">
+          <img src="img/gen/g3-p10-workbench-macro.jpg" alt="Token Hub 路由桌面" style="width: 264px; height: 148px; object-fit: cover; border-radius: 3px; border: 1px solid rgba(255,255,255,0.22); flex-shrink: 0;">
+          <div style="font-size: 22px; line-height: 1.4; color: rgba(255,255,255,0.9);">
+            <strong style="color: #FFFFFF;">调预算不重训：</strong><br>
+            7 模型能力画像（10,323 题）→ 行业校准（1,108 题）→ 逐题成本感知选模。
+          </div>
+        </div>
+      </div>
+
+      <div class="panel rise" style="flex: 1; justify-content: space-between; --d:.24s">
+        <div class="panel-hd" style="margin-bottom: 10px;">
+          <span class="panel-title">企业级选模、治理与沉淀闭环</span>
+          <span class="panel-tag">试点已验收</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; flex: 1;">
+          <div class="step-card-v">
+            <h4>01 按题选模 · 降低调用费用</h4>
+            <p>独立四层基准 14,465 题中，较最强单模型节省 74.2%–91.9%，质量差 −0.30 至 −4.33 个百分点。</p>
+          </div>
+          <div class="step-card-v">
+            <h4>02 预算与审计 · 管得住、查得清</h4>
+            <p>支持日周月四级配额与软硬熔断；识别贵模型做琐事；提供哈希链审计与外发敏感检查。</p>
+          </div>
+          <div class="step-card-v">
+            <h4>03 经验沉淀 · 留得下组织能力</h4>
+            <p>从会话与工单提炼可审核的 SOP（按场景验证）；BET 推理预算与 TeamCache 处于研究阶段。</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 20px; color: var(--ink-2);">
+          <span><strong>交付：</strong>既有网关插件 + 治理台</span>
+          <span><strong>认证经历：</strong>既有隐私平台 8 项信通院认证</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.34s">
+    <span class="ctag">企业价值</span>
+    <span class="ctxt">在不替换既有网关的前提下，帮助企业兼顾调用降费、预算可控与组织经验复用。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>[1] 某头部制造企业生产网关试点验收（2026-07 至 2026-09）；团队独立四层基准测试（29 数据集画像、15 份手册校准）。</p>
+    <p><strong>口径：</strong>−66% 与 +2.2pp 为 1,000 题真实多轮会话回放结果，非已实现现网账单节省；独立基准与生产回放不合并；信通院认证为既有隐私平台记录，不等同于全线认证。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>08</strong> / 20</div>
+  </footer>
+  <aside class="notes">（顶部数字条与路由架构显现）产品二是 Token Hub，以插件接入企业既有网关，把每道题交给合适模型。在头部制造企业一千题真实多轮会话生产回放中，单题费用降百分之六十六、回答质量升二点二个百分点，已通过验收，并配套四级配额熔断与哈希链审计。（约 21 秒）</aside>
+</section>
+
+<!-- Slide 9: Core Tech 2 Model Sealing -->
+<section class="slide" data-title="核心技术 2-模型密封">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">核心技术 2-模型密封</span>：吞吐损失不超 0.3%，让模型敢交付第三方算力</h2>
+    </div>
+    <p class="hd-sub">融合密钥派生变换、签名租约管控与顶会机密推理研究，使模型资产、企业数据与算力供给各守边界</p>
+  </header>
+
+  <div class="bd">
+    <div class="row-2">
+      <div class="panel rise" style="flex: 0 0 69%; justify-content: space-between; gap: 14px; --d:.14s">
+        <div class="seal-steps">
+          <div class="seal-step">
+            <h4>01 权重密钥派生变换</h4>
+            <p>密钥变换封装权重，无有效密钥仅输出噪声。</p>
+          </div>
+          <div class="seal-step">
+            <h4>02 签名租约与加密下发</h4>
+            <p>一单位一密钥，在线激活并逐任务加密计量。</p>
+          </div>
+          <div class="seal-step">
+            <h4>03 机密推理按需组合</h4>
+            <p>结合 STIP/SCX 边界隔离，按需组合可信硬件。</p>
+          </div>
+        </div>
+
+        <div class="key-compare">
+          <div class="key-card">
+            <div class="key-card-hd ok"><span>持有正确密钥</span><span style="color: var(--red-bright);">正常生成画面</span></div>
+            <video data-src="key.mp4" poster="img/poster/key-poster.jpg" muted loop playsinline preload="none" style="width: 100%; height: 336px; object-fit: contain; background: #0E0E0E; display: block;"></video>
+          </div>
+          <div class="key-card">
+            <div class="key-card-hd"><span>无有效密钥</span><span style="color: rgba(255,255,255,0.72);">仅输出噪声</span></div>
+            <video data-src="nokey.mp4" poster="img/poster/cloud-poster.jpg" muted loop playsinline preload="none" style="width: 100%; height: 336px; object-fit: contain; background: #0E0E0E; display: block;"></video>
+          </div>
+        </div>
+
+        <div style="padding: 12px 16px; background: #FAF9F6; border: 1px solid var(--line); border-radius: 3px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0;">
+          <div style="font-size: 22px; color: var(--ink); line-height: 1.32;">
+            <strong>生态与论文：</strong>隐私算法已进入华为 MindSpore / MindArmour；STIP 评测六类模型至 70B。
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+            <span class="venue-chip-light"><img src="img/venues/sigcomm.svg" alt="SIGCOMM"></span>
+            <span class="venue-chip-dark"><img src="img/venues/ndss.svg" alt="NDSS"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel rise" style="flex: 1; --d:.22s">
+        <div class="panel-hd" style="margin-bottom: 10px;">
+          <span class="panel-title">关键实测与论文指标</span>
+          <span class="panel-tag">分口径验证</span>
+        </div>
+        <div class="metric-stack">
+          <div class="metric-tile accent">
+            <div class="metric-tile-num">≤ 0.3%</div>
+            <div class="metric-tile-lbl">kLLM 密封吞吐损失（单张 A40，并发 16）</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-tile-num">0.5562</div>
+            <div class="metric-tile-lbl">所测模型精度一致（明文 0.5560，密封 0.5562）</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-tile-num">208 ms</div>
+            <div class="metric-tile-lbl">SCX 单 Token 时延（明文 202 ms，仅增 6 ms）</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-tile-num">125×</div>
+            <div class="metric-tile-lbl">SCX 较论文全 TEE 对照（26 秒）提速</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.34s">
+    <span class="ctag">业务价值</span>
+    <span class="ctxt">以不超过 0.3% 的密封吞吐损失守住权重边界，降低商业模型交付第三方算力的顾虑。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>kLLM 单卡 A40（Qwen3-1.7B/8B）密封实测；SCX（ACM SIGCOMM 2025 Table 6，LLaMA-70B）；STIP（NDSS 2026）。</p>
+    <p><strong>口径：</strong>精度测自 Qwen3-1.7B MMLU；客户端持钥模式吞吐代价约 7%（单独实验）；125× 为 SCX 论文对比全 TEE（上下文 8），非 kLLM 相对明文加速；STIP 生产测试时延增约 12%；论文与产品分别验证。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>09</strong> / 20</div>
+  </footer>
+  <aside class="notes">（三步机制与持钥、无钥对照视频同步起播）核心技术二是模型密封。左侧持正确密钥正常生成，右侧无密钥只输出噪声。单卡 A40 实测密封吞吐损失不超过百分之零点三，所测模型精度一致，Qwen3-1.7B 的 MMLU 明文零点五五六零、密封零点五五六二。SCX 论文方案较全 TEE 对照快约一百二十五倍。（约 22 秒）</aside>
+</section>
+
+<!-- Slide 10: Core Tech 3 Heterogeneous Adaptation -->
+<section class="slide" data-title="核心技术 3-异构适配">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">核心技术 3-异构适配</span>：一次构建四卡即装即跑，闲置显卡转为可售产能</h2>
+    </div>
+    <p class="hd-sub">按 32 GB 至 96 GB 显存自动决定模型权重放置，无需手工配置即可跨代际显卡规模化交付</p>
+  </header>
+
+  <div class="bd">
+    <div class="row-2">
+      <div class="panel rise" style="flex: 0 0 49%; justify-content: space-between; gap: 14px; --d:.14s">
+        <div class="panel-hd" style="margin-bottom: 0;">
+          <span class="panel-title">同一 2K 15 秒请求 · 四卡同屏实测</span>
+          <span class="panel-tag">52–146 分钟</span>
+        </div>
+
+        <div style="display: flex; gap: 14px; align-items: stretch;">
+          <div class="vid-frame" style="width: 548px; height: 356px; flex-shrink: 0;">
+            <video data-src="gpu4.mp4" poster="img/poster/gpu4-poster.jpg" muted loop playsinline preload="none" style="width: 548px; height: 356px; object-fit: contain; background: #0E0E0E;"></video>
+          </div>
+          <div class="mem-stack">
+            <div class="mem-card">
+              <strong>32 GB 显卡</strong>
+              <span>权重在主机内存与显卡间自动流转</span>
+            </div>
+            <div class="mem-card accent">
+              <strong>96 GB 显卡</strong>
+              <span>权重常驻显卡，一次构建零手工配置</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 16px; align-items: center; padding-top: 12px; border-top: 1px solid var(--line);">
+          <div class="vid-frame" style="width: 426px; height: 240px; flex-shrink: 0;">
+            <video data-src="g3-p13-mounted-archery-v.mp4" poster="img/gen/g3-p13-steppe-horse.jpg" muted loop playsinline preload="none" style="width: 426px; height: 240px; object-fit: cover;"></video>
+            <div class="vid-badge">kLLM 驱动 AutoDL 服务生成</div>
+          </div>
+          <div style="font-size: 22px; line-height: 1.44; color: var(--ink-2);">
+            <strong style="color: var(--ink); display: block; margin-bottom: 6px;">消费级显卡生产示例</strong>
+            本页骑射视频由 kLLM 驱动的 AutoDL MiniMax H3 服务生成，消费级显卡承担 97% 生产任务。
+          </div>
+        </div>
+      </div>
+
+      <div class="panel rise" style="flex: 1; justify-content: space-between; gap: 16px; --d:.22s">
+        <div style="display: flex; align-items: center; justify-content: space-between; background: var(--red-soft); border: 1px solid rgba(224,32,27,0.3); border-radius: 3px; padding: 14px 18px;">
+          <div>
+            <div style="font-size: 23px; font-weight: 700; color: var(--ink);">RTX 5090 / RTX PRO 6000 / RTX PRO 5000</div>
+            <div style="font-size: 20px; color: var(--ink-2); margin-top: 4px;">三种新卡上 60 个测试任务全部零配置完成</div>
+          </div>
+          <div style="font-family: var(--num), var(--cjk); font-size: 64px; line-height: 1; color: var(--red); flex-shrink: 0;">60 / 60</div>
+        </div>
+
+        <div>
+          <div style="font-size: 23px; font-weight: 700; color: var(--ink); margin-bottom: 12px;">一、同版本跨卡 768p 15 秒用时（A05，越短越快）</div>
+          <div class="bar-group" style="gap: 12px;">
+            <div class="bar-row">
+              <div class="bar-meta"><span>RTX 4080 SUPER（32 GB）</span><strong>598 秒</strong></div>
+              <div class="bar bar-base" style="height: 16px;"><i style="--w: 100%; --d:.25s"></i></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>RTX PRO 5000</span><strong>430 秒</strong></div>
+              <div class="bar bar-dark" style="height: 16px;"><i style="--w: 71.9%; --d:.32s"></i></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>RTX 5090</span><span class="val-red">275 秒</span></div>
+              <div class="bar" style="height: 16px;"><i style="--w: 46%; --d:.39s"></i></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>RTX PRO 6000（96 GB）</span><span class="val-red">245 秒</span></div>
+              <div class="bar" style="height: 16px;"><i style="--w: 41%; --d:.46s"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding-top: 14px; border-top: 1px solid var(--line);">
+          <div style="font-size: 23px; font-weight: 700; color: var(--ink); margin-bottom: 12px;">二、8 卡 RTX 4080 SUPER 整机折算产能（两口径分列）</div>
+          <div class="bar-group" style="gap: 14px;">
+            <div class="bar-row">
+              <div class="bar-meta"><span>同一请求实测：原镜像约 31 → kLLM 约 48 条/时</span><span class="val-red">+53%</span></div>
+              <div class="bar bar-base" style="height: 12px;"><i style="--w: 49.2%; --d:.52s"></i></div>
+              <div class="bar bar-dark" style="height: 15px;"><i style="--w: 76.2%; --d:.58s"></i></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>生产中位折算：kLLM 约 63 条/时（约 2 倍）</span><span class="val-red">百台年多 1,370 万条</span></div>
+              <div class="bar" style="height: 18px;"><i style="--w: 100%; --d:.65s"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.36s">
+    <span class="ctag">产能价值</span>
+    <span class="ctxt">一套构建自动适配多代际显卡，让消费级与闲置设备具备可计量的规模交付能力。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>2026-11-30 至 2026-12-01 同版本四卡实测；AutoDL 生产中位与 8 卡整机产能折算（768p/15 秒，8 个单卡实例）。</p>
+    <p><strong>口径：</strong>31→48 条/时为同一请求实测（+53%），约 63 条/时为生产中位数折算（约 2 倍），两口径分开统计；百台闲时 12 小时全年约 1,370→2,740 万条属容量测算，非销量或收入；闲时分布式规划中；本页视频由 kLLM 驱动的 AutoDL MiniMax H3 服务生成。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>10</strong> / 20</div>
+  </footer>
+  <aside class="notes">（四卡实测与骑射视频起播，右侧对比条展开）核心技术三是异构自适应。同一构建按三十二至九十六 GB 显存自动放置权重，三种新卡六十个测试全部完成。八卡 4080 SUPER 整机按同请求实测由三十一条提至四十八条每小时，按生产中位数折算约六十三条、约两倍，百台闲时容量测算全年多出一千三百七十万条，骑射视频亦由该服务生成。（约 21 秒）</aside>
+</section>
+<!-- Slide 11: Product Delivery & Maturity -->
+<section class="slide" data-title="产品交付">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">产品交付</span>：能力成熟度清晰分级，成熟模块先行交付验收</h2>
+    </div>
+    <p class="hd-sub">明确区分已在生产运行、商用上线、试点验收与研发规划模块，降低政企与算力中心评估门槛</p>
+  </header>
+
+  <div class="kpi-strip rise" style="--d:.12s">
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="2">2</span><span class="unit">条主线</span></div>
+      <div class="kpi-lbl">kLLM 推理引擎与 Token Hub 网关</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num accent">1<span class="unit">个文件</span></div>
+      <div class="kpi-lbl">视频原生引擎离线交付形态</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num">Apache-2.0</div>
+      <div class="kpi-lbl">社区版开源协议（PyPI 0.1.0）</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num">4<span class="unit">级标注</span></div>
+      <div class="kpi-lbl">工程与交付成熟度透明分级</div>
+    </div>
+  </div>
+
+  <div class="bd">
+    <table class="bp-table bp-table-fill rise" style="--d:.2s">
+      <colgroup>
+        <col style="width: 23%">
+        <col style="width: 19%">
+        <col style="width: 24%">
+        <col style="width: 34%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>产品 / 交付模块</th>
+          <th>能力成熟度</th>
+          <th>交付载体</th>
+          <th>客户交付内容与验收点</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-key">kLLM 视频原生引擎</td>
+          <td><span class="m-badge m-prod">已在生产运行</span></td>
+          <td>单个离线可执行文件 + 租约</td>
+          <td>不依赖 Python 或 ComfyUI；兼容 ComfyUI 接口、35 工作流与逐任务计量对账</td>
+        </tr>
+        <tr>
+          <td class="col-key">kLLM 大模型企业版配方</td>
+          <td><span class="m-badge m-online">商用上线 / 标准化</span></td>
+          <td>基于 SGLang 企业优化包</td>
+          <td>面向 B300 / H200 等异构集群，在客户自有硬件与真实负载上按吞吐验收</td>
+        </tr>
+        <tr>
+          <td class="col-key">Token Hub 企业网关</td>
+          <td><span class="m-badge m-pilot">试点验收 / 2 家开通</span></td>
+          <td>既有网关插件 + 治理台</td>
+          <td>历史会话回放评估、四级预算配额熔断、哈希链审计与可审核 SOP（按场景验证）</td>
+        </tr>
+        <tr>
+          <td class="col-key">Magi-2、国产算力与闲时推理</td>
+          <td><span class="m-badge m-plan">适配与研发规划中</span></td>
+          <td>2027 迭代与联合运营包</td>
+          <td>按 2027 路线推进；BET 推理预算与 TeamCache 上下文复用处于研究阶段</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="deliver-photo-row rise" style="--d:.3s">
+      <div class="deliver-photo-box">
+        <img src="img/gen/g3-p05-node-macro.jpg" alt="离线交付算力节点">
+      </div>
+      <div class="deliver-cards-2">
+        <div class="val-3-card">
+          <strong>开源试用与免费基准测试</strong>
+          <span>社区版配合原版 vLLM / SGLang；支持在自有硬件与真实负载上出具验证报告</span>
+        </div>
+        <div class="val-3-card">
+          <strong>不替换既有基础设施</strong>
+          <span>兼容主流推理栈与既有网关，运行态保护可按需组合可信硬件</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.36s">
+    <span class="ctag">组合交付</span>
+    <span class="ctxt">以已上线的成熟模块先行交付验收，规划项清晰标注边界，与客户既有生态平滑组合。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>查特查特 2026-12-01 产品交付基线与 2027 研发计划。</p>
+    <p><strong>口径：</strong>规划项（Magi-2、国产算力、闲时分布式推理）与研究储备（BET、TeamCache）均不作为现网已交付能力承诺。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>11</strong> / 20</div>
+  </footer>
+  <aside class="notes">（成熟度表展开）产品交付上，我们如实标注各模块工程阶段。视频单文件引擎与大模型配方已商用运行，Token Hub 已试点验收，Magi-2、国产算力与闲时分布式明确标在规划中，客户验收预期清晰透明。（约 19 秒）</aside>
+</section>
+
+<!-- Slide 12: Target Customers -->
+<section class="slide" data-title="目标客户">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">目标客户</span>：聚焦四类买方主体，以真实负载基准测试分层切入</h2>
+    </div>
+    <p class="hd-sub">围绕算力使用率、视频成本、模型安全分发与企业调用治理四类痛点，明确对接入口与验收指标</p>
+  </header>
+
+  <div class="kpi-strip rise" style="--d:.12s">
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="4">4</span><span class="unit">类客群</span></div>
+      <div class="kpi-lbl">算力方 · 内容平台 · 模型方 · 企业</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num accent"><span class="count" data-to="40">40</span><span class="unit">家目标池</span></div>
+      <div class="kpi-lbl">公开资料定向研究的集团与平台企业</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="7">7</span><span class="unit">大区域</span></div>
+      <div class="kpi-lbl">目标客户池覆盖全国范围</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num">安徽</div>
+      <div class="kpi-lbl">芜湖与合肥为首个区域市场</div>
+    </div>
+  </div>
+
+  <div class="bd">
+    <table class="bp-table bp-table-fill rise" style="--d:.2s">
+      <colgroup>
+        <col style="width: 19%">
+        <col style="width: 26%">
+        <col style="width: 26%">
+        <col style="width: 29%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>目标客群</th>
+          <th>核心诉求与市场信号</th>
+          <th>已有方案与增量缺口</th>
+          <th>切入与验证重点</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-key">算力中心与云厂商</td>
+          <td>智算集群已建成，平均使用率约 30%，亟需提升单位 P 产出</td>
+          <td>通用推理栈配置粗放，存量与消费级显卡难以转化为高产产能</td>
+          <td class="col-red">自有硬件免费基准测试<span class="subline">验证吞吐与产能提升，推进联合运营</span></td>
+        </tr>
+        <tr>
+          <td class="col-key">视频与内容平台</td>
+          <td>480p 至 2K 视频生成并发高、单条任务等待时间长</td>
+          <td>现行 ComfyUI 部署依赖重、跨代新卡调参维护复杂</td>
+          <td class="col-red">同请求提速与跨卡对比<span class="subline">验证 35% 提速及多卡零配置交付</span></td>
+        </tr>
+        <tr>
+          <td class="col-key">商业模型持有方</td>
+          <td>希望扩展第三方算力渠道，同时避免核心权重裸露外泄</td>
+          <td>明文部署风险高，全硬件加密方案推理延迟代价大</td>
+          <td class="col-red">一单位一密钥密封验证<span class="subline">核验 ≤0.3% 吞吐损失与精度一致</span></td>
+        </tr>
+        <tr>
+          <td class="col-key">大模型应用企业</td>
+          <td>企业级 MaaS 调用量快速增长，多模型费用高且缺审计</td>
+          <td>统一调用强模型缺少按题路由、四级熔断与经验沉淀</td>
+          <td class="col-red">历史真实会话回放验证<span class="subline">量化单题降费、回答质量与审计接入</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cbar rise" style="--d:.34s">
+    <span class="ctag">分层切入</span>
+    <span class="ctxt">四类客群均以自有硬件或真实历史负载上的可对比验证报告作为合作起点。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>查特查特公开资料定向研究（7 大区域 40 家目标池）与现有项目交付实践。</p>
+    <p><strong>口径：</strong>40 家目标池为公开资料定向研究名单，不代表已签约客户或确定商业承诺；合作按项目验证推进。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>12</strong> / 20</div>
+  </footer>
+  <aside class="notes">（四类客群表逐行显现）目标客户聚焦算力中心与云厂商、视频内容平台、商业模型持有方和大模型应用企业。我们基于公开资料定向研究了七大区域四十家目标池，均以自有硬件或真实负载的免费基准测试作为合作起点。（约 20 秒）</aside>
+</section>
+
+<!-- Slide 13: Competitor Analysis -->
+<section class="slide" data-title="竞品分析">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">竞品分析</span>：不替代现有主流生态，在现有显卡补齐加速、密封与治理</h2>
+    </div>
+    <p class="hd-sub">横向对标四类代表性方案，客观区分公开能力、我方实测能力与规划或按需组合项</p>
+  </header>
+
+  <div class="kpi-strip rise" style="--d:.12s">
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="4">4</span><span class="unit">类方案</span></div>
+      <div class="kpi-lbl">工作流 · 推理引擎 · 机密硬件 · 路由网关</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="5">5</span><span class="unit">项维度</span></div>
+      <div class="kpi-lbl">覆盖效率、异构、交付、安全与治理</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num accent">双场景</div>
+      <div class="kpi-lbl">大语言模型与视频生成共用同一底座</div>
+    </div>
+  </div>
+
+  <div class="bd">
+    <table class="bp-matrix rise" style="--d:.2s">
+      <colgroup>
+        <col style="width: 24%">
+        <col style="width: 19%">
+        <col style="width: 19%">
+        <col style="width: 19%">
+        <col style="width: 19%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>核心能力维度</th>
+          <th class="col-ours">kLLM + Token Hub<span class="th-sub">我方实测 / 规划标注</span></th>
+          <th>工作流与推理引擎<span class="th-sub">ComfyUI / vLLM / SGLang 等</span></th>
+          <th>机密云与加密硬件<span class="th-sub">Jeddak / Tinfoil / SPU 等</span></th>
+          <th>模型路由网关<span class="th-sub">OpenRouter / LiteLLM 等</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>大语言模型集群推理加速</td>
+          <td class="col-ours"><span class="sym-ok">✓</span><span class="sym-note">SGLang 配方实测</span></td>
+          <td><span class="sym-ok sym-ok-dark">✓</span><span class="sym-note">公开推理引擎能力</span></td>
+          <td><span class="sym-none">•</span></td>
+          <td><span class="sym-none">•</span></td>
+        </tr>
+        <tr>
+          <td>视频多卡加速与单文件离线</td>
+          <td class="col-ours"><span class="sym-ok">✓</span><span class="sym-note">生产运行与实测</span></td>
+          <td><span class="sym-part">△</span><span class="sym-note">工作流脚本依赖重</span></td>
+          <td><span class="sym-none">•</span></td>
+          <td><span class="sym-none">•</span></td>
+        </tr>
+        <tr>
+          <td>消费级至数据中心异构适配</td>
+          <td class="col-ours"><span class="sym-ok">✓</span><span class="sym-note">4 代实测 / 国产规划</span></td>
+          <td><span class="sym-part">△</span><span class="sym-note">按硬件或手工调参</span></td>
+          <td><span class="sym-part">△</span><span class="sym-note">依赖专用加密硬件</span></td>
+          <td><span class="sym-none">•</span></td>
+        </tr>
+        <tr>
+          <td>模型密封与运行态机密保护</td>
+          <td class="col-ours"><span class="sym-ok">✓</span><span class="sym-note">密封实测 / 硬件可组合</span></td>
+          <td><span class="sym-none">•</span></td>
+          <td><span class="sym-ok sym-ok-dark">✓</span><span class="sym-note">专用机密云 / 硬件</span></td>
+          <td><span class="sym-none">•</span></td>
+        </tr>
+        <tr>
+          <td>按题成本路由与企业级治理</td>
+          <td class="col-ours"><span class="sym-ok">✓</span><span class="sym-note">生产网关试点验收</span></td>
+          <td><span class="sym-none">•</span></td>
+          <td><span class="sym-none">•</span></td>
+          <td><span class="sym-ok sym-ok-dark">✓</span><span class="sym-note">公开网关管理能力</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cbar rise" style="--d:.34s">
+    <span class="ctag">核心优势</span>
+    <span class="ctxt">同类方案多聚焦单一环节，我们在现有显卡上补齐加速、密封与治理闭环，且可与主流方案组合。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>公开资料（含 MindIE、赤兔、NEAR AI、蚂蚁密算 MPU、格尔、Portkey、腾讯云 CMR、阿里云百炼）；查特查特实测基线。</p>
+    <p><strong>口径：</strong>定位示意非同条件性能排名；✓ 公开能力或我方实测，△ 部分覆盖或依赖特定条件，• 非核心定位或未见明确公开信息；国产算力规划中、可信硬件按需组合。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>13</strong> / 20</div>
+  </footer>
+  <aside class="notes">（能力矩阵逐行展开）竞品分析上，我们客观标注同类方案公开能力与我方实测。推理引擎、机密硬件与路由网关各解单一环节，我们在客户现有显卡上同时覆盖大模型与视频，补齐加速、密封与治理，且能与现有生态组合。（约 20 秒）</aside>
+</section>
+
+<!-- Slide 14: Partnerships & Ecosystem -->
+<section class="slide" data-title="合作与应用基础">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">合作与应用基础</span>：三条商业主线完成落地验证，沉淀 19 家产业生态</h2>
+    </div>
+    <p class="hd-sub">严格区分已生产上线、试点验收、团队相关项目与产业生态伙伴，以可核实进展夯实复制基础</p>
+  </header>
+
+  <div class="kpi-strip rise" style="--d:.12s">
+    <div class="kpi-item">
+      <div class="kpi-num accent"><span class="count" data-to="2">2</span><span class="unit">项上线</span></div>
+      <div class="kpi-lbl">kLLM 生产与商用上线服务</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="1">1</span><span class="unit">项验收</span></div>
+      <div class="kpi-lbl">Token Hub 生产网关试点验收</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="2">2</span><span class="unit">家开通</span></div>
+      <div class="kpi-lbl">已开通 Token Hub 企业账户</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="19">19</span><span class="unit">家伙伴</span></div>
+      <div class="kpi-lbl">部分服务客户与产业生态标识</div>
+    </div>
+  </div>
+
+  <div class="bd">
+    <table class="bp-table bp-table-compact bp-table-fill rise" style="--d:.18s">
+      <colgroup>
+        <col style="width: 24%">
+        <col style="width: 19%">
+        <col style="width: 22%">
+        <col style="width: 35%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>合作与验证项目</th>
+          <th>当前阶段</th>
+          <th>产品或技术关联</th>
+          <th>已验证成效与转化重点</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-key">AutoDL 云平台（2026-11-18）</td>
+          <td class="col-red">生产运行与对账</td>
+          <td>kLLM 视频原生引擎与租约</td>
+          <td>两周 13,000+ 任务、99% 完成率、38+ 小时视频；已跑通平台对账</td>
+        </tr>
+        <tr>
+          <td class="col-key">东南亚领先云商（2026-09）</td>
+          <td class="col-red">商用上线运行</td>
+          <td>kLLM 大模型企业版配方</td>
+          <td>GLM-5.3 推理服务上线，持续推进大语言模型集群标准化交付</td>
+        </tr>
+        <tr>
+          <td class="col-key">某头部制造企业（2026-07 至 09）</td>
+          <td>生产网关试点验收</td>
+          <td>Token Hub 按题选模与治理</td>
+          <td>1,000 题真实多轮会话回放费用 −66%、质量 +2.2pp</td>
+        </tr>
+        <tr>
+          <td class="col-key">中科大高新校区智能体网络</td>
+          <td>团队相关项目（非 kLLM）</td>
+          <td>团队高效协同推理技术</td>
+          <td>2,545 路摄像头、48 边缘节点、并发 4.8×，通过信通院检测</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="logo-wall-c rise" style="--d:.28s">
+      <div class="logo-wall-hd">
+        <span>部分服务客户与产业生态（国企 · 地方政府 · 科研机构 · 产业企业）</span>
+        <span style="font-size: 20px; color: var(--ink-3); font-weight: 500;">仅作生态展示</span>
+      </div>
+      <div class="logo-grid-19">
+        <div class="logo-cell"><img src="img/logos/state-grid-display.svg" alt="国家电网"></div>
+        <div class="logo-cell"><img src="img/logos/china-mobile-brand.svg" alt="中国移动"></div>
+        <div class="logo-cell"><img src="img/logos/unicom-0.jpg" alt="中国联通"></div>
+        <div class="logo-cell"><img src="img/logos/tower.jpg" alt="中国铁塔"></div>
+        <div class="logo-cell"><img src="img/logos/shandong-police.png" alt="山东省公安厅"></div>
+        <div class="logo-cell"><img src="img/logos/ahdata.png" alt="安徽省数据资源管理局"></div>
+        <div class="logo-cell"><img src="img/logos/caict.png" alt="中国信通院"></div>
+        <div class="logo-cell"><img src="img/logos/ustc-iat.png" alt="中国科大先研院"></div>
+        <div class="logo-cell"><img src="img/logos/huawei.png" alt="华为"></div>
+        <div class="logo-cell"><img src="img/logos/tencent.png" alt="腾讯"></div>
+        <div class="logo-cell"><img src="img/logos/alibaba-logo.png" alt="阿里巴巴"></div>
+        <div class="logo-cell"><img src="img/logos/lenovo.png" alt="联想"></div>
+        <div class="logo-cell"><img src="img/logos/cxmt.svg" alt="长鑫存储"></div>
+        <div class="logo-cell"><img src="img/logos/cmb-bank.svg" alt="招商银行"></div>
+        <div class="logo-cell"><img src="img/logos/oppo.svg" alt="OPPO"></div>
+        <div class="logo-cell"><img src="img/logos/ktc.png" alt="康冠科技"></div>
+        <div class="logo-cell"><img src="img/logos/hisense-wordmark.svg" alt="海信"></div>
+        <div class="logo-cell"><img src="img/logos/jingge.png" alt="中科晶格"></div>
+        <div class="logo-cell"><img src="img/logos/zhongheng-dark.png" alt="中衡公估"></div>
+        <div class="logo-cell-summary">19 家伙伴</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.36s">
+    <span class="ctag">商业化重点</span>
+    <span class="ctxt">依托已跑通的云平台对账与企业验收案例，重点向区域智算中心与行业头部客户推进复制。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>AutoDL 生产运营面板、东南亚云服务商与制造企业试点记录；中科大高新校区示范应用资料（获中国电信示范证明）。</p>
+    <p><strong>口径：</strong>中科大高新校区为团队联合中国科大的智能体网络项目验证（非 kLLM 部署）；19 家标识为部分服务客户与产业生态，不涉及具体项目或商业承诺。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>14</strong> / 20</div>
+  </footer>
+  <aside class="notes">（项目表与标识墙显现）应用基础上，AutoDL 视频生产上线并跑通对账，东南亚云商上线大模型服务，制造企业完成网关验收；团队中科大校区相关项目通过信通院检测，并沉淀十九家产业生态伙伴。（约 21 秒）</aside>
+</section>
+
+<!-- Slide 15: Business Model -->
+<section class="slide" data-title="商业模式">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">商业模式</span>：以免费基准测试切入，构建三类可持续合作路径</h2>
+    </div>
+    <p class="hd-sub">兼顾标准化软件许可、资产授权分发与增量产出分成，已在生产环境跑通逐作业计量与平台对账</p>
+  </header>
+
+  <div class="kpi-strip kpi-strip-media rise" style="--d:.12s">
+    <div class="kpi-vid-box" style="width: 248px; height: 140px;">
+      <img src="img/gen/g3-p18-deployment-space.jpg" alt="现代智算部署空间" style="width: 248px; height: 140px; object-fit: cover; display: block;">
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num accent">已跑通</div>
+      <div class="kpi-lbl">AutoDL 按工作流、档位与卡型逐任务对账</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num">开源引流</div>
+      <div class="kpi-lbl">社区版试用 + 客户自有硬件免费基准测试</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="3">3</span><span class="unit">类路径</span></div>
+      <div class="kpi-lbl">许可订阅 · 密封与联合运营 · 网关服务</div>
+    </div>
+  </div>
+
+  <div class="bd">
+    <div class="biz-cols rise" style="--d:.2s">
+      <div class="biz-card">
+        <div>
+          <div class="biz-num">01</div>
+          <div class="biz-title">kLLM 企业版许可与订阅</div>
+          <div class="biz-target">面向：智算中心 · 云厂商 · 模型服务商</div>
+        </div>
+        <div>
+          <div class="biz-sec-lbl">计费方式</div>
+          <p class="biz-text">私有部署软件许可、年度订阅及专项适配与持续技术支持服务。</p>
+        </div>
+        <div>
+          <div class="biz-sec-lbl">可选模块</div>
+          <p class="biz-text">大语言模型集群优化配方、视频单文件离线引擎、多代际异构显卡适配。</p>
+        </div>
+        <div class="biz-foot">交付入口：客户自有硬件免费基准测试，按实测指标验收签约</div>
+      </div>
+
+      <div class="biz-card featured">
+        <div>
+          <div class="biz-num">02</div>
+          <div class="biz-title">模型密封分发与联合运营</div>
+          <div class="biz-target">面向：商业模型持有方 · 算力运营平台</div>
+        </div>
+        <div>
+          <div class="biz-sec-lbl">计费方式</div>
+          <p class="biz-text">模型密封按模型与授权单位签发密钥（一单位一密钥）；算力联合运营按新增产出分成（计划）。</p>
+        </div>
+        <div>
+          <div class="biz-sec-lbl">可选模块</div>
+          <p class="biz-text">在线激活与签名租约、加密工作流下发、逐任务加密计量及平台自动对账。</p>
+        </div>
+        <div class="biz-foot">现网基础：AutoDL 全量实例已跑通逐任务计量并与平台对账结算</div>
+      </div>
+
+      <div class="biz-card">
+        <div>
+          <div class="biz-num">03</div>
+          <div class="biz-title">Token Hub 企业网关服务</div>
+          <div class="biz-target">面向：多模型调用的大模型应用企业</div>
+        </div>
+        <div>
+          <div class="biz-sec-lbl">计费方式</div>
+          <p class="biz-text">企业席位订阅与按调用用量结算，围绕真实业务回放验收后签约。</p>
+        </div>
+        <div>
+          <div class="biz-sec-lbl">可选模块</div>
+          <p class="biz-text">既有网关按题选模插件、行业质量校准、四级配额熔断、哈希链审计与 SOP 沉淀。</p>
+        </div>
+        <div class="biz-foot">验证基础：制造企业生产网关试点验收，已有 2 家企业开通账户</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.34s">
+    <span class="ctag">商业逻辑</span>
+    <span class="ctxt">以自有硬件基准测试降低评估门槛，从软件许可订阅逐步延展至模型分发与算力联合运营。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>查特查特商业化架构与 AutoDL 生产环境计量对账实践。</p>
+    <p><strong>口径：</strong>本稿不含价格与财务数据；算力联合运营按新增产出分成处于计划阶段，合作范围按项目确认。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>15</strong> / 20</div>
+  </footer>
+  <aside class="notes">（三列商业卡片展开）商业模式分三类：云商与智算中心企业许可订阅；模型方一单位一密钥密封分发及计划中的算力联合运营分成；企业网关席位与用量结算。AutoDL 逐任务对账已跑通。（约 20 秒）</aside>
+</section>
+
+<!-- Slide 16: Core Team -->
+<section class="slide" data-title="核心团队">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">核心团队</span>：开源发起人、顶会学者与安徽算力规划专家深度互补</h2>
+    </div>
+    <p class="hd-sub">将成员过往赛道积累与项目关键交付环节一一对应，覆盖产品生态、底层算法与合肥本土落地</p>
+  </header>
+
+  <div class="bd">
+    <table class="bp-table bp-table-fill rise" style="--d:.16s">
+      <colgroup>
+        <col style="width: 34%">
+        <col style="width: 37%">
+        <col style="width: 29%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>核心成员与背景</th>
+          <th>直接相关的赛道积累</th>
+          <th>支撑的项目环节</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="team-person">
+              <img class="team-photo" src="img/team/team-songjinke.jpg" alt="宋金珂">
+              <div>
+                <div><span class="team-name">宋金珂</span><span class="team-role">CEO</span></div>
+                <div class="team-cred">香港科技大学博士后<br>ANet 智能体网络协议作者<br>参与智慧城市国家标准制定</div>
+              </div>
+            </div>
+          </td>
+          <td><strong>开源社区与产品商业化积累</strong><span class="subline">创建 Langchain-Chatchat 获 GitHub 3.87 万星（2026-11-12 快照），具备开源到企业级产品落地经验。</span></td>
+          <td class="col-red">战略、产品与商业化<span class="subline">主导双产品路线、开源生态与标杆客户商业转化。</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="team-person">
+              <img class="team-photo" src="img/team/team-yuanmu.jpg" alt="袁牧">
+              <div>
+                <div><span class="team-name">袁牧</span><span class="team-role">CAIO</span></div>
+                <div class="team-cred">香港中文大学博士后<br>中国科学技术大学博士<br>2024 CCF 优博激励计划入选者</div>
+              </div>
+            </div>
+          </td>
+          <td><strong>安全推理与系统顶会第一作者</strong><span class="subline">SCX（SIGCOMM 2025）、STIP（NDSS 2026）、PacketGame、InFi、MLink 一作；2024 CCF 优博全国 10 篇之一。</span></td>
+          <td class="col-red">核心算法与推理优化<span class="subline">主导模型密封、机密推理、大模型配方与视频原生内核研发。</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="team-person">
+              <img class="team-photo" src="img/team/team-zhangyucheng.jpg" alt="张宇城">
+              <div>
+                <div><span class="team-name">张宇城</span><span class="team-role">CMO</span></div>
+                <div class="team-cred">原科大讯飞高级产品经理<br>曾在安徽省发改委参与规划研究<br>深耕区域算力与产业对接</div>
+              </div>
+            </div>
+          </td>
+          <td><strong>算力基础设施规划与政策研究</strong><span class="subline">曾在安徽省发改委参与算力基础设施与人工智能领域产业规划及政策研究，熟悉区域算力运营机制。</span></td>
+          <td class="col-red">市场拓展与合肥落地<span class="subline">主导安徽 8.55 万 P 区域算力对接与合肥新站落地。</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="uni-bar rise" style="--d:.28s">
+      <span class="uni-bar-lbl">团队成员教育、工作与研究背景</span>
+      <div class="uni-logos">
+        <img src="img/uni/tsinghua.png" alt="清华大学">
+        <img src="img/uni/pku.png" alt="北京大学">
+        <img src="img/uni/ustc.png" alt="中国科学技术大学">
+        <img src="img/uni/hkust.png" alt="香港科技大学">
+        <img src="img/uni/cuhk.png" alt="香港中文大学">
+        <img src="img/uni/kcl.png" alt="伦敦国王学院">
+      </div>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.34s">
+    <span class="ctag">团队基础</span>
+    <span class="ctxt">三位核心成员分别覆盖开源产品与商业化、安全系统顶会研究及安徽算力规划，职责与项目环节直接对应。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>查特查特核心团队履历；GitHub 2026-11-12 快照；2024 CCF 博士学位论文激励计划公布名单。</p>
+    <p><strong>口径：</strong>高校标识表示团队成员教育、工作与研究背景，非高校官方产品背书。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>16</strong> / 20</div>
+  </footer>
+  <aside class="notes">（团队对应表显现）核心团队与交付环节直接对应：我创建了三点八七万星开源项目，负责产品与商业化；CAIO 袁牧是 CCF 优博及顶会一作，负责算法与推理优化；CMO 张宇城曾参与安徽算力规划，负责市场与合肥落地。（约 21 秒）</aside>
+</section>
+
+<!-- Slide 17: Innovation Achievements Matrix -->
+<section class="slide" data-title="创新成果矩阵">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">创新成果矩阵</span>：140 余篇论文与 40 余项专利筑底，科研持续向工程转化</h2>
+    </div>
+    <p class="hd-sub">涵盖国际顶会原创研究、香港科研成果转化、主流开源生态融入及学术与赛事认可四条主线</p>
+  </header>
+
+  <div class="kpi-strip rise" style="--d:.12s">
+    <div class="kpi-item">
+      <div class="kpi-num accent"><span class="count" data-to="140">140</span>+</div>
+      <div class="kpi-lbl">团队成员累计学术论文</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="70">70</span>+</div>
+      <div class="kpi-lbl">CCF A 类论文</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="40">40</span>+</div>
+      <div class="kpi-lbl">授权发明专利</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="38.7" data-dec="1">38.7</span>K+</div>
+      <div class="kpi-lbl">Langchain-Chatchat Stars</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="8">8</span><span class="unit">项</span></div>
+      <div class="kpi-lbl">既有隐私平台信通院认证经历</div>
+    </div>
+  </div>
+
+  <div class="bd">
+    <div class="ach-grid rise" style="--d:.2s">
+      <div class="ach-col hl">
+        <div>
+          <div class="ach-num">01</div>
+          <div class="ach-title">国际顶会原创研究</div>
+          <ul class="mini-list">
+            <li><strong>SIGCOMM：</strong>SCX 2025、PacketGame 2023</li>
+            <li><strong>NDSS / MobiCom：</strong>STIP 2026、IoT-Brain 2026、InFi 2022</li>
+            <li><strong>NeurIPS / ACL / IEEE：</strong>DSC 2026（已录用）、RemoteRAG 2025、TPAMI / TMC</li>
+          </ul>
+        </div>
+        <div class="ach-foot">底层安全与推理原创机制</div>
+      </div>
+
+      <div class="ach-col">
+        <div>
+          <div class="ach-num">02</div>
+          <div class="ach-title">香港科研成果转化</div>
+          <ul class="mini-list">
+            <li><strong>2024 香港 TSSSU：</strong>获大学科技初创企业资助计划支持</li>
+            <li><strong>Playbook 收录：</strong>HKUST Deep-tech Playbook 2025 收录 KaaS 技术，技术成熟度 TRL 7</li>
+          </ul>
+        </div>
+        <div class="ach-foot">连接高校研发与产业应用</div>
+      </div>
+
+      <div class="ach-col">
+        <div>
+          <div class="ach-num">03</div>
+          <div class="ach-title">开源与生态融入</div>
+          <ul class="mini-list">
+            <li><strong>华为开源生态：</strong>隐私保护算法进入 MindSpore / MindArmour</li>
+            <li><strong>社区与集成：</strong>kLLM 社区版开源；IoT-Brain 获微软开源项目集成</li>
+          </ul>
+        </div>
+        <div class="ach-foot">经开源社区与生态检验</div>
+      </div>
+
+      <div class="ach-col">
+        <div>
+          <div class="ach-num">04</div>
+          <div class="ach-title">学术与赛事认可</div>
+          <ul class="mini-list">
+            <li><strong>2024 CCF 优博：</strong>全国 10 篇入选论文之一</li>
+            <li><strong>华为火花奖：</strong>安全推理与高效感知研究</li>
+            <li><strong>会议与赛事：</strong>ACM SenSys 2025 荣誉提名；2023 全国 AGI 大赛三等奖</li>
+          </ul>
+        </div>
+        <div class="ach-foot">学术前沿与产业双向认可</div>
+      </div>
+    </div>
+
+    <div class="venue-bar-dark rise" style="--d:.28s">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <span style="font-size: 20px; font-weight: 700; color: var(--ink-2);">主要发表载体与开源项目</span>
+        <img src="img/brand/langchain-chatchat.png" alt="Langchain-Chatchat" style="height: 28px; width: auto; display: block;">
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span class="venue-chip-light"><img src="img/venues/sigcomm.svg" alt="ACM SIGCOMM"></span>
+        <span class="venue-chip-light"><img src="img/venues/sigmobile.png" alt="ACM SIGMOBILE"></span>
+        <span class="venue-chip-dark"><img src="img/venues/ndss.svg" alt="NDSS"></span>
+        <span class="venue-chip-light"><img src="img/venues/neurips.svg" alt="NeurIPS"></span>
+        <span class="venue-chip-light"><img src="img/venues/acl.svg" alt="ACL"></span>
+        <span class="venue-chip-dark"><img src="img/venues/ieee-cs.png" alt="IEEE Computer Society"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.34s">
+    <span class="ctag">技术积累</span>
+    <span class="ctxt">引擎核心机制源自团队长期顶会研究积累，并在开源生态与真实业务场景中完成双向检验。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>国际会议与期刊录用记录；HKUST Deep-tech Playbook 2025；GitHub 2026-11-12 快照；华为及赛事公开记录。</p>
+    <p><strong>口径：</strong>140+ 论文、70+ CCF A 类与 40+ 专利为团队成员累计成果（含加入公司前成果），不等同于公司独占知识产权；TRL 7 仅对应 Playbook KaaS 条目；会议标识为发表载体非产品背书。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>17</strong> / 20</div>
+  </footer>
+  <aside class="notes">（成果矩阵显现）团队成员累计发表百四十余篇论文、七十余篇 CCF A 类论文与四十余项发明专利，获香港 TSSSU、华为火花奖及 CCF 优博，隐私算法进入 MindArmour 生态，支撑引擎持续演进。（约 20 秒）</aside>
+</section>
+
+<!-- Slide 18: Go-to-Market Expansion -->
+<section class="slide" data-title="市场拓展">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">市场拓展</span>：面向公开资料定向研究的 40 家目标池，由安徽向长三角复制</h2>
+    </div>
+    <p class="hd-sub">首年优先聚焦智算中心与视频及模型平台，以低阻力五步转化路径把样板验证放大为区域复制</p>
+  </header>
+
+  <div class="kpi-strip rise" style="--d:.12s">
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="2">2</span><span class="unit">类优先</span></div>
+      <div class="kpi-lbl">智算中心云商 + 视频与模型平台</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num accent"><span class="count" data-to="8.55" data-dec="2">8.55</span><span class="unit">万 P</span></div>
+      <div class="kpi-lbl">安徽芜湖与合肥首发区域底座</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="40">40</span><span class="unit">家目标池</span></div>
+      <div class="kpi-lbl">公开资料定向研究（覆盖 7 大区域）</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num"><span class="count" data-to="5">5</span><span class="unit">步路径</span></div>
+      <div class="kpi-lbl">开源试用到联合运营标准化转化</div>
+    </div>
+  </div>
+
+  <div class="bd">
+    <table class="bp-table bp-table-fill rise" style="--d:.18s">
+      <colgroup>
+        <col style="width: 24%">
+        <col style="width: 24%">
+        <col style="width: 26%">
+        <col style="width: 26%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>目标客群与已有基础</th>
+          <th>采购触发与对接角色</th>
+          <th>切入产品与首单路径</th>
+          <th>持续合作与扩展方向</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-key">区域智算中心与云厂商<span class="subline">芜湖 6.4 万 P、合肥 2.15 万 P</span></td>
+          <td>算力使用率考核与单位 P 增效，对接运营与技术负责人</td>
+          <td class="col-red">自有硬件免费基准测试切入，推进大模型或视频加速试点</td>
+          <td>升级企业版年度订阅，探索闲时算力联合运营分成（计划）</td>
+        </tr>
+        <tr>
+          <td class="col-key">视频内容平台与模型方<span class="subline">AutoDL 生产样板已跑通</span></td>
+          <td>高并发等待压力或模型安全分发诉求，对接产研与商务</td>
+          <td class="col-red">交付单文件离线视频引擎或一单位一密钥密封授权包</td>
+          <td>随工作流、授权单位与卡型扩展，形成持续许可与对账合作</td>
+        </tr>
+        <tr>
+          <td class="col-key">大型制造与政企应用方<span class="subline">制造企业网关试点已验收</span></td>
+          <td>多模型费用攀升与外发合规审计，对接 CIO 与效能部</td>
+          <td class="col-red">插件接入既有网关，以历史真实会话回放验证降费与质量</td>
+          <td>转为企业席位订阅与按用量结算，延展组织 SOP 复用</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="step-flow-5 rise" style="--d:.28s">
+      <div class="step-box">
+        <strong>01 开源试用</strong>
+        <span>社区版 Apache-2.0 建立初始信任</span>
+      </div>
+      <div class="step-box accent">
+        <strong>02 免费基准测试</strong>
+        <span>客户自有硬件与真实负载实测</span>
+      </div>
+      <div class="step-box">
+        <strong>03 场景试点</strong>
+        <span>约定核心指标，按结果验收</span>
+      </div>
+      <div class="step-box">
+        <strong>04 企业版签约</strong>
+        <span>私有部署许可与年度订阅落地</span>
+      </div>
+      <div class="step-box accent">
+        <strong>05 复制与联合运营</strong>
+        <span>安徽样板向长三角及全国复制</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.34s">
+    <span class="ctag">增长逻辑</span>
+    <span class="ctxt">以免费基准测试降低首单评估阻力，先在安徽形成可验证样板，再向长三角有序复制。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>查特查特市场拓展计划；公开资料定向研究的 7 大区域 40 家集团与平台目标池。</p>
+    <p><strong>口径：</strong>40 家目标池为公开资料定向研究结果，不代表已签约客户；长三角复制与算力联合运营为阶段性拓展计划。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>18</strong> / 20</div>
+  </footer>
+  <aside class="notes">（拓展表与五步路径展开）市场拓展面向公开资料定向研究的四十家目标池，从安徽八点五五万 P 底座切入，优先服务智算中心与视频平台，经开源试用、自有硬件基准测试验收后签约，再向长三角复制。（约 20 秒）</aside>
+</section>
+
+<!-- Slide 19: Milestones & Hefei Landing -->
+<section class="slide" data-title="落地与里程碑">
+  <header class="hd rise" style="--d:.05s">
+    <div class="hd-top">
+      <div class="hd-bar"></div>
+      <h2 class="hd-title"><span class="sec">落地与里程碑</span>：三周迭代十二版，2027 扎根合肥新站高新区推进试点</h2>
+    </div>
+    <p class="hd-sub">以已兑现的高频工程节奏支撑 2027 阶段性路线图，依托本地算力与场景资源务实推进落地</p>
+  </header>
+
+  <div class="kpi-strip rise" style="--d:.12s">
+    <div class="kpi-item">
+      <div class="kpi-num accent">3 周 12 版</div>
+      <div class="kpi-lbl">2026-11-12 至 2026-12-01 发布节奏</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num">60 / 60</div>
+      <div class="kpi-lbl">三种新卡测试任务全部完成</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-num">合肥新站</div>
+      <div class="kpi-lbl">本地主体与交付团队落地点</div>
+    </div>
+  </div>
+
+  <div class="bd">
+    <div class="row-2">
+      <div class="panel rise" style="flex: 0 0 45%; justify-content: space-between; gap: 12px; --d:.18s">
+        <div class="panel-hd" style="margin-bottom: 0;">
+          <span class="panel-title">落地合肥新站高新区</span>
+          <span class="panel-tag">本地交付与协同</span>
+        </div>
+
+        <div class="vid-frame" style="flex: 1; min-height: 276px; width: 100%;">
+          <video data-src="g3-p19-hefei-dusk-v.mp4" poster="img/gen/g3-p19-hefei-dusk.jpg" muted loop playsinline preload="none" style="width: 100%; height: 100%; object-fit: cover;"></video>
+          <div class="vid-badge">本页视频由 kLLM 驱动 AutoDL 服务生成</div>
+        </div>
+
+        <p style="font-size: 22px; line-height: 1.4; color: var(--ink);">
+          <strong>落地举措：</strong>设立本地主体与交付团队，对接城市算力池与本地智算中心，先做基准测试再推进联合运营。
+        </p>
+
+        <div>
+          <div style="font-size: 20px; font-weight: 700; color: var(--red);">希望获得的三项支持</div>
+          <div class="support-grid">
+            <div class="support-item">01 算力中心与场景对接</div>
+            <div class="support-item">02 测试算力与验证环境</div>
+            <div class="support-item">03 人才认定与科创基金</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel rise" style="flex: 1; --d:.24s">
+        <div class="panel-hd" style="margin-bottom: 12px;">
+          <span class="panel-title">阶段性工程与商业里程碑</span>
+          <span class="panel-tag">已验证 → 2027 计划</span>
+        </div>
+
+        <div class="tl-list">
+          <div class="tl-item done">
+            <div class="tl-head">
+              <span class="tl-stage">已完成</span>
+              <span class="tl-date">2025-09 至 2026-12-01</span>
+            </div>
+            <p class="tl-desc">SCX 与 STIP 发表；制造企业网关验收；东南亚云商 GLM-5.3 上线；社区版开源；2026-11-18 AutoDL 上线且三周发 12 版；RTX 5090、RTX PRO 6000、RTX PRO 5000 三种新卡 60 个测试全部完成。</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-head">
+              <span class="tl-stage">2027 年第一季度（计划）</span>
+              <span class="tl-date">标准化与合肥试点</span>
+            </div>
+            <p class="tl-desc">大语言模型集群交付标准化；Magi-2 等更多视频模型适配；推进合肥首批试点（算力中心联合运营、数字内容平台）；画质客观指标与盲评。</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-head">
+              <span class="tl-stage">2027 年下半年（计划）</span>
+              <span class="tl-date">国产适配与区域复制</span>
+            </div>
+            <p class="tl-desc">国产算力适配；闲时算力分布式推理与联合运营规模化；由安徽样板向长三角区域复制。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cbar rise" style="--d:.34s">
+    <span class="ctag">落地目标</span>
+    <span class="ctxt">在合肥新站高新区建立本地交付团队，以基准测试起步，务实推进本地算力池联合运营试点。</span>
+  </div>
+
+  <div class="fn">
+    <p><strong>来源：</strong>查特查特 2025-09 至 2026-12-01 工程发布记录与 2027 落地规划。</p>
+    <p><strong>口径：</strong>2027 Q1 与 H2 为研发及拓展计划，不作为承诺；本稿不含财务与融资数据；本页视频由 kLLM 驱动的 AutoDL MiniMax H3 服务生成。</p>
+  </div>
+
+  <footer class="ft">
+    <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+    <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+    <div class="ft-pg"><strong>19</strong> / 20</div>
+  </footer>
+  <aside class="notes">（暮色航拍起播，时间轴展开）我们三周发十二版，三种新卡六十个测试全部完成，本页航拍亦由我们服务生成。明年计划推进 Magi-2 与国产算力适配，现落地合肥新站高新区，期待算力对接、测试环境与科创基金支持。（约 21 秒）</aside>
+</section>
+
+<!-- Slide 20: Ending & Call to Action -->
+<section class="slide slide-dark" data-title="致谢与邀请">
+  <video class="full-bg-vid" data-src="g3-p20-sunrise-lake-v.mp4" poster="img/gen/g3-p20-sunrise-lake.jpg" muted loop playsinline preload="none"></video>
+  <div class="cover-scrim"></div>
+  <div class="cover-layer">
+    <div class="cover-top fade" style="--d:.1s">
+      <div class="cover-event">TEC-AGI 2026 全国通用人工智能创新应用大赛 · AI+元宇宙专项赛</div>
+      <div class="cover-vid-note">本页视频由 kLLM 驱动的 AutoDL MiniMax H3 服务生成</div>
+    </div>
+
+    <div class="cover-main" style="max-width: 1040px;">
+      <img class="cover-wordmark rise" style="--d:.18s" src="img/brand/kllm-wordmark-light.svg" alt="kLLM">
+      <h1 class="cover-h1 rise" style="--d:.26s">把你的负载带来，一起验证价值</h1>
+      <div class="cover-claim rise" style="--d:.34s">让可信智能，成为普惠的生产力。</div>
+
+      <div class="end-points rise" style="--d:.44s">
+        <div class="end-pt">
+          <strong>激活存量算力</strong>
+          <span>大语言模型与视频生成双路径提效，提升既有异构显卡产出</span>
+        </div>
+        <div class="end-pt">
+          <strong>守住可信边界</strong>
+          <span>模型密封、签名租约与逐任务加密计量，让模型敢交付第三方算力</span>
+        </div>
+        <div class="end-pt">
+          <strong>做好企业治理</strong>
+          <span>按题选模插件与四级预算审计，让企业用得起、管得住、留得下</span>
+        </div>
+      </div>
+
+      <div class="end-contact-row rise" style="--d:.54s">
+        <img class="end-qr" src="img/brand/qr-enterprise.svg" alt="企业服务入口二维码">
+        <div class="end-info">
+          <strong>支持在客户自有硬件与真实负载上开展免费基准测试</strong><br>
+          面向云平台与智算中心、企业模型使用方、模型与硬件伙伴<br>
+          邮箱：hi@anet0.com &nbsp;|&nbsp; 官网：kllm.agentnetwork.org.cn · agentnetwork.org.cn
+        </div>
+      </div>
+    </div>
+
+    <footer class="ft">
+      <div class="ft-left"><img class="ft-logo" src="img/brand/chatchat-symbol.png" alt=""><span>查特查特科技有限公司</span></div>
+      <div class="ft-slogan">让可信智能，成为普惠的生产力。</div>
+      <div class="ft-pg"><strong>20</strong> / 20</div>
+    </footer>
+  </div>
+  <aside class="notes">（日出山湖视频起播）最后，把你的负载带来，一起验证价值，这段晨光同样由我们 AutoDL 服务生成。欢迎在自有硬件上开展免费基准测试，让可信智能成为普惠的生产力，谢谢各位评委。（约 18 秒）</aside>
+</section>
+</div>
+<div id="notes"><h4 id="notes-h"></h4><div id="notes-t"></div></div>
+<div id="help">← → 翻页 · F 全屏 · N 演讲备注</div>
+<script src="runtime/runtime.js"></script>
+</body>
+</html>
