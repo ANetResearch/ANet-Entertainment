@@ -1,289 +1,205 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MiniMax H3 封面动图</title>
-<meta name="description" content="AutoDL MiniMax H3 镜像封面动图备选：照片级冲击版（三场景合集与单场景），均为 1:1 无缝循环 GIF。">
+<meta name="description" content="AutoDL MiniMax H3 镜像封面动图备选：全部为模型原生节奏的 240×240 GIF。">
 <style>
-:root { --bg:#F4F2FA; --card:#FFFFFF; --ink:#1B1630; --ink2:#4A4560; --ink3:#837E96; --line:#E2DEEE; --accent:#6B3DF0; --accent-soft:#EEE8FF; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121019; --card:#1C1926; --ink:#F1EEFA; --ink2:#C9C3DC; --ink3:#8E88A3; --line:#2E2A3C; --accent:#A78BFF; --accent-soft:#2A2342; } }
-:root[data-theme="dark"] { --bg:#121019; --card:#1C1926; --ink:#F1EEFA; --ink2:#C9C3DC; --ink3:#8E88A3; --line:#2E2A3C; --accent:#A78BFF; --accent-soft:#2A2342; }
+:root { --bg:#F3F3F1; --card:#FFFFFF; --ink:#18181B; --ink2:#45454D; --ink3:#7C7C86; --line:#E1E1DE; --accent:#C8201B; --soft:#F8E6E5; --ph:#26262B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#111113; --card:#1B1B1F; --ink:#F2F2F4; --ink2:#C4C4CC; --ink3:#8A8A94; --line:#2C2C33; --accent:#FF6A63; --soft:#3A1E1D; --ph:#2A2A30; } }
+:root[data-theme="dark"] { --bg:#111113; --card:#1B1B1F; --ink:#F2F2F4; --ink2:#C4C4CC; --ink3:#8A8A94; --line:#2C2C33; --accent:#FF6A63; --soft:#3A1E1D; --ph:#2A2A30; }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif; }
-main { max-width:1200px; margin:0 auto; padding:40px 16px 72px; }
-h1 { font-size:28px; margin:0 0 8px; letter-spacing:.01em; }
-.lead { color:var(--ink2); margin:0 0 6px; max-width:860px; }
-.note { color:var(--ink3); font-size:14px; margin:0 0 28px; }
-.note a, .dl a { color:var(--accent); text-decoration:none; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:20px; }
-.card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
-.view img { display:block; width:100%; height:auto; aspect-ratio:1; background:#2A1A66; }
-.meta { padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; }
-.row { display:flex; gap:8px; align-items:center; font-size:13px; }
-.no { font-weight:700; color:var(--ink3); }
-.theme { background:var(--accent-soft); color:var(--accent); padding:1px 10px; border-radius:999px; font-weight:600; }
-.rec { border:1px solid var(--accent); color:var(--accent); padding:0 9px; border-radius:999px; font-weight:600; }
-h2 { font-size:19px; margin:0; }
-.meta p { margin:0; color:var(--ink2); font-size:15px; }
-.actual { display:flex; gap:12px; align-items:center; font-size:13px; color:var(--ink3); }
-.actual img { width:120px; height:120px; border-radius:10px; flex:none; }
-.dl { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px; }
-footer { margin-top:32px; color:var(--ink3); font-size:13px; }
-.section { font-size:21px; margin:36px 0 6px; }
-.sub { color:var(--ink3); font-size:14px; margin:0 0 16px; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.65 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif; }
+main { max-width:1240px; margin:0 auto; padding:36px 16px 64px; }
+h1 { font-size:26px; margin:0 0 8px; }
+.lead { color:var(--ink2); margin:0 0 4px; max-width:900px; }
+.note { color:var(--ink3); font-size:13px; margin:0 0 8px; max-width:900px; }
+.section { font-size:19px; margin:34px 0 4px; display:flex; align-items:baseline; gap:10px; }
+.count { font-size:13px; color:var(--ink3); font-weight:400; }
+.sub { color:var(--ink3); font-size:13px; margin:0 0 14px; max-width:900px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+.card img { display:block; width:100%; height:auto; aspect-ratio:1; background:var(--ph); }
+.meta { padding:12px 14px 14px; display:flex; flex-direction:column; gap:6px; flex:1; }
+.row { display:flex; gap:8px; align-items:center; }
+.no { font-size:12px; font-weight:700; color:var(--ink3); }
+h3 { font-size:16px; margin:0; }
+.rec { margin-left:auto; font-size:12px; color:var(--accent); background:var(--soft); padding:0 8px; border-radius:999px; font-weight:600; }
+.meta p { margin:0; color:var(--ink2); font-size:13px; flex:1; }
+.foot { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12px; color:var(--ink3); }
+.foot a { color:var(--accent); text-decoration:none; margin-left:auto; }
+.hide { color:var(--ink3); }
+footer { margin-top:28px; color:var(--ink3); font-size:12px; }
 </style></head><body><main>
 <h1>MiniMax H3 封面动图备选</h1>
-<p class="lead">照片级实拍质感的 1:1 方形开场动图。每个场景以一次打击收尾，亮出同一张 MiniMax H3 标题帧；三场景合集约 15 秒，单场景约 5 秒，首尾相接、无缝无限循环，静止首帧即为完整封面。</p>
-<p class="note">每款提供 480、360、240 像素三种 GIF（AutoDL 列表封面显示约 236 像素，建议上传 240 版本）。机器人镜头的场景中各藏有一个 ANet 小脸；每款的标题帧右下角也有一个半透明的 ANet 小脸。<a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/autodl-cover-h3-impact.zip">打包下载（240 与 360 版 GIF 及参考帧）</a>。</p>
-<h2 class="section">三场景合集</h2>
-<p class="sub">每个场景约 4.5–5 秒，场景之间以白闪切换，打击瞬间加入镜头震动。</p>
+<p class="lead">全部为 1:1 方形 240×240 GIF，由模型原生生成的视频直接压制：保留原生时长与节奏，未做变速、剪辑或叠加，12 帧每秒（原生 24 帧每秒的二分之一）。</p>
+<p class="note">共 50 款，合计约 145 MB，页面按需加载。本轮新作每个场景配有专属标题帧，不再统一使用紫色水母图。</p>
+<h2 class="section">本轮新作：ANet 机器人光剑<span class="count">6 款</span></h2>
+<p class="sub">每个场景配有专属标题帧，字标的材质与光色取自该场景（冰、熔岩、竹林绿光、电光等）。ANet 小脸按设计藏在场景细节中。</p>
 <div class="grid">
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-trio.webp" width="480" height="480" alt="机器人三连斩 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">01</span><span class="theme">ANet 机器人</span><span class="rec">首选</span></div>
-    <h2>机器人三连斩</h2>
-    <p>雨夜霓虹小巷横斩，画面被切成两半；AI 数据中心旋身十字斩，碎片四散；天台跃起竖劈，画面左右分开。每一刀都亮出 MiniMax H3。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-trio-240.gif" width="120" height="120" alt="机器人三连斩 240 像素 GIF"><span>循环约 15.8 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-trio-480.gif">GIF 480（17.9 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-trio-360.gif">GIF 360（12.4 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-trio-240.gif">GIF 240（5.0 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-trio.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-ref-alley.png">参考帧</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-ref-datacenter.png">参考帧</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-ref-rooftop.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-trio-power.webp" width="480" height="480" alt="力量三连 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">02</span><span class="theme">力量</span></div>
-    <h2>力量三连</h2>
-    <p>猛虎踏雪扑来，一掌拍裂镜头；风暴巨浪迎面压下，镜头沉入深海；火箭点火，烈焰吞没镜头。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-trio-power-240.gif" width="120" height="120" alt="力量三连 240 像素 GIF"><span>循环约 16.0 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-trio-power-480.gif">GIF 480（15.1 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-trio-power-360.gif">GIF 360（10.9 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-trio-power-240.gif">GIF 240（4.3 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-trio-power.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-ref-tiger.png">参考帧</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-ref-wave.png">参考帧</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-ref-rocket.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-trio-speed.webp" width="480" height="480" alt="速度三连 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">03</span><span class="theme">速度</span></div>
-    <h2>速度三连</h2>
-    <p>游隼高速俯冲爪击镜头；赛车贴着镜头呼啸而过；第一视角皮划艇冲下瀑布。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-trio-speed-240.gif" width="120" height="120" alt="速度三连 240 像素 GIF"><span>循环约 15.6 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-trio-speed-480.gif">GIF 480（13.7 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-trio-speed-360.gif">GIF 360（9.7 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-trio-speed-240.gif">GIF 240（3.9 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-trio-speed.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-ref-falcon.png">参考帧</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-ref-racecar.png">参考帧</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-ref-falls.png">参考帧</a></div>
-  </div>
-</article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-r-rooftop.gif" width="240" height="240" alt="天台竖劈">
+<div class="meta"><div class="row"><span class="no">01</span><h3>天台竖劈</h3><span class="rec">推荐</span></div><p>机器人从空中落下竖劈，画面沿红色切口裂开，暮色城市中亮出标题。</p>
+<div class="foot"><span>4 秒 · 1.8 MB</span><span class="hide">藏点：天台水箱喷漆</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-r-rooftop.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-r-icelake.gif" width="240" height="240" alt="冰湖疾斩">
+<div class="meta"><div class="row"><span class="no">02</span><h3>冰湖疾斩</h3><span class="rec">推荐</span></div><p>冰面冲刺后上挑一刀，画面如冰面碎裂，标题化为冰雕字。</p>
+<div class="foot"><span>8 秒 · 3.6 MB</span><span class="hide">藏点：冰面划痕</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-r-icelake.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-r-volcano.gif" width="240" height="240" alt="劈开熔岩">
+<div class="meta"><div class="row"><span class="no">03</span><h3>劈开熔岩</h3><span class="rec">推荐</span></div><p>一刀劈开涌起的熔岩墙，岩浆四溅，熔岩质感的标题浮现。</p>
+<div class="foot"><span>6 秒 · 2.9 MB</span><span class="hide">藏点：前景黑石蚀刻</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-r-volcano.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-r-bamboo.gif" width="240" height="240" alt="竹林三斩">
+<div class="meta"><div class="row"><span class="no">04</span><h3>竹林三斩</h3></div><p>竹林中三道红色斩线交错，竹竿倾倒，绿光标题显现。</p>
+<div class="foot"><span>5 秒 · 2.3 MB</span><span class="hide">藏点：竹竿刻痕</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-r-bamboo.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-r-desert.gif" width="240" height="240" alt="沙丘旋斩">
+<div class="meta"><div class="row"><span class="no">05</span><h3>沙丘旋斩</h3></div><p>机器人踩板冲下沙丘、腾空旋斩，沙浪爆开，金色沙地中亮出标题。</p>
+<div class="foot"><span>8 秒 · 2.7 MB</span><span class="hide">藏点：前景沙地画痕</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-r-desert.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-r-storm.gif" width="240" height="240" alt="引雷斩">
+<div class="meta"><div class="row"><span class="no">06</span><h3>引雷斩</h3></div><p>雷电击中高举的光剑，一次白闪后，冰蓝电光标题出现在风暴海崖上。</p>
+<div class="foot"><span>7 秒 · 2.5 MB</span><span class="hide">藏点：锈栏杆贴纸</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-r-storm.gif">下载</a></div></div></article>
 </div>
-<h2 class="section">单场景</h2>
-<p class="sub">每款约 5 秒。</p>
+<h2 class="section">本轮新作：品牌涂装<span class="count">8 款</span></h2>
+<p class="sub">载具与设施采用黑底红白细线的 ANet 风格涂装，ANet 笑脸、Agent Network 字标与 AutoDL Art 标识以赞助贴标或任务徽章的尺寸出现，不作主体。</p>
 <div class="grid">
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-alley.webp" width="480" height="480" alt="雨巷横斩 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">01</span><span class="theme">ANet 机器人</span><span class="rec">推荐</span></div>
-    <h2>雨巷横斩</h2>
-    <p>机器人在雨夜霓虹小巷中突进，一记横斩把画面切成两半，上半幅滑落，MiniMax H3 显现。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-alley-240.gif" width="120" height="120" alt="雨巷横斩 240 像素 GIF"><span>循环约 5.5 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-alley-480.gif">GIF 480（8.1 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-alley-360.gif">GIF 360（5.6 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-alley-240.gif">GIF 240（2.2 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-alley.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-ref-alley.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-datacenter.webp" width="480" height="480" alt="机房十字斩 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">02</span><span class="theme">ANet 机器人</span></div>
-    <h2>机房十字斩</h2>
-    <p>机器人在 AI 数据中心旋身出刀，两道交叉斩击在画面上留下红色 X，碎片四散后亮出标题。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-datacenter-240.gif" width="120" height="120" alt="机房十字斩 240 像素 GIF"><span>循环约 5.3 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-datacenter-480.gif">GIF 480（7.5 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-datacenter-360.gif">GIF 360（5.2 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-datacenter-240.gif">GIF 240（2.0 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-datacenter.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-ref-datacenter.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-rooftop.webp" width="480" height="480" alt="天台竖劈 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">03</span><span class="theme">ANet 机器人</span></div>
-    <h2>天台竖劈</h2>
-    <p>机器人从天台边缘跃下，一刀竖劈，画面左右分开，标题显现。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-rooftop-240.gif" width="120" height="120" alt="天台竖劈 240 像素 GIF"><span>循环约 5.1 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-rooftop-480.gif">GIF 480（7.0 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-rooftop-360.gif">GIF 360（4.8 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-rooftop-240.gif">GIF 240（1.9 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-rooftop.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-ref-rooftop.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-icelake.webp" width="480" height="480" alt="冰湖疾斩 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">04</span><span class="theme">ANet 机器人</span></div>
-    <h2>冰湖疾斩</h2>
-    <p>机器人在冰湖上高速冲刺，拖出红色残影，上挑一刀，画面如冰面般碎裂。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-icelake-240.gif" width="120" height="120" alt="冰湖疾斩 240 像素 GIF"><span>循环约 5.6 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-icelake-480.gif">GIF 480（7.4 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-icelake-360.gif">GIF 360（5.4 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-icelake-240.gif">GIF 240（2.1 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-icelake.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/robot-ref-icelake.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-tiger.webp" width="480" height="480" alt="猛虎扑击 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">05</span><span class="theme">力量</span><span class="rec">推荐</span></div>
-    <h2>猛虎扑击</h2>
-    <p>东北虎踏雪冲来，跃起一掌拍上镜头，爪痕撕裂玻璃，碎片飞散后亮出标题。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-tiger-240.gif" width="120" height="120" alt="猛虎扑击 240 像素 GIF"><span>循环约 5.2 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-tiger-480.gif">GIF 480（9.1 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-tiger-360.gif">GIF 360（6.0 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-tiger-240.gif">GIF 240（2.3 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-tiger.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-ref-tiger.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-wave.webp" width="480" height="480" alt="巨浪拍击 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">06</span><span class="theme">力量</span></div>
-    <h2>巨浪拍击</h2>
-    <p>风暴巨浪迎面压下，镜头被卷入水中，沉入深色海底后标题亮起。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-wave-240.gif" width="120" height="120" alt="巨浪拍击 240 像素 GIF"><span>循环约 5.5 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-wave-480.gif">GIF 480（7.7 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-wave-360.gif">GIF 360（4.7 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-wave-240.gif">GIF 240（1.8 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-wave.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-ref-wave.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-rocket.webp" width="480" height="480" alt="火箭点火 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">07</span><span class="theme">力量</span></div>
-    <h2>火箭点火</h2>
-    <p>火箭发动机点火，烈焰冲出导流槽吞没镜头，白光褪去后标题显现。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-rocket-240.gif" width="120" height="120" alt="火箭点火 240 像素 GIF"><span>循环约 5.4 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-rocket-480.gif">GIF 480（5.3 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-rocket-360.gif">GIF 360（3.9 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-rocket-240.gif">GIF 240（1.5 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-rocket.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-ref-rocket.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-lightning.webp" width="480" height="480" alt="雷击古树 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">08</span><span class="theme">力量</span></div>
-    <h2>雷击古树</h2>
-    <p>闪电劈中山顶古树，树干炸裂、火星四射，闪光褪去后标题亮起。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-lightning-240.gif" width="120" height="120" alt="雷击古树 240 像素 GIF"><span>循环约 5.0 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-lightning-480.gif">GIF 480（7.2 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-lightning-360.gif">GIF 360（5.0 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-lightning-240.gif">GIF 240（1.9 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-lightning.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-ref-lightning.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-falcon.webp" width="480" height="480" alt="游隼俯冲 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">09</span><span class="theme">速度</span></div>
-    <h2>游隼俯冲</h2>
-    <p>游隼高速俯冲，伸爪击中镜头，羽毛炸开、白闪，标题出现。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-falcon-240.gif" width="120" height="120" alt="游隼俯冲 240 像素 GIF"><span>循环约 5.1 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-falcon-480.gif">GIF 480（6.5 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-falcon-360.gif">GIF 360（4.4 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-falcon-240.gif">GIF 240（1.7 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-falcon.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-ref-falcon.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-racecar.webp" width="480" height="480" alt="赛车贴镜 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">10</span><span class="theme">速度</span></div>
-    <h2>赛车贴镜</h2>
-    <p>赛车贴着镜头呼啸而过，火花扑面，光线拉成流光后收拢为标题。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-racecar-240.gif" width="120" height="120" alt="赛车贴镜 240 像素 GIF"><span>循环约 5.2 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-racecar-480.gif">GIF 480（6.1 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-racecar-360.gif">GIF 360（4.1 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-racecar-240.gif">GIF 240（1.6 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-racecar.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-ref-racecar.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-falls.webp" width="480" height="480" alt="瀑布坠落 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">11</span><span class="theme">速度</span></div>
-    <h2>瀑布坠落</h2>
-    <p>第一视角皮划艇冲下瀑布，水花炸开、沉入深色水底，标题从黑暗中亮起。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-falls-240.gif" width="120" height="120" alt="瀑布坠落 240 像素 GIF"><span>循环约 5.4 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-falls-480.gif">GIF 480（6.5 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-falls-360.gif">GIF 360（4.1 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-falls-240.gif">GIF 240（1.6 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-falls.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/imp-ref-falls.png">参考帧</a></div>
-  </div>
-</article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-rocket.gif" width="240" height="240" alt="火箭升空">
+<div class="meta"><div class="row"><span class="no">07</span><h3>火箭升空</h3><span class="rec">推荐</span></div><p>黑红涂装火箭点火升空，尾焰与烟云涌向镜头，烟云散开后标题显现。标识位于箭体徽章位置。</p>
+<div class="foot"><span>10 秒 · 3.7 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-rocket.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-seawall.gif" width="240" height="240" alt="巨浪拍堤">
+<div class="meta"><div class="row"><span class="no">08</span><h3>巨浪拍堤</h3><span class="rec">推荐</span></div><p>风暴巨浪拍上黑红条纹防洪堤，堤面喷涂三枚标识，水幕落下后标题显现。</p>
+<div class="foot"><span>6 秒 · 2.4 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-seawall.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-superbike.gif" width="240" height="240" alt="弯道压弯">
+<div class="meta"><div class="row"><span class="no">09</span><h3>弯道压弯</h3></div><p>黑红涂装赛车摩托压弯出弯，护膝擦出火花，胎烟中亮出标题。</p>
+<div class="foot"><span>6 秒 · 2.3 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-superbike.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-nightmoto.gif" width="240" height="240" alt="雨夜疾驰">
+<div class="meta"><div class="row"><span class="no">10</span><h3>雨夜疾驰</h3></div><p>摩托冲过霓虹雨夜，水花扑上镜头，红色霓虹标题亮起。</p>
+<div class="foot"><span>5 秒 · 2.0 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-nightmoto.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-drift.gif" width="240" height="240" alt="霓虹漂移">
+<div class="meta"><div class="row"><span class="no">11</span><h3>霓虹漂移</h3></div><p>夜间红色霓虹下漂移，胎烟吞没镜头，红光标题浮现。</p>
+<div class="foot"><span>10 秒 · 2.9 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-drift.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-boat.gif" width="240" height="240" alt="快艇飞浪">
+<div class="meta"><div class="row"><span class="no">12</span><h3>快艇飞浪</h3></div><p>赛艇飞跃浪尖砸向镜头旁，水幕落下后标题显现。</p>
+<div class="foot"><span>8 秒 · 2.8 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-boat.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-rally.gif" width="240" height="240" alt="拉力涉水">
+<div class="meta"><div class="row"><span class="no">13</span><h3>拉力涉水</h3></div><p>拉力赛车侧滑冲过水坑，泥水扑满镜头后流下，标题显现。</p>
+<div class="foot"><span>8 秒 · 3.5 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-rally.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-truck.gif" width="240" height="240" alt="沙漠飞车">
+<div class="meta"><div class="row"><span class="no">14</span><h3>沙漠飞车</h3></div><p>越野赛车飞跃沙丘重重落地，沙浪扑来，金色沙尘中亮出标题。</p>
+<div class="foot"><span>5 秒 · 1.8 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-d-truck.gif">下载</a></div></div></article>
 </div>
-<h2 class="section">早期方案（插画风，10 款）</h2>
-<p class="sub">按 H3、INT8、BF16、高并发低延迟四个主题设计，每款循环 5 秒，仅供参考。</p>
+<h2 class="section">本轮新作：实拍冲击<span class="count">13 款</span></h2>
+<p class="sub">照片级实拍质感，每个场景配有专属标题帧。ANet 小脸按设计藏在场景细节中。</p>
 <div class="grid">
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/int8-forge.webp" width="480" height="480" alt="INT8 锻造 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">01</span><span class="theme">INT8</span></div>
-    <h2>INT8 锻造</h2>
-    <p>液压锤从上方压下，白闪，INT8 铸块被压得通红、火花四溅，锤头抬起后恢复原样。冲击感最强。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/int8-forge-240.gif" width="120" height="120" alt="INT8 锻造 240 像素 GIF"><span>循环约 5.0 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/int8-forge-480.gif">GIF 480（7.1 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/int8-forge-360.gif">GIF 360（4.9 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/int8-forge-240.gif">GIF 240（2.3 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/int8-forge.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/int8-forge.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-claw.webp" width="480" height="480" alt="龙爪裂屏 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">02</span><span class="theme">H3</span></div>
-    <h2>龙爪裂屏</h2>
-    <p>标题在三道爪痕间闪现后屏幕转暗；紫晶龙爪从右上角探入，一爪划开屏幕，火花与碎裂迸发，MiniMax H3 从裂口中亮出并停留。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-claw-240.gif" width="120" height="120" alt="龙爪裂屏 240 像素 GIF"><span>循环约 5.0 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-claw-480.gif">GIF 480（8.5 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-claw-360.gif">GIF 360（4.7 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-claw-240.gif">GIF 240（2.2 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-claw.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-claw.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-jelly.webp" width="480" height="480" alt="水母光爆 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">03</span><span class="theme">H3</span></div>
-    <h2>水母光爆</h2>
-    <p>水母在标题后方呼吸发光；随后蓄力，闪电从四周劈入，中心炸出一圈彩色光晕，回落平静。最接近原封面的风格。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-jelly-240.gif" width="120" height="120" alt="水母光爆 240 像素 GIF"><span>循环约 5.0 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-jelly-480.gif">GIF 480（10.1 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-jelly-360.gif">GIF 360（5.5 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-jelly-240.gif">GIF 240（2.6 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-jelly.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-jelly.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-reels.webp" width="480" height="480" alt="胶片喷涌 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">04</span><span class="theme">H3</span></div>
-    <h2>胶片喷涌</h2>
-    <p>胶片光带从标题后方高速卷出、掠过画面，一次白闪后收回原位，表现视频生成。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-reels-240.gif" width="120" height="120" alt="胶片喷涌 240 像素 GIF"><span>循环约 5.0 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-reels-480.gif">GIF 480（9.1 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-reels-360.gif">GIF 360（5.7 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-reels-240.gif">GIF 240（2.7 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-reels.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-reels.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/int8-pixel.webp" width="480" height="480" alt="8 位像素风暴 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">05</span><span class="theme">INT8</span></div>
-    <h2>8 位像素风暴</h2>
-    <p>像素标题出现故障色差，碎成方块倾泻，像素水母游过、扫描线闪过，方块飞回拼成标题。复古掌机开场风格。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/int8-pixel-240.gif" width="120" height="120" alt="8 位像素风暴 240 像素 GIF"><span>循环约 5.0 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/int8-pixel-480.gif">GIF 480（5.4 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/int8-pixel-360.gif">GIF 360（3.9 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/int8-pixel-240.gif">GIF 240（1.8 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/int8-pixel.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/int8-pixel.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/bf16-dragon.webp" width="480" height="480" alt="神龙护体 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">06</span><span class="theme">BF16</span></div>
-    <h2>神龙护体</h2>
-    <p>神龙眼中一亮，云雾翻涌，神龙昂首扑向镜头，白闪后重新盘绕在 BF16 周围。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/bf16-dragon-240.gif" width="120" height="120" alt="神龙护体 240 像素 GIF"><span>循环约 5.0 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/bf16-dragon-480.gif">GIF 480（10.1 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/bf16-dragon-360.gif">GIF 360（5.7 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/bf16-dragon-240.gif">GIF 240（2.7 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/bf16-dragon.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/bf16-dragon.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/fast-warp.webp" width="480" height="480" alt="光速并发 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">07</span><span class="theme">高并发低延迟</span></div>
-    <h2>光速并发</h2>
-    <p>数十条并行视频光轨跃迁加速，两次白闪，光束收拢回到标题。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/fast-warp-240.gif" width="120" height="120" alt="光速并发 240 像素 GIF"><span>循环约 5.0 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/fast-warp-480.gif">GIF 480（10.6 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/fast-warp-360.gif">GIF 360（5.9 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/fast-warp-240.gif">GIF 240（2.8 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/fast-warp.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/fast-warp.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/fast-grid.webp" width="480" height="480" alt="矩阵齐发 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">08</span><span class="theme">高并发低延迟</span></div>
-    <h2>矩阵齐发</h2>
-    <p>4×4 视频墙中心发出光环，各格同时翻转并换上新画面，光缝闪过后复原。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/fast-grid-240.gif" width="120" height="120" alt="矩阵齐发 240 像素 GIF"><span>循环约 5.0 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/fast-grid-480.gif">GIF 480（6.5 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/fast-grid-360.gif">GIF 360（5.4 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/fast-grid-240.gif">GIF 240（2.5 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/fast-grid.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/fast-grid.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/bf16-prism.webp" width="480" height="480" alt="原色光谱 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">09</span><span class="theme">BF16</span></div>
-    <h2>原色光谱</h2>
-    <p>白光扫过水晶棱镜，彩虹光谱沿 BF16 流动闪耀。节奏舒缓，偏精致。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/bf16-prism-240.gif" width="120" height="120" alt="原色光谱 240 像素 GIF"><span>循环约 5.0 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/bf16-prism-480.gif">GIF 480（4.3 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/bf16-prism-360.gif">GIF 360（4.5 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/bf16-prism-240.gif">GIF 240（2.1 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/bf16-prism.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/bf16-prism.png">参考帧</a></div>
-  </div>
-</article>
-<article class="card">
-  <div class="view"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-shatter.webp" width="480" height="480" alt="玻璃碎裂重组 动图预览"></div>
-  <div class="meta">
-    <div class="row"><span class="no">10</span><span class="theme">H3</span></div>
-    <h2>玻璃碎裂重组</h2>
-    <p>玻璃标牌受击出现蛛网裂纹，整体炸成碎片，碎片旋转后重新拼回，扫光掠过。碎裂过程中字形会短暂破碎。</p>
-    <div class="actual"><img loading="lazy" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-shatter-240.gif" width="120" height="120" alt="玻璃碎裂重组 240 像素 GIF"><span>循环约 5.0 秒，无缝无限循环。左图为 240 像素 GIF 的半尺寸显示。</span></div>
-    <div class="dl"><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-shatter-480.gif">GIF 480（12.7 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-shatter-360.gif">GIF 360（6.4 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-shatter-240.gif">GIF 240（3.0 MB）</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-shatter.mp4">MP4</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/h3-shatter.png">参考帧</a></div>
-  </div>
-</article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-forge.gif" width="240" height="240" alt="千锤百炼">
+<div class="meta"><div class="row"><span class="no">15</span><h3>千锤百炼</h3><span class="rec">推荐</span></div><p>铁锤砸上烧红的钢坯，火花炸满画面，标题如烧红的钢铁浮现。</p>
+<div class="foot"><span>6 秒 · 2.6 MB</span><span class="hide">藏点：铁砧钢印</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-forge.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-boxer.gif" width="240" height="240" alt="重拳碎镜">
+<div class="meta"><div class="row"><span class="no">16</span><h3>重拳碎镜</h3><span class="rec">推荐</span></div><p>拳套直击镜头，玻璃碎裂，白闪后标题出现在拳馆顶光下。</p>
+<div class="foot"><span>6 秒 · 2.5 MB</span><span class="hide">藏点：拳套袖口</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-boxer.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-drums.gif" width="240" height="240" alt="战鼓水花">
+<div class="meta"><div class="row"><span class="no">17</span><h3>战鼓水花</h3><span class="rec">推荐</span></div><p>鼓槌砸下，鼓面积水炸起水冠，水滴悬停后标题显现。</p>
+<div class="foot"><span>8 秒 · 3.1 MB</span><span class="hide">藏点：鼓身侧面</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-drums.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-meteor.gif" width="240" height="240" alt="陨石坠地">
+<div class="meta"><div class="row"><span class="no">18</span><h3>陨石坠地</h3></div><p>陨石砸在公路上，火球冲击波扑向镜头，烟尘散开后标题亮起。</p>
+<div class="foot"><span>8 秒 · 3.1 MB</span><span class="hide">藏点：路牌</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-meteor.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-wave.gif" width="240" height="240" alt="巨浪压镜">
+<div class="meta"><div class="row"><span class="no">19</span><h3>巨浪压镜</h3></div><p>巨浪压下，镜头卷入水中，青绿海水中标题亮起（配套新标题帧）。</p>
+<div class="foot"><span>8 秒 · 3.0 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-wave.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-liondance.gif" width="240" height="240" alt="醒狮爆竹">
+<div class="meta"><div class="row"><span class="no">20</span><h3>醒狮爆竹</h3></div><p>醒狮扑向镜头，爆竹连环炸开，烟雾散去后红金标题显现。</p>
+<div class="foot"><span>6 秒 · 2.4 MB</span><span class="hide">藏点：背景红灯笼</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-liondance.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-train.gif" width="240" height="240" alt="高铁掠过">
+<div class="meta"><div class="row"><span class="no">21</span><h3>高铁掠过</h3></div><p>高铁贴着站台呼啸而过，光线拉成流光后收拢为标题。</p>
+<div class="foot"><span>6 秒 · 2.6 MB</span><span class="hide">藏点：站台立柱</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-train.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-moto.gif" width="240" height="240" alt="越野飞跃">
+<div class="meta"><div class="row"><span class="no">22</span><h3>越野飞跃</h3></div><p>越野摩托从镜头上方飞过，泥土扑面，夕阳尘雾中亮出标题。</p>
+<div class="foot"><span>8 秒 · 3.0 MB</span><span class="hide">藏点：车手头盔</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-moto.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-skier.gif" width="240" height="240" alt="悬崖飞雪">
+<div class="meta"><div class="row"><span class="no">23</span><h3>悬崖飞雪</h3></div><p>滑雪者从镜头上方飞越，粉雪炸开，雪雾散去后蓝天下亮出标题。</p>
+<div class="foot"><span>5 秒 · 1.8 MB</span><span class="hide">藏点：雪板板头</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-skier.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-horses.gif" width="240" height="240" alt="万马奔腾">
+<div class="meta"><div class="row"><span class="no">24</span><h3>万马奔腾</h3></div><p>马群踏水冲过镜头，水花漫天，逆光中标题显现。</p>
+<div class="foot"><span>6 秒 · 2.9 MB</span><span class="hide">藏点：河岸木桩</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-horses.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-whale.gif" width="240" height="240" alt="鲸跃">
+<div class="meta"><div class="row"><span class="no">25</span><h3>鲸跃</h3></div><p>座头鲸跃出海面砸落，水墙吞没镜头，水退后标题显现。</p>
+<div class="foot"><span>7 秒 · 2.8 MB</span><span class="hide">藏点：船舷</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-whale.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-avalanche.gif" width="240" height="240" alt="雪崩吞没">
+<div class="meta"><div class="row"><span class="no">26</span><h3>雪崩吞没</h3></div><p>雪崩冲下山坡吞没镜头，白茫茫一片后雪尘落定，标题显现。</p>
+<div class="foot"><span>12 秒 · 4.0 MB</span><span class="hide">藏点：橙色路标杆</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-avalanche.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-haboob.gif" width="240" height="240" alt="沙暴来袭">
+<div class="meta"><div class="row"><span class="no">27</span><h3>沙暴来袭</h3></div><p>沙暴墙吞没公路与卡车，沙石掠过后标题以描边光字出现。</p>
+<div class="foot"><span>8 秒 · 2.9 MB</span><span class="hide">藏点：路牌</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-n-haboob.gif">下载</a></div></div></article>
 </div>
-<footer>制作流程：图像模型生成照片级参考帧，以参考帧为首帧、MiniMax H3 标题帧为末帧生成视频，经分段变速、打击特效与调色板优化后输出 GIF。</footer>
+<h2 class="section">上一轮<span class="count">11 款</span></h2>
+<p class="sub">上一轮生成的照片级版本，此处改为原生节奏。标题帧为统一的紫色水母图。</p>
+<div class="grid">
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-robot-rooftop.gif" width="240" height="240" alt="天台竖劈（上一轮）">
+<div class="meta"><div class="row"><span class="no">28</span><h3>天台竖劈（上一轮）</h3></div><p>机器人从天台边缘跃下，一刀竖劈，画面左右分开，标题显现。</p>
+<div class="foot"><span>4 秒 · 1.7 MB</span><span class="hide">藏点：水箱喷漆</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-robot-rooftop.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-robot-icelake.gif" width="240" height="240" alt="冰湖疾斩（上一轮）">
+<div class="meta"><div class="row"><span class="no">29</span><h3>冰湖疾斩（上一轮）</h3></div><p>机器人在冰湖上高速冲刺，上挑一刀，画面如冰面般碎裂。</p>
+<div class="foot"><span>6 秒 · 2.4 MB</span><span class="hide">藏点：冰面划痕</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-robot-icelake.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-robot-alley.gif" width="240" height="240" alt="雨巷横斩">
+<div class="meta"><div class="row"><span class="no">30</span><h3>雨巷横斩</h3></div><p>机器人在雨夜霓虹小巷中突进，一记横斩把画面切成两半。</p>
+<div class="foot"><span>10 秒 · 3.8 MB</span><span class="hide">藏点：水管贴纸</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-robot-alley.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-robot-datacenter.gif" width="240" height="240" alt="机房十字斩">
+<div class="meta"><div class="row"><span class="no">31</span><h3>机房十字斩</h3></div><p>机器人在 AI 数据中心旋身出刀，两道交叉斩击留下红色 X。</p>
+<div class="foot"><span>7 秒 · 2.7 MB</span><span class="hide">藏点：机柜指示灯面板</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-robot-datacenter.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-imp-wave.gif" width="240" height="240" alt="巨浪拍击（上一轮）">
+<div class="meta"><div class="row"><span class="no">32</span><h3>巨浪拍击（上一轮）</h3></div><p>风暴巨浪迎面压下，镜头被卷入水中，沉入深色海底后标题亮起。</p>
+<div class="foot"><span>12 秒 · 3.7 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-imp-wave.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-imp-tiger.gif" width="240" height="240" alt="猛虎扑击">
+<div class="meta"><div class="row"><span class="no">33</span><h3>猛虎扑击</h3></div><p>东北虎踏雪冲来，跃起一掌拍上镜头，爪痕撕裂玻璃。</p>
+<div class="foot"><span>10 秒 · 4.5 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-imp-tiger.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-imp-rocket.gif" width="240" height="240" alt="火箭点火">
+<div class="meta"><div class="row"><span class="no">34</span><h3>火箭点火</h3></div><p>火箭发动机点火，烈焰冲出导流槽吞没镜头。</p>
+<div class="foot"><span>5 秒 · 1.5 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-imp-rocket.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-imp-lightning.gif" width="240" height="240" alt="雷击古树">
+<div class="meta"><div class="row"><span class="no">35</span><h3>雷击古树</h3></div><p>闪电劈中山顶古树，树干炸裂、火星四射。</p>
+<div class="foot"><span>8 秒 · 2.9 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-imp-lightning.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-imp-falcon.gif" width="240" height="240" alt="游隼俯冲">
+<div class="meta"><div class="row"><span class="no">36</span><h3>游隼俯冲</h3></div><p>游隼高速俯冲，伸爪击中镜头，羽毛炸开。</p>
+<div class="foot"><span>5 秒 · 1.9 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-imp-falcon.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-imp-racecar.gif" width="240" height="240" alt="赛车贴镜">
+<div class="meta"><div class="row"><span class="no">37</span><h3>赛车贴镜</h3></div><p>赛车贴着镜头呼啸而过，火花扑面。</p>
+<div class="foot"><span>6 秒 · 2.1 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-imp-racecar.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-imp-falls.gif" width="240" height="240" alt="瀑布坠落">
+<div class="meta"><div class="row"><span class="no">38</span><h3>瀑布坠落</h3></div><p>第一视角皮划艇冲下瀑布，沉入深色水底。</p>
+<div class="foot"><span>7 秒 · 2.1 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-imp-falls.gif">下载</a></div></div></article>
+</div>
+<h2 class="section">早期方案<span class="count">12 款</span></h2>
+<p class="sub">插画风格的早期方案，仅供对照。</p>
+<div class="grid">
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-tri-claw.gif" width="240" height="240" alt="巨爪裂屏">
+<div class="meta"><div class="row"><span class="no">39</span><h3>巨爪裂屏</h3></div><p>怪兽巨爪划开画面，亮出标题。</p>
+<div class="foot"><span>10 秒 · 4.6 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-tri-claw.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-tri-falls.gif" width="240" height="240" alt="瀑布第一视角">
+<div class="meta"><div class="row"><span class="no">40</span><h3>瀑布第一视角</h3></div><p>第一视角冲下瀑布，水底转暗后亮出标题。</p>
+<div class="foot"><span>15 秒 · 4.9 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-tri-falls.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-int8-forge.gif" width="240" height="240" alt="INT8 锻造">
+<div class="meta"><div class="row"><span class="no">41</span><h3>INT8 锻造</h3></div><p>液压锤压下，INT8 铸块被压得通红、火花四溅。</p>
+<div class="foot"><span>6 秒 · 2.3 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-int8-forge.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-h3-claw.gif" width="240" height="240" alt="龙爪裂屏">
+<div class="meta"><div class="row"><span class="no">42</span><h3>龙爪裂屏</h3></div><p>紫晶龙爪划开屏幕，MiniMax H3 从裂口中亮出。</p>
+<div class="foot"><span>10 秒 · 2.8 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-h3-claw.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-h3-jelly.gif" width="240" height="240" alt="水母光爆">
+<div class="meta"><div class="row"><span class="no">43</span><h3>水母光爆</h3></div><p>水母在标题后方呼吸发光，闪电劈入后炸出光晕。</p>
+<div class="foot"><span>8 秒 · 3.4 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-h3-jelly.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-h3-reels.gif" width="240" height="240" alt="胶片喷涌">
+<div class="meta"><div class="row"><span class="no">44</span><h3>胶片喷涌</h3></div><p>胶片光带从标题后方卷出、掠过画面。</p>
+<div class="foot"><span>6 秒 · 2.7 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-h3-reels.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-h3-shatter.gif" width="240" height="240" alt="玻璃碎裂重组">
+<div class="meta"><div class="row"><span class="no">45</span><h3>玻璃碎裂重组</h3></div><p>玻璃标牌碎裂后旋转重新拼回。</p>
+<div class="foot"><span>10 秒 · 4.8 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-h3-shatter.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-int8-pixel.gif" width="240" height="240" alt="8 位像素风暴">
+<div class="meta"><div class="row"><span class="no">46</span><h3>8 位像素风暴</h3></div><p>像素标题碎成方块倾泻，再飞回拼成标题。</p>
+<div class="foot"><span>6 秒 · 1.9 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-int8-pixel.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-bf16-dragon.gif" width="240" height="240" alt="神龙护体">
+<div class="meta"><div class="row"><span class="no">47</span><h3>神龙护体</h3></div><p>神龙昂首扑向镜头，白闪后盘绕在 BF16 周围。</p>
+<div class="foot"><span>8 秒 · 3.4 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-bf16-dragon.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-bf16-prism.gif" width="240" height="240" alt="原色光谱">
+<div class="meta"><div class="row"><span class="no">48</span><h3>原色光谱</h3></div><p>白光扫过水晶棱镜，彩虹光谱沿 BF16 流动。</p>
+<div class="foot"><span>10 秒 · 3.4 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-bf16-prism.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-fast-warp.gif" width="240" height="240" alt="光速并发">
+<div class="meta"><div class="row"><span class="no">49</span><h3>光速并发</h3></div><p>数十条并行视频光轨跃迁加速，光束收拢回到标题。</p>
+<div class="foot"><span>10 秒 · 4.3 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-fast-warp.gif">下载</a></div></div></article>
+<article class="card"><img loading="lazy" decoding="async" src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-fast-grid.gif" width="240" height="240" alt="矩阵齐发">
+<div class="meta"><div class="row"><span class="no">50</span><h3>矩阵齐发</h3></div><p>4×4 视频墙各格同时翻转并换上新画面。</p>
+<div class="foot"><span>8 秒 · 3.2 MB</span><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/autodl-cover-h3/n240-opt-fast-grid.gif">下载</a></div></div></article>
+</div>
 </main></body></html>
