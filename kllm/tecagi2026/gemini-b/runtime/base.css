@@ -1,0 +1,45 @@
+/* kLLM deck runtime: base styles shared by every version. The version's own <style> block designs the slides. */
+@font-face { font-family: "Bebas Neue"; src: url("../fonts/BebasNeue-Regular.woff2") format("woff2"); font-display: swap; }
+:root {
+  --cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC", sans-serif;
+  --num: "Bebas Neue", "DIN Condensed", "Arial Narrow", var(--cjk);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #1b1b1b; overflow: hidden; }
+body { font-family: var(--cjk); -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%) scale(var(--s, .5)); transform-origin: 50% 50%; overflow: hidden; }
+.slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s; }
+.slide.active { opacity: 1; visibility: visible; transition: opacity .5s ease; z-index: 2; }
+aside.notes { display: none; }
+video { display: block; object-fit: cover; background: #111; }
+/* entrance helpers: set --d (delay) per element */
+.rise { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, .1s); }
+.fade { opacity: 0; transition: opacity .9s ease; transition-delay: var(--d, .1s); }
+.pop { opacity: 0; transform: scale(.92); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1.15); transition-delay: var(--d, .1s); }
+.grow { transform: scaleX(0); transform-origin: left center; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, .3s); }
+.slide.active .rise, .slide.active .fade, .slide.active .pop { opacity: 1; transform: none; }
+.slide.active .grow { transform: none; }
+/* bars: <div class="bar"><i style="--w:62%"></i></div> grows to --w */
+.bar { position: relative; overflow: hidden; }
+.bar > i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; transition: width 1.3s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, .35s); }
+.slide.active .bar > i { width: var(--w); }
+/* svg strokes: <path class="draw" style="--len:600"> draws itself */
+.draw { stroke-dasharray: var(--len, 1000); stroke-dashoffset: var(--len, 1000); transition: stroke-dashoffset 1.6s ease; transition-delay: var(--d, .3s); }
+.slide.active .draw { stroke-dashoffset: 0; }
+/* flowing dashed line: <path class="flow"> or a block with class flowx */
+@keyframes kflow { to { stroke-dashoffset: -40; } }
+.flow { stroke-dasharray: 10 10; animation: kflow 1s linear infinite; }
+@keyframes kflowx { to { background-position: 40px 0; } }
+.flowx { background-size: 40px 100%; animation: kflowx 1s linear infinite; }
+@keyframes kpulse { 0%, 100% { opacity: .45; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
+.pulse { animation: kpulse 2.8s ease-in-out infinite; }
+/* static mode (?static): everything in its final state, no video loading; for screenshots and PPTX rebuilding */
+.static .rise, .static .fade, .static .pop, .static .grow { opacity: 1 !important; transform: none !important; transition: none !important; }
+.static .bar > i { transition: none !important; width: var(--w) !important; }
+.static .draw { transition: none !important; stroke-dashoffset: 0 !important; }
+.static #help, .static #progress { display: none; }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: rgba(20,20,20,.94); color: #EEE; font: 17px/1.7 var(--cjk); padding: 18px 28px 22px; display: none; z-index: 20; }
+#notes.on { display: block; }
+#notes h4 { margin: 0 0 6px; font-size: 14px; letter-spacing: .14em; color: #F08A86; font-weight: 600; }
+#progress { position: fixed; left: 0; top: 0; height: 3px; background: #E0201B; width: 0; z-index: 21; transition: width .4s ease; }
+#help { position: fixed; right: 14px; bottom: 10px; font: 12px var(--cjk); color: #8a8a8a; z-index: 19; }
