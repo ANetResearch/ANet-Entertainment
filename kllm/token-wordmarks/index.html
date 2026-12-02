@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TokenHub 与 TokenBox 字标</title>
+<meta name="description" content="TokenHub 与 TokenBox 字标，按 kLLM 字标的构造规则绘制，提供浅底与深底两版的 SVG 和透明 PNG。">
+<style>
+:root { --bg:#f7f8fb; --card:#ffffff; --ink:#0d0d0f; --ink2:#3a3f47; --ink3:#5f646b; --line:#e7eaee; --accent:#E93024; --accent-ink:#c8261b; --paper:#ffffff; --night:#0b0d10; color-scheme:light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0d0d0f; --card:#101216; --ink:#f7f8fb; --ink2:#c9ccd2; --ink3:#8d939c; --line:#23262d; --accent:#ff5a4e; --accent-ink:#ff7a70; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0d0d0f; --card:#101216; --ink:#f7f8fb; --ink2:#c9ccd2; --ink3:#8d939c; --line:#23262d; --accent:#ff5a4e; --accent-ink:#ff7a70; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.7 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif; }
+main { max-width:1120px; margin:0 auto; padding:40px 16px 64px; }
+.eyebrow { display:flex; align-items:center; gap:8px; color:var(--accent); font-size:13px; font-weight:600; letter-spacing:.04em; margin:0 0 10px; }
+.sq { display:inline-block; width:8px; height:8px; background:var(--accent); flex:none; }
+h1 { font-size:28px; line-height:1.3; margin:0 0 10px; letter-spacing:.01em; }
+.lead { color:var(--ink2); margin:0 0 28px; max-width:860px; }
+h2 { font-size:19px; margin:36px 0 6px; }
+.sub { color:var(--ink3); font-size:13px; margin:0 0 14px; }
+.pair { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:4px; min-width:0; display:flex; flex-direction:column; }
+.ground { padding:52px 36px; display:flex; align-items:center; justify-content:center; border-radius:4px 4px 0 0; }
+.ground.paper { background:var(--paper); border-bottom:1px solid var(--line); }
+.ground.night { background:var(--night); }
+.ground img { display:block; width:100%; max-width:440px; height:auto; }
+.meta { padding:12px 16px 14px; display:flex; align-items:center; gap:8px 14px; flex-wrap:wrap; font-size:13px; color:var(--ink3); }
+.meta b { color:var(--ink); font-weight:600; margin-right:auto; }
+.meta a { color:var(--accent); text-decoration:none; }
+.meta a:hover { text-decoration:underline; }
+.compare { background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:32px 36px; display:grid; gap:26px; }
+.compare img { display:block; height:44px; width:auto; max-width:100%; }
+.compare .row { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.compare .row span { color:#5f646b; font-size:12px; min-width:64px; }
+.spec { background:var(--card); border:1px solid var(--line); border-radius:4px; padding:4px 20px; }
+.spec dl { margin:0; display:grid; grid-template-columns:minmax(96px,150px) 1fr; }
+.spec dt, .spec dd { padding:11px 0; border-top:1px solid var(--line); margin:0; }
+.spec dt:first-of-type, .spec dt:first-of-type + dd { border-top:0; }
+.spec dt { color:var(--ink3); font-size:13px; padding-right:12px; }
+.spec dd { color:var(--ink2); font-size:14px; }
+.spec code { font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; color:var(--ink); }
+.rules { margin:0; padding-left:20px; color:var(--ink2); font-size:14px; }
+.rules li { margin:0 0 6px; }
+.chips { display:flex; gap:10px; flex-wrap:wrap; margin-top:4px; }
+.chip { display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--ink2); }
+.chip i { width:14px; height:14px; border-radius:2px; border:1px solid var(--line); display:inline-block; }
+footer { margin-top:36px; color:var(--ink3); font-size:12px; border-top:1px solid var(--line); padding-top:14px; }
+footer a { color:var(--accent); text-decoration:none; }
+@media (max-width:640px) { .spec dl { grid-template-columns:1fr; } .spec dt { padding-bottom:0; border-top:1px solid var(--line); } .spec dd { border-top:0; padding-top:2px; } .ground { padding:36px 20px; } .compare { padding:24px 20px; } .compare img { height:30px; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow"><span class="sq"></span>ANet 品牌</p>
+  <h1>TokenHub 与 TokenBox 字标</h1>
+  <p class="lead">两个字标沿用 kLLM 字标的构造：字形由水平条带在 10 单位网格上拼成，整体统一斜切；前段为墨色，后段为品牌红。以同一套规则重建 kLLM 字标，结果与原文件逐点一致，新字母均按此规则绘制。</p>
+
+  <h2>TokenHub</h2>
+  <p class="sub">“Token” 为墨色，“Hub” 为品牌红。</p>
+  <div class="pair">
+    <figure class="card" style="margin:0">
+      <div class="ground paper"><img src="tokenhub-wordmark-light.svg" alt="TokenHub 字标，浅底版" width="930" height="100"></div>
+      <figcaption class="meta"><b>浅底版</b><a href="tokenhub-wordmark-light.svg" download>SVG</a><a href="tokenhub-wordmark-light.png" download>PNG · 3720 × 400</a></figcaption>
+    </figure>
+    <figure class="card" style="margin:0">
+      <div class="ground night"><img src="tokenhub-wordmark-dark.svg" alt="TokenHub 字标，深底版" width="930" height="100"></div>
+      <figcaption class="meta"><b>深底版</b><a href="tokenhub-wordmark-dark.svg" download>SVG</a><a href="tokenhub-wordmark-dark.png" download>PNG · 3720 × 400</a></figcaption>
+    </figure>
+  </div>
+
+  <h2>TokenBox</h2>
+  <p class="sub">“Token” 为墨色，“Box” 为品牌红。</p>
+  <div class="pair">
+    <figure class="card" style="margin:0">
+      <div class="ground paper"><img src="tokenbox-wordmark-light.svg" alt="TokenBox 字标，浅底版" width="910" height="100"></div>
+      <figcaption class="meta"><b>浅底版</b><a href="tokenbox-wordmark-light.svg" download>SVG</a><a href="tokenbox-wordmark-light.png" download>PNG · 3640 × 400</a></figcaption>
+    </figure>
+    <figure class="card" style="margin:0">
+      <div class="ground night"><img src="tokenbox-wordmark-dark.svg" alt="TokenBox 字标，深底版" width="910" height="100"></div>
+      <figcaption class="meta"><b>深底版</b><a href="tokenbox-wordmark-dark.svg" download>SVG</a><a href="tokenbox-wordmark-dark.png" download>PNG · 3640 × 400</a></figcaption>
+    </figure>
+  </div>
+
+  <h2>与 kLLM 字标对照</h2>
+  <p class="sub">三者同一字高与基线；kLLM 为现行字标原文件。</p>
+  <div class="compare">
+    <div class="row"><span>kLLM</span><img src="ref/kllm-wordmark-light.svg" alt="kLLM 字标"></div>
+    <div class="row"><span>TokenHub</span><img src="tokenhub-wordmark-light.svg" alt="TokenHub 字标"></div>
+    <div class="row"><span>TokenBox</span><img src="tokenbox-wordmark-light.svg" alt="TokenBox 字标"></div>
+  </div>
+
+  <h2>构造规则</h2>
+  <p class="sub">规则由 kLLM 字标的几何反推得到，并以重建原字标验证。</p>
+  <div class="spec"><dl>
+    <dt>字高与条带</dt><dd>字高 100 单位，分为四条水平带：0–34、40–55、61–76、83–100，带间留 6–7 单位的缝。大写字母自 0 起，小写字母自 20 起；k 与 b 的升部自 0 起。</dd>
+    <dt>网格与笔画</dt><dd>水平方向以 10 单位为格，竖笔宽 40 单位，字腔宽 20 单位；斜向笔画以 10 单位台阶表示，与 kLLM 中 k 的臂与腿相同。</dd>
+    <dt>斜切</dt><dd><code>x′ = x + 0.1763 × (100 − y)</code>，约 10°，所有字母统一。</dd>
+    <dt>字距</dt><dd>字母之间 12 单位；颜色交界处 18 单位（kLLM 中 k 与 L 之间，本稿中 Token 与 Hub、Box 之间）。画框左右贴齐墨迹。</dd>
+    <dt>复用字形</dt><dd>Token 中的 k 直接取自 kLLM 字标，未作改动。</dd>
+    <dt>颜色</dt><dd><div class="chips"><span class="chip"><i style="background:#1A1C1F"></i>墨色 #1A1C1F（浅底）</span><span class="chip"><i style="background:#F9FAFB"></i>浅色 #F9FAFB（深底）</span><span class="chip"><i style="background:#E93024"></i>品牌红 #E93024</span></div></dd>
+    <dt>校验</dt><dd>按上述规则重建 kLLM：墨色段与红色段的路径均与原文件逐点一致，画框宽度同为 459.63。</dd>
+    <dt>文件</dt><dd>SVG 为纯路径，不依赖字体；PNG 为透明底，高 400 像素。生成脚本：<a href="wordmark.py" download style="color:var(--accent);text-decoration:none">wordmark.py</a>（<code>python3 -I wordmark.py 输出目录 kllm-wordmark-light.svg</code>）。</dd>
+  </dl></div>
+
+  <h2>使用要求</h2>
+  <ul class="rules">
+    <li>浅底使用浅底版，深底使用深底版。</li>
+    <li>四周留白不少于字高的一半。</li>
+    <li>不改变红色段的颜色，不添加描边、阴影或渐变，不旋转、拉伸或重新绘制字形。</li>
+  </ul>
+
+  <footer>2026-12-02 · 依据 kLLM 字标（kllm.agentnetwork.org.cn/brand/）的构造绘制</footer>
+</main>
+</body>
+</html>
