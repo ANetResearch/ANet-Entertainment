@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ANet 品牌标准</title>
+<meta name="description" content="Agent Network、ANet Research、kLLM、TokenHub 与 TokenBox 的标志、配色与使用规范，提供 SVG、透明 PNG 与配色 Markdown 下载。">
+<style>
+:root { --bg:#f7f8fb; --card:#ffffff; --ink:#0d0d0f; --ink2:#3a3f47; --ink3:#5f646b; --line:#e7eaee; --accent:#E60000; --accent-ink:#CC0000; --paper:#ffffff; --night:#0b0d10; color-scheme:light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0d0d0f; --card:#101216; --ink:#f7f8fb; --ink2:#c9ccd2; --ink3:#8d939c; --line:#23262d; --accent:#ff4d4d; --accent-ink:#ff6b6b; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0d0d0f; --card:#101216; --ink:#f7f8fb; --ink2:#c9ccd2; --ink3:#8d939c; --line:#23262d; --accent:#ff4d4d; --accent-ink:#ff6b6b; color-scheme:dark; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.7 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif; }
+main { max-width:1180px; margin:0 auto; padding:40px 16px 64px; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+code { font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; }
+.eyebrow { display:flex; align-items:center; gap:8px; color:var(--accent); font-size:13px; font-weight:600; letter-spacing:.04em; margin:0 0 10px; }
+.sq { display:inline-block; width:8px; height:8px; background:var(--accent); flex:none; }
+h1 { font-size:30px; line-height:1.3; margin:0 0 10px; }
+.lead { color:var(--ink2); margin:0 0 20px; max-width:860px; }
+.actions { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 22px; }
+.btn { display:inline-flex; align-items:center; gap:8px; font-size:14px; padding:8px 16px; border-radius:4px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+.btn.primary:hover { background:var(--accent-ink); text-decoration:none; }
+.btn small { color:inherit; opacity:.75; }
+nav.toc { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); margin:0 -16px 8px; padding:10px 16px; display:flex; gap:6px 18px; flex-wrap:wrap; font-size:14px; }
+nav.toc a { color:var(--ink2); }
+nav.toc a:hover { color:var(--accent); }
+h2 { font-size:22px; margin:44px 0 6px; scroll-margin-top:56px; }
+h3 { font-size:18px; margin:30px 0 4px; scroll-margin-top:56px; }
+.sub { color:var(--ink3); font-size:13.5px; margin:0 0 14px; max-width:860px; }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:4px; padding:4px 20px; }
+dl.kv { margin:0; display:grid; grid-template-columns:minmax(110px,170px) 1fr; }
+dl.kv dt, dl.kv dd { padding:11px 0; border-top:1px solid var(--line); margin:0; }
+dl.kv dt:first-of-type, dl.kv dt:first-of-type + dd { border-top:0; }
+dl.kv dt { color:var(--ink3); font-size:13px; padding-right:12px; }
+dl.kv dd { color:var(--ink2); font-size:14px; }
+dl.kv b { color:var(--ink); }
+.cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap:16px; }
+.card { margin:0; background:var(--card); border:1px solid var(--line); border-radius:4px; display:flex; flex-direction:column; min-width:0; scroll-margin-top:56px; }
+.grounds { display:grid; border-bottom:1px solid var(--line); border-radius:4px 4px 0 0; overflow:hidden; }
+.grounds.g2 { grid-template-columns:1fr 1fr; }
+@media (min-width:760px) { .card.wide { grid-column:span 2; } .card.wide .ground img { max-height:96px; } }
+@media (max-width:759px) { .card.wide .grounds.g2 { grid-template-columns:1fr; } .card.wide .ground { min-height:110px; } }
+.ground { min-height:170px; padding:26px 22px; display:flex; align-items:center; justify-content:center; }
+.ground.paper { background:var(--paper); }
+.ground.night { background:var(--night); }
+.ground img { display:block; max-width:100%; max-height:118px; height:auto; }
+figcaption { padding:12px 16px 14px; display:flex; flex-direction:column; gap:4px; flex:1; }
+figcaption h4 { margin:0; font-size:15px; }
+figcaption p { margin:0; color:var(--ink2); font-size:13px; flex:1; }
+.dl { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:12.5px; margin-top:4px; }
+ul.sw { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap:10px; }
+ul.sw li { display:flex; gap:12px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:4px; padding:10px 12px; }
+ul.sw i { width:44px; height:44px; border-radius:3px; flex:none; box-shadow:inset 0 0 0 1px rgba(127,127,127,.25); }
+ul.sw div { display:flex; flex-direction:column; min-width:0; line-height:1.45; }
+ul.sw b { font-size:14px; }
+ul.sw code { color:var(--ink); }
+ul.sw span { color:var(--ink3); font-size:12.5px; }
+.compare { background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:28px 32px; display:grid; gap:22px; }
+.compare .row { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.compare .row span { color:#5f646b; font-size:12px; min-width:96px; }
+.compare img { display:block; height:40px; width:auto; max-width:100%; }
+.compare img.badge { height:58px; }
+table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:4px; font-size:14px; }
+th, td { text-align:left; padding:10px 14px; border-top:1px solid var(--line); vertical-align:top; }
+thead th { border-top:0; color:var(--ink3); font-size:13px; font-weight:600; }
+td { color:var(--ink2); }
+.tablewrap { overflow-x:auto; }
+ol.rules, ul.rules { margin:0; padding-left:20px; color:var(--ink2); font-size:14px; }
+ol.rules li, ul.rules li { margin:0 0 6px; }
+footer { margin-top:40px; color:var(--ink3); font-size:12px; border-top:1px solid var(--line); padding-top:14px; }
+@media (max-width:640px) {
+  h1 { font-size:25px; }
+  dl.kv { grid-template-columns:1fr; } dl.kv dt { padding-bottom:0; border-top:1px solid var(--line); } dl.kv dd { border-top:0; padding-top:2px; }
+  .ground { min-height:130px; padding:20px 14px; }
+  .compare { padding:20px 16px; } .compare img { height:28px; } .compare img.badge { height:40px; }
+  th, td { padding:8px 10px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow"><span class="sq"></span>ANet 品牌</p>
+  <h1>ANet 品牌标准</h1>
+  <p class="lead">本页汇总 Agent Network 及其研究机构与产品的标志、配色和使用规范，作为对外材料的统一来源。全部 12 个标志均提供 SVG 矢量文件与透明底 PNG；配色标准提供 Markdown 文件。</p>
+  <div class="actions">
+    <a class="btn primary" href="anet-brand-kit-v1.zip" download>下载全部标志与配色 <small>ZIP · 351 KB</small></a>
+    <a class="btn" href="anet-brand-colors.md" download>下载配色标准 <small>Markdown · 5 KB</small></a>
+  </div>
+  <nav class="toc" aria-label="目录">
+    <a href="#structure">品牌结构</a><a href="#logos">标志</a><a href="#colors">配色</a><a href="#lettering">字形构造</a><a href="#usage">使用规范</a><a href="#files">文件清单</a>
+  </nav>
+
+  <h2 id="structure">品牌结构</h2>
+  <p class="sub">一个主品牌、一个研究机构标志和三个产品标志，共用同一套标志红与条带字形。</p>
+  <div class="panel"><dl class="kv">
+    <dt>主品牌</dt><dd><b>Agent Network</b>，简称 <b>ANet</b>。标志为 Agent Network 徽标；图形标为笑脸。</dd>
+    <dt>研究机构</dt><dd><b>ANet Research</b>，标志为 ANet Research 徽标。</dd>
+    <dt>产品</dt><dd><b>kLLM</b>、<b>TokenHub</b>、<b>TokenBox</b>，各有字标；kLLM 另有图形标与徽标。</dd>
+    <dt>名称写法</dt><dd>Agent Network 与 ANet Research 中的 ANet 为大写 A、N，小写 e、t；kLLM 为小写 k 加大写 LLM；TokenHub 与 TokenBox 为单词首字母大写、中间不留空格。中文语境中名称保持英文原文，不翻译、不加引号。</dd>
+  </dl></div>
+
+  <h2 id="logos">标志</h2>
+  <p class="sub">每个标志按其适用的背景展示。SVG 为纯矢量路径，不依赖字体；PNG 为透明底。</p>
+  <section class="group" id="anet"><h3>Agent Network</h3><p class="sub">主品牌（简称 ANet）。徽标用于网站与文档页眉，笑脸为图形标。</p><div class="cards"><figure class="card wide" id="agent-network-logo"><div class="grounds g2"><div class="ground paper"><img src="anet/agent-network-logo.svg" alt="Agent Network 徽标" loading="lazy"></div><div class="ground night"><img src="anet/agent-network-logo.svg" alt="Agent Network 徽标" loading="lazy"></div></div><figcaption><h4>Agent Network 徽标</h4><p>主品牌徽标，自带黑色底板，浅底与深底通用。</p><div class="dl"><a href="anet/agent-network-logo.svg" download>SVG · 16 KB</a><a href="anet/agent-network-logo.png" download>PNG · 2000 × 346 · 39 KB</a></div></figcaption></figure><figure class="card" id="anet-smiley-dark"><div class="grounds g2"><div class="ground paper"><img src="anet/anet-smiley-dark.svg" alt="笑脸 · 深色脸" loading="lazy"></div><div class="ground night"><img src="anet/anet-smiley-dark.svg" alt="笑脸 · 深色脸" loading="lazy"></div></div><figcaption><h4>笑脸 · 深色脸</h4><p>ANet 图形标，用于头像、应用图标与贴纸；自带黑色外框，浅底与深底通用。</p><div class="dl"><a href="anet/anet-smiley-dark.svg" download>SVG · 1 KB</a><a href="anet/anet-smiley-dark.png" download>PNG · 1024 × 1038 · 33 KB</a></div></figcaption></figure><figure class="card" id="anet-smiley-light"><div class="grounds g1"><div class="ground paper"><img src="anet/anet-smiley-light.svg" alt="笑脸 · 浅色脸" loading="lazy"></div></div><figcaption><h4>笑脸 · 浅色脸</h4><p>ANet 图形标的浅色版，仅用于浅色背景。</p><div class="dl"><a href="anet/anet-smiley-light.svg" download>SVG · 1 KB</a><a href="anet/anet-smiley-light.png" download>PNG · 1024 × 1038 · 33 KB</a></div></figcaption></figure></div></section><section class="group" id="research"><h3>ANet Research</h3><p class="sub">ANet 的研究机构标志。</p><div class="cards"><figure class="card wide" id="anet-research-badge"><div class="grounds g2"><div class="ground paper"><img src="research/anet-research-badge.svg" alt="ANet Research 徽标" loading="lazy"></div><div class="ground night"><img src="research/anet-research-badge.svg" alt="ANet Research 徽标" loading="lazy"></div></div><figcaption><h4>ANet Research 徽标</h4><p>研究机构徽标，用于论文、技术报告与研究海报。</p><div class="dl"><a href="research/anet-research-badge.svg" download>SVG · 21 KB</a><a href="research/anet-research-badge.png" download>PNG · 2000 × 333 · 38 KB</a></div></figcaption></figure></div></section><section class="group" id="kllm"><h3>kLLM</h3><p class="sub">产品标志。现行字标、图形标与徽标，与 kllm.agentnetwork.org.cn/brand/ 的文件相同。</p><div class="cards"><figure class="card" id="kllm-wordmark-light"><div class="grounds g1"><div class="ground paper"><img src="kllm/kllm-wordmark-light.svg" alt="kLLM 字标 · 浅底版" loading="lazy"></div></div><figcaption><h4>kLLM 字标 · 浅底版</h4><p>k 为墨色，LLM 为标志红。</p><div class="dl"><a href="kllm/kllm-wordmark-light.svg" download>SVG · 1 KB</a><a href="kllm/kllm-wordmark-light.png" download>PNG · 1839 × 400 · 18 KB</a></div></figcaption></figure><figure class="card" id="kllm-wordmark-dark"><div class="grounds g1"><div class="ground night"><img src="kllm/kllm-wordmark-dark.svg" alt="kLLM 字标 · 深底版" loading="lazy"></div></div><figcaption><h4>kLLM 字标 · 深底版</h4><p>k 为浅色，LLM 为标志红。</p><div class="dl"><a href="kllm/kllm-wordmark-dark.svg" download>SVG · 1 KB</a><a href="kllm/kllm-wordmark-dark.png" download>PNG · 1839 × 400 · 17 KB</a></div></figcaption></figure><figure class="card" id="kllm-mark"><div class="grounds g2"><div class="ground paper"><img src="kllm/kllm-mark.svg" alt="kLLM 图形标" loading="lazy"></div><div class="ground night"><img src="kllm/kllm-mark.svg" alt="kLLM 图形标" loading="lazy"></div></div><figcaption><h4>kLLM 图形标</h4><p>黑色圆角方块上的 k，由红色缝线封合；用于方形或小尺寸位置。</p><div class="dl"><a href="kllm/kllm-mark.svg" download>SVG · 1 KB</a><a href="kllm/kllm-mark.png" download>PNG · 1024 × 1024 · 33 KB</a></div></figcaption></figure><figure class="card wide" id="kllm-badge"><div class="grounds g2"><div class="ground paper"><img src="kllm/kllm-badge.svg" alt="kLLM 徽标" loading="lazy"></div><div class="ground night"><img src="kllm/kllm-badge.svg" alt="kLLM 徽标" loading="lazy"></div></div><figcaption><h4>kLLM 徽标</h4><p>字标置于黑色底板，附标语 Seal, Serve, Run；用于贴纸与活动物料。</p><div class="dl"><a href="kllm/kllm-badge.svg" download>SVG · 18 KB</a><a href="kllm/kllm-badge.png" download>PNG · 2000 × 709 · 60 KB</a></div></figcaption></figure></div></section><section class="group" id="tokenhub"><h3>TokenHub</h3><p class="sub">产品字标，按 kLLM 字标的构造绘制。</p><div class="cards"><figure class="card" id="tokenhub-wordmark-light"><div class="grounds g1"><div class="ground paper"><img src="tokenhub/tokenhub-wordmark-light.svg" alt="TokenHub 字标 · 浅底版" loading="lazy"></div></div><figcaption><h4>TokenHub 字标 · 浅底版</h4><p>Token 为墨色，Hub 为标志红；浅底版合并最下一道缝。</p><div class="dl"><a href="tokenhub/tokenhub-wordmark-light.svg" download>SVG · 3 KB</a><a href="tokenhub/tokenhub-wordmark-light.png" download>PNG · 3720 × 400 · 30 KB</a></div></figcaption></figure><figure class="card" id="tokenhub-wordmark-dark"><div class="grounds g1"><div class="ground night"><img src="tokenhub/tokenhub-wordmark-dark.svg" alt="TokenHub 字标 · 深底版" loading="lazy"></div></div><figcaption><h4>TokenHub 字标 · 深底版</h4><p>Token 为浅色，Hub 为标志红。</p><div class="dl"><a href="tokenhub/tokenhub-wordmark-dark.svg" download>SVG · 2 KB</a><a href="tokenhub/tokenhub-wordmark-dark.png" download>PNG · 3720 × 400 · 27 KB</a></div></figcaption></figure></div></section><section class="group" id="tokenbox"><h3>TokenBox</h3><p class="sub">产品字标，按 kLLM 字标的构造绘制。</p><div class="cards"><figure class="card" id="tokenbox-wordmark-light"><div class="grounds g1"><div class="ground paper"><img src="tokenbox/tokenbox-wordmark-light.svg" alt="TokenBox 字标 · 浅底版" loading="lazy"></div></div><figcaption><h4>TokenBox 字标 · 浅底版</h4><p>Token 为墨色，Box 为标志红；浅底版合并最下一道缝。</p><div class="dl"><a href="tokenbox/tokenbox-wordmark-light.svg" download>SVG · 3 KB</a><a href="tokenbox/tokenbox-wordmark-light.png" download>PNG · 3640 × 400 · 29 KB</a></div></figcaption></figure><figure class="card" id="tokenbox-wordmark-dark"><div class="grounds g1"><div class="ground night"><img src="tokenbox/tokenbox-wordmark-dark.svg" alt="TokenBox 字标 · 深底版" loading="lazy"></div></div><figcaption><h4>TokenBox 字标 · 深底版</h4><p>Token 为浅色，Box 为标志红。</p><div class="dl"><a href="tokenbox/tokenbox-wordmark-dark.svg" download>SVG · 2 KB</a><a href="tokenbox/tokenbox-wordmark-dark.png" download>PNG · 3640 × 400 · 26 KB</a></div></figcaption></figure></div></section>
+
+  <h2 id="colors">配色</h2>
+  <p class="sub">标志色与界面色分开使用：标志只用标志色，网站与产品界面使用各自的界面配色。完整色值、RGB 与 CSS 变量见 <a href="anet-brand-colors.md" download>anet-brand-colors.md</a>。</p>
+  <h3>标志色</h3>
+  <p class="sub">用于全部标志、字标与图形标，不用于界面状态。</p>
+  <ul class="sw"><li><i style="background:#E93024"></i><div><b>标志红</b><code>#E93024</code><span>标志、字标后段、笑脸外框与节点</span></div></li><li><i style="background:#000000"></i><div><b>标志黑</b><code>#000000</code><span>徽标底板、笑脸深色脸</span></div></li><li><i style="background:#FFFFFF"></i><div><b>标志白</b><code>#FFFFFF</code><span>深底上的徽标文字、笑脸浅色脸</span></div></li><li><i style="background:#1A1C1F"></i><div><b>字标墨色</b><code>#1A1C1F</code><span>浅底版字标前段</span></div></li><li><i style="background:#F9FAFB"></i><div><b>字标浅色</b><code>#F9FAFB</code><span>深底版字标前段</span></div></li></ul>
+  <h3>Agent Network 界面配色</h3>
+  <p class="sub">用于 agentnetwork.org.cn 及 Agent Network 相关的网页、文档与演示材料；TokenHub 与 TokenBox 在确定独立界面配色之前沿用本组。</p>
+  <ul class="sw"><li><i style="background:#E60000"></i><div><b>品牌红</b><code>#E60000</code><span>按钮、链接、强调</span></div></li><li><i style="background:#CC0000"></i><div><b>品牌红（悬停）</b><code>#CC0000</code><span>悬停、按下</span></div></li><li><i style="background:#0D0D0F"></i><div><b>近黑</b><code>#0D0D0F</code><span>正文、深色背景</span></div></li><li><i style="background:#101216"></i><div><b>深色卡片</b><code>#101216</code><span>深色背景上的卡片</span></div></li><li><i style="background:#F7F8FB"></i><div><b>浅灰背景</b><code>#F7F8FB</code><span>浅色页面背景</span></div></li><li><i style="background:#3A3F47"></i><div><b>次级文字</b><code>#3A3F47</code><span>次要正文</span></div></li><li><i style="background:#5F646B"></i><div><b>三级文字</b><code>#5F646B</code><span>说明、注释</span></div></li><li><i style="background:#E7EAEE"></i><div><b>分隔线</b><code>#E7EAEE</code><span>浅色背景上的边框</span></div></li><li><i style="background:#23262D"></i><div><b>深色分隔线</b><code>#23262D</code><span>深色背景上的边框</span></div></li><li><i style="background:#5B6CFF"></i><div><b>辅助蓝紫</b><code>#5B6CFF</code><span>少量辅助强调，仅文字</span></div></li><li><i style="background:#12A594"></i><div><b>辅助青绿</b><code>#12A594</code><span>少量辅助强调，仅文字</span></div></li></ul>
+  <h3>kLLM 界面配色</h3>
+  <p class="sub">用于 kllm.agentnetwork.org.cn、kLLM 文档与产品界面，以中性灰阶为主；完整灰阶 L1–L7 与深色主题值见配色文件。</p>
+  <ul class="sw"><li><i style="background:#F0EFEB"></i><div><b>Paper</b><code>#F0EFEB</code><span>页面背景（深色主题 #1C1C1A）</span></div></li><li><i style="background:#1C1C1A"></i><div><b>Ink</b><code>#1C1C1A</code><span>正文、主要操作（深色主题 #F0EFEB）</span></div></li><li><i style="background:#34519A"></i><div><b>Signal</b><code>#34519A</code><span>焦点环与链接悬停（深色主题 #9DB1E4）</span></div></li><li><i style="background:#E93024"></i><div><b>Seam</b><code>#E93024</code><span>字标的 LLM 与缝，不作状态色</span></div></li><li><i style="background:#4A4944"></i><div><b>L2</b><code>#4A4944</code><span>灰阶</span></div></li><li><i style="background:#8F8E88"></i><div><b>L4</b><code>#8F8E88</code><span>弱化文字</span></div></li><li><i style="background:#C6C5BF"></i><div><b>L6</b><code>#C6C5BF</code><span>淡色</span></div></li><li><i style="background:#D8D7D1"></i><div><b>L7</b><code>#D8D7D1</code><span>灰阶</span></div></li></ul>
+
+  <h2 id="lettering">字形构造</h2>
+  <p class="sub">徽标中的 AGENT-NETWORK 与 ANET-RESEARCH 字母、kLLM 字标及 TokenHub、TokenBox 字标属于同一种条带字形：字母由水平条带拼成，统一斜切。</p>
+  <div class="compare">
+    <div class="row"><span>Agent Network</span><img class="badge" src="anet/agent-network-logo.svg" alt="Agent Network 徽标"></div>
+    <div class="row"><span>kLLM</span><img src="kllm/kllm-wordmark-light.svg" alt="kLLM 字标"></div>
+    <div class="row"><span>TokenHub</span><img src="tokenhub/tokenhub-wordmark-light.svg" alt="TokenHub 字标"></div>
+    <div class="row"><span>TokenBox</span><img src="tokenbox/tokenbox-wordmark-light.svg" alt="TokenBox 字标"></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><dl class="kv">
+    <dt>字高与条带</dt><dd>字高 100 单位，分为四条水平带：0–34、40–55、61–76、83–100，带间留 6–7 单位的缝。大写字母自 0 起，小写字母自 20 起。</dd>
+    <dt>网格与笔画</dt><dd>水平方向以 10 单位为格，竖笔宽 40 单位，字腔宽 20 单位；斜向笔画以 10 单位台阶表示。</dd>
+    <dt>斜切</dt><dd><code>x′ = x + 0.1763 × (100 − y)</code>，约 10°。</dd>
+    <dt>字距与颜色</dt><dd>字母之间 12 单位，颜色交界处 18 单位；前段为墨色或浅色，后段为标志红。</dd>
+    <dt>浅底版</dt><dd>八个字母的 TokenHub、TokenBox 在浅底上合并最下一道缝，避免白缝过密；kLLM 与深底版保留全部三道缝。</dd>
+    <dt>新增字标</dt><dd>新产品字标按以上规则绘制，不使用现成字体排字。生成脚本：<a href="tools/wordmark.py" download>wordmark.py</a>（以同一规则重建 kLLM 字标，与原文件逐点一致后再绘制新名称）。</dd>
+    <dt>笑脸矢量</dt><dd>笑脸的 SVG 依据原位图重绘：节点 86 单位、连线 23 单位、连线距节点 18 单位、笑弧半径 272 单位，统一为标志红、黑、白三色。生成脚本：<a href="tools/smiley.py" download>smiley.py</a>。</dd>
+  </dl></div>
+
+  <h2 id="usage">使用规范</h2>
+  <h3>选用</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>场景</th><th>使用</th></tr></thead>
+    <tbody>
+      <tr><td>社交平台头像、应用图标、网站图标</td><td>笑脸 · 深色脸</td></tr>
+      <tr><td>官网与文档页眉、合作方标志墙</td><td>Agent Network 徽标</td></tr>
+      <tr><td>论文、技术报告、研究海报</td><td>ANet Research 徽标</td></tr>
+      <tr><td>产品页面、产品文档、发布材料</td><td>对应产品的字标；方形位置使用 kLLM 图形标</td></tr>
+      <tr><td>贴纸、展位与活动物料</td><td>Agent Network 徽标、kLLM 徽标、笑脸</td></tr>
+      <tr><td>微信公众号文末</td><td><a href="../kllm/wechat-endcard/">公众号尾图</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3>留白与最小尺寸</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>标志</th><th>四周留白</th><th>屏幕最小</th><th>印刷最小</th></tr></thead>
+    <tbody>
+      <tr><td>字标（kLLM、TokenHub、TokenBox）</td><td>不少于字高的 1/2</td><td>高 16 px</td><td>高 4 mm</td></tr>
+      <tr><td>徽标（Agent Network、ANet Research、kLLM）</td><td>不少于徽标高度的 1/4</td><td>宽 160 px</td><td>宽 35 mm</td></tr>
+      <tr><td>图形标（笑脸、kLLM 图形标）</td><td>不少于宽度的 1/4</td><td>24 px</td><td>8 mm</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub" style="margin-top:8px">徽标小于最小宽度时，标语不再可读，应改用笑脸或产品图形标。</p>
+  <h3>背景</h3>
+  <ul class="rules">
+    <li>浅色背景使用浅底版字标，深色背景使用深底版字标。</li>
+    <li>徽标与笑脸深色脸自带黑色底板或外框，可用于任意背景；笑脸浅色脸仅用于浅色背景。</li>
+    <li>置于照片或复杂图案上时，使用自带底板的徽标或笑脸，或在标志下方加纯色底板。</li>
+  </ul>
+  <h3>禁止</h3>
+  <ol class="rules">
+    <li>改变标志颜色，或以界面品牌红 #E60000 替代标志红 #E93024。</li>
+    <li>拉伸、压缩、旋转、倾斜或裁切标志，或调整其内部比例。</li>
+    <li>添加描边、阴影、发光、渐变或其他效果。</li>
+    <li>用字体重新排出字标，或把标志的一部分单独使用。</li>
+    <li>把多个标志组合成新的联合标志，或在标志上叠加文字与图形。</li>
+    <li>使用 PNG 放大到超过其原始尺寸；需要更大尺寸时使用 SVG。</li>
+  </ol>
+
+  <h2 id="files">文件清单</h2>
+  <p class="sub">单个文件可在此下载；全部文件与配色标准见页首的 ZIP。</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>标志</th><th>SVG</th><th>PNG（透明底）</th></tr></thead>
+    <tbody><tr><td>Agent Network 徽标</td><td><a href="anet/agent-network-logo.svg" download>16 KB</a></td><td><a href="anet/agent-network-logo.png" download>2000 × 346 · 39 KB</a></td></tr><tr><td>笑脸 · 深色脸</td><td><a href="anet/anet-smiley-dark.svg" download>1 KB</a></td><td><a href="anet/anet-smiley-dark.png" download>1024 × 1038 · 33 KB</a></td></tr><tr><td>笑脸 · 浅色脸</td><td><a href="anet/anet-smiley-light.svg" download>1 KB</a></td><td><a href="anet/anet-smiley-light.png" download>1024 × 1038 · 33 KB</a></td></tr><tr><td>ANet Research 徽标</td><td><a href="research/anet-research-badge.svg" download>21 KB</a></td><td><a href="research/anet-research-badge.png" download>2000 × 333 · 38 KB</a></td></tr><tr><td>kLLM 字标 · 浅底版</td><td><a href="kllm/kllm-wordmark-light.svg" download>1 KB</a></td><td><a href="kllm/kllm-wordmark-light.png" download>1839 × 400 · 18 KB</a></td></tr><tr><td>kLLM 字标 · 深底版</td><td><a href="kllm/kllm-wordmark-dark.svg" download>1 KB</a></td><td><a href="kllm/kllm-wordmark-dark.png" download>1839 × 400 · 17 KB</a></td></tr><tr><td>kLLM 图形标</td><td><a href="kllm/kllm-mark.svg" download>1 KB</a></td><td><a href="kllm/kllm-mark.png" download>1024 × 1024 · 33 KB</a></td></tr><tr><td>kLLM 徽标</td><td><a href="kllm/kllm-badge.svg" download>18 KB</a></td><td><a href="kllm/kllm-badge.png" download>2000 × 709 · 60 KB</a></td></tr><tr><td>TokenHub 字标 · 浅底版</td><td><a href="tokenhub/tokenhub-wordmark-light.svg" download>3 KB</a></td><td><a href="tokenhub/tokenhub-wordmark-light.png" download>3720 × 400 · 30 KB</a></td></tr><tr><td>TokenHub 字标 · 深底版</td><td><a href="tokenhub/tokenhub-wordmark-dark.svg" download>2 KB</a></td><td><a href="tokenhub/tokenhub-wordmark-dark.png" download>3720 × 400 · 27 KB</a></td></tr><tr><td>TokenBox 字标 · 浅底版</td><td><a href="tokenbox/tokenbox-wordmark-light.svg" download>3 KB</a></td><td><a href="tokenbox/tokenbox-wordmark-light.png" download>3640 × 400 · 29 KB</a></td></tr><tr><td>TokenBox 字标 · 深底版</td><td><a href="tokenbox/tokenbox-wordmark-dark.svg" download>2 KB</a></td><td><a href="tokenbox/tokenbox-wordmark-dark.png" download>3640 × 400 · 26 KB</a></td></tr></tbody>
+  </table></div>
+
+  <footer>ANet 品牌标准 v1 · 2026-12-02</footer>
+</main>
+</body>
+</html>
