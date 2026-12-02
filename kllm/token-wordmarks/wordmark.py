@@ -4,7 +4,7 @@ The kLLM wordmark is drawn, not set: every letter is made of axis-aligned pieces
 horizontal bands (y 0-34, 40-55, 61-76, 83-100; lower-case letters start at y 20), stems 40 units wide, sheared by
 x' = x + 0.1763 * (100 - y). Letters are 12 units apart; the colour changes after the first part, with 18 units at the
 change (k | LLM). This script defines letters as orthogonal polygons in unsheared units, rebuilds kLLM to check the
-rules against the original, then writes TokenHub and TokenBox in a light and a dark version.
+rules against the original, then writes TokenHub and TokenBox in a light and a dark version; the light version closes the lowest seam.
 Usage: python3 -I wordmark.py OUT_DIR
 """
 import re
@@ -61,6 +61,45 @@ LETTERS = {
 }
 
 
+SEAMS = {"upper": (34, 40), "middle": (55, 61), "lower": (76, 83)}
+
+
+def coverage(polys, y):
+    """The x intervals inside the polygons on the line at height y (even-odd per polygon, then the union)."""
+    spans = []
+    for poly in polys:
+        xs = sorted(x0 for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1])
+                    if x0 == x1 and min(y0, y1) < y < max(y0, y1))
+        spans += [(xs[i], xs[i + 1]) for i in range(0, len(xs) - 1, 2)]
+    spans.sort()
+    out = []
+    for a, b in spans:
+        if out and a <= out[-1][1]:
+            out[-1] = (out[-1][0], max(out[-1][1], b))
+        else:
+            out.append((a, b))
+    return out
+
+
+def close_seams(polys, closed):
+    """Bridges each closed seam where ink lies both above and below it. The bridge overlaps the ink by one unit
+    on each side, so the fill has no hairline at the joins; all polygons run clockwise, so the overlap stays ink."""
+    out = list(polys)
+    for name in closed:
+        top, bottom = SEAMS[name]
+        above, below = coverage(polys, top - 0.5), coverage(polys, bottom + 0.5)
+        for a0, a1 in above:
+            for b0, b1 in below:
+                lo, hi = max(a0, b0), min(a1, b1)
+                if hi - lo >= 10:
+                    out.append(rect(lo, hi, top - 1, bottom + 1))
+    return out
+
+
+def clockwise(poly):
+    return sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1])) > 0
+
+
 def fmt(v):
     s = "%.2f" % v
     return s.rstrip("0").rstrip(".") if "." in s else s
@@ -74,7 +113,7 @@ def path(polys, shift):
     return "".join("M" + "L".join("%s %s" % (fmt(x - shift), fmt(y)) for x, y in poly) + "Z" for poly in polys)
 
 
-def layout(first, rest):
+def layout(first, rest, closed=()):
     """Paths of the two parts and the width of the viewBox, which is trimmed to the ink on both sides."""
     x, parts = 0, []
     for i, word in enumerate((first, rest)):
@@ -83,7 +122,7 @@ def layout(first, rest):
         polys = []
         for ch in word:
             w, ps = LETTERS[ch]
-            polys += sheared(ps, x)
+            polys += sheared(close_seams(ps, closed), x)
             x += w + GAP
         parts.append(polys)
     xs = [px for polys in parts for poly in polys for px, _ in poly]
@@ -91,8 +130,8 @@ def layout(first, rest):
     return [path(polys, left) for polys in parts], right - left
 
 
-def svg(first, rest, ink, accent):
-    (a, b), width = layout(first, rest)
+def svg(first, rest, ink, accent, closed=()):
+    (a, b), width = layout(first, rest, closed)
     name = first + rest
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="%s" height="100" viewBox="0 0 %s 100" role="img" '
             'aria-label="%s">\n<title>%s</title>\n<path fill="%s" d="%s"/>\n<path fill="%s" d="%s"/>\n</svg>\n'
@@ -114,7 +153,9 @@ if __name__ == "__main__":
         print("kLLM rebuilt from the rules: k %s, LLM %s; width %s (original 459.63)"
               % (same[0], same[1], re.search(r'width="([^"]+)"', mine).group(1)))
     for first, rest in (("Token", "Hub"), ("Token", "Box")):
-        for theme, ink in (("light", "#1A1C1F"), ("dark", "#F9FAFB")):
+        # The light version closes the lowest seam: on a light ground the white seams of eight letters read
+        # too dense. The dark version keeps all three.
+        for theme, ink, closed in (("light", "#1A1C1F", ("lower",)), ("dark", "#F9FAFB", ())):
             name = "%s-wordmark-%s.svg" % ((first + rest).lower(), theme)
-            open("%s/%s" % (out, name), "w").write(svg(first, rest, ink, "#E93024"))
+            open("%s/%s" % (out, name), "w").write(svg(first, rest, ink, "#E93024", closed))
             print("wrote", name)

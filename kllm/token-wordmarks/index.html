@@ -83,7 +83,7 @@ footer a { color:var(--accent); text-decoration:none; }
   </div>
 
   <h2>与 kLLM 字标对照</h2>
-  <p class="sub">三者同一字高与基线；kLLM 为现行字标原文件。</p>
+  <p class="sub">三者同一字高与基线；kLLM 为现行字标原文件，TokenHub 与 TokenBox 为浅底版。</p>
   <div class="compare">
     <div class="row"><span>kLLM</span><img src="ref/kllm-wordmark-light.svg" alt="kLLM 字标"></div>
     <div class="row"><span>TokenHub</span><img src="tokenhub-wordmark-light.svg" alt="TokenHub 字标"></div>
@@ -96,10 +96,11 @@ footer a { color:var(--accent); text-decoration:none; }
     <dt>字高与条带</dt><dd>字高 100 单位，分为四条水平带：0–34、40–55、61–76、83–100，带间留 6–7 单位的缝。大写字母自 0 起，小写字母自 20 起；k 与 b 的升部自 0 起。</dd>
     <dt>网格与笔画</dt><dd>水平方向以 10 单位为格，竖笔宽 40 单位，字腔宽 20 单位；斜向笔画以 10 单位台阶表示，与 kLLM 中 k 的臂与腿相同。</dd>
     <dt>斜切</dt><dd><code>x′ = x + 0.1763 × (100 − y)</code>，约 10°，所有字母统一。</dd>
+    <dt>浅底版</dt><dd>八个字母在浅底上，三道白缝显得过密，因此浅底版合并最下一道缝（76–83），字母底部连为一体；深底版保留全部三道缝。</dd>
     <dt>字距</dt><dd>字母之间 12 单位；颜色交界处 18 单位（kLLM 中 k 与 L 之间，本稿中 Token 与 Hub、Box 之间）。画框左右贴齐墨迹。</dd>
     <dt>复用字形</dt><dd>Token 中的 k 直接取自 kLLM 字标，未作改动。</dd>
     <dt>颜色</dt><dd><div class="chips"><span class="chip"><i style="background:#1A1C1F"></i>墨色 #1A1C1F（浅底）</span><span class="chip"><i style="background:#F9FAFB"></i>浅色 #F9FAFB（深底）</span><span class="chip"><i style="background:#E93024"></i>品牌红 #E93024</span></div></dd>
-    <dt>校验</dt><dd>按上述规则重建 kLLM：墨色段与红色段的路径均与原文件逐点一致，画框宽度同为 459.63。</dd>
+    <dt>校验</dt><dd>按上述规则（三道缝全部保留）重建 kLLM：墨色段与红色段的路径均与原文件逐点一致，画框宽度同为 459.63。</dd>
     <dt>文件</dt><dd>SVG 为纯路径，不依赖字体；PNG 为透明底，高 400 像素。生成脚本：<a href="wordmark.py" download style="color:var(--accent);text-decoration:none">wordmark.py</a>（<code>python3 -I wordmark.py 输出目录 kllm-wordmark-light.svg</code>）。</dd>
   </dl></div>
 
