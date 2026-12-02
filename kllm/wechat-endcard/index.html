@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ANet 公众号尾图</title>
+<meta name="description" content="微信公众号文末尾图：ANet 笑脸与 ANet Research、Agent Network 徽标的动图，两组各三版，16:9，1080 × 608。">
+<style>
+:root { --bg:#f7f8fb; --card:#ffffff; --ink:#0d0d0f; --ink2:#3a3f47; --ink3:#5f646b; --line:#e7eaee; --accent:#E60000; --accent-ink:#CC0000; --soft:rgba(230,0,0,.07); --w:350px; color-scheme:light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0d0d0f; --card:#101216; --ink:#f7f8fb; --ink2:#c9ccd2; --ink3:#8d939c; --line:#23262d; --accent:#ff4d4d; --accent-ink:#ff6b6b; --soft:rgba(255,77,77,.10); color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0d0d0f; --card:#101216; --ink:#f7f8fb; --ink2:#c9ccd2; --ink3:#8d939c; --line:#23262d; --accent:#ff4d4d; --accent-ink:#ff6b6b; --soft:rgba(255,77,77,.10); color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.7 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif; }
+main { max-width:1240px; margin:0 auto; padding:40px 16px 64px; }
+.eyebrow { display:flex; align-items:center; gap:8px; color:var(--accent); font-size:13px; font-weight:600; letter-spacing:.04em; margin:0 0 10px; }
+.sq { display:inline-block; width:8px; height:8px; background:var(--accent); flex:none; }
+h1 { font-size:28px; line-height:1.3; margin:0 0 10px; letter-spacing:.01em; }
+.lead { color:var(--ink2); margin:0 0 24px; max-width:880px; }
+.spec { background:var(--card); border:1px solid var(--line); border-radius:4px; padding:4px 20px; margin:0 0 28px; }
+.spec dl { margin:0; display:grid; grid-template-columns:minmax(96px,150px) 1fr; }
+.spec dt, .spec dd { padding:11px 0; border-top:1px solid var(--line); margin:0; }
+.spec dt:first-of-type, .spec dt:first-of-type + dd { border-top:0; }
+.spec dt { color:var(--ink3); font-size:13px; padding-right:12px; }
+.spec dd { color:var(--ink2); font-size:14px; }
+.spec b { color:var(--ink); font-weight:600; }
+.bar { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin:0 0 8px; }
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:4px; overflow:hidden; background:var(--card); }
+.seg button { font:inherit; font-size:13px; border:0; background:transparent; color:var(--ink2); padding:6px 14px; cursor:pointer; }
+.seg button + button { border-left:1px solid var(--line); }
+.seg button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+.bar .hint { color:var(--ink3); font-size:13px; }
+.zip { margin-left:auto; font-size:14px; color:#fff; background:var(--accent); text-decoration:none; padding:7px 16px; border-radius:4px; }
+.zip:hover { background:var(--accent-ink); }
+.set h2 { font-size:19px; margin:30px 0 4px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.set h2 .sep { color:var(--ink3); font-weight:400; }
+.sub { color:var(--ink3); font-size:13px; margin:0 0 14px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, calc(var(--w) + 34px)), 1fr)); gap:16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:4px; display:flex; flex-direction:column; min-width:0; }
+.shot { padding:16px 16px 0; }
+.shot img { display:block; width:var(--w); max-width:100%; height:auto; aspect-ratio:1080/608; background:var(--line); outline:1px solid var(--line); outline-offset:0; }
+.meta { padding:12px 16px 16px; display:flex; flex-direction:column; gap:6px; flex:1; }
+.row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.no { font-size:12px; font-weight:700; color:var(--accent); }
+h3 { font-size:16px; margin:0; }
+.tag { font-size:12px; color:var(--ink3); border:1px solid var(--line); border-radius:3px; padding:0 6px; }
+.meta p { margin:0; color:var(--ink2); font-size:13px; flex:1; }
+.files { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12.5px; color:var(--ink3); }
+.files a { color:var(--accent); text-decoration:none; }
+.files a:hover { text-decoration:underline; }
+.files .dur { margin-right:auto; }
+.src { margin-top:36px; }
+.src h2 { font-size:17px; margin:0 0 8px; }
+.src ol { margin:0; padding-left:20px; color:var(--ink2); font-size:13px; }
+.src li { margin:0 0 6px; }
+.src li a { color:var(--accent); text-decoration:none; margin-right:8px; }
+.src li span { color:var(--ink3); }
+footer { margin-top:28px; color:var(--ink3); font-size:12px; border-top:1px solid var(--line); padding-top:14px; }
+@media (max-width:640px) { .spec dl { grid-template-columns:1fr; } .spec dt { padding-bottom:0; border-top:1px solid var(--line); } .spec dd { border-top:0; padding-top:2px; } .zip { margin-left:0; } h1 { font-size:23px; } }
+</style>
+</head>
+<body><main>
+<p class="eyebrow"><span class="sq" aria-hidden="true"></span>ANet Research · Agent Network</p>
+<h1>微信公众号文末尾图</h1>
+<p class="lead">ANet 笑脸与品牌徽标互动的文末动图，用于公众号文章结尾，帮助读者记住品牌。A 组搭配 ANet Research 徽标，B 组搭配 Agent Network 徽标；每组三版，两组的比例、尺寸、版式与动作一致。配色取自 agentnetwork.org.cn：品牌红 #E60000、近黑 #0D0D0F、浅灰 #F7F8FB 与中性灰。</p>
+
+<div class="spec"><dl>
+<dt>比例与尺寸</dt><dd><b>16:9 横版，1080 × 608 像素</b>。GIF、MP4 与定版 PNG 尺寸一致。</dd>
+<dt>选择依据</dt><dd>手机正文栏宽度为屏幕宽度减去左右各 20 px，390 pt 宽的手机约为 350 px，按 3 倍屏折合约 1050 物理像素；电脑端正文栏最大 677 px。1080 像素宽在两种情况下均为缩小显示，标识边缘保持清晰。16:9 在手机上高约 197 px，约占屏幕高度的四分之一，足以完整呈现标识而不压过正文；横排与上下排两种组合都能放入，无需裁切。</dd>
+<dt>标识比例</dt><dd>笑脸高度为徽标高度的 1.6 至 1.8 倍（横排 192 : 116 与 184 : 110，上下排 232 : 128）。手机显示时徽标高约 36 至 42 px，字标字高约 12 至 14 px，可清楚辨认。</dd>
+<dt>动图参数</dt><dd>每秒 20 帧，每版 120 至 128 帧，单次循环 6.0 至 6.4 秒，无限循环。首帧、末帧均为定版画面，循环衔接无跳变；定版画面每轮停留 3.3 至 3.7 秒。GIF 体积 0.23 至 0.89 MB。</dd>
+<dt>平台限制</dt><dd>微信开放文档：图片素材不超过 10M，支持 GIF。第三方排版经验：GIF 总帧数不超过 300，帧率不超过 20，体积宜控制在 6M 以内。本组文件均在以上范围内。</dd>
+<dt>标识准确性</dt><dd>定版画面中的两枚标识均由原始 SVG 与 PNG 直接渲染，未经重绘或变形，并已与单独渲染的标识逐像素核对一致。动画过程中只做平移、旋转、等比缩放、透明度变化与局部遮挡。</dd>
+<dt>使用建议</dt><dd>上传 GIF 作为文末图片即可。深色版（02）在白色正文之后辨识度最高；白底版（01）与浅灰版（03）与正文衔接更柔和，其中 03 体积最小。不支持动图的场景可改用同名 PNG。</dd>
+</dl></div>
+
+<div class="bar"><span class="hint">显示宽度</span>
+<div class="seg" role="group" aria-label="显示宽度"><button type="button" data-w="350" aria-pressed="true">手机正文 350 px</button><button type="button" data-w="677" aria-pressed="false">电脑正文 677 px</button></div>
+<a class="zip" href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/anet-wechat-endcard-all.zip">下载全部（ZIP，5.10 MB）</a></div>
+
+<section class="set"><h2><span class="sq" aria-hidden="true"></span>A 组<span class="sep">·</span>ANet 笑脸 × ANet Research</h2>
+<p class="sub">ANet Research 徽标取自 2026-10-16 版 SVG；笑脸取自 ANet 的 GitHub 组织头像（460 × 460 PNG）。</p>
+<div class="grid">
+<article class="card">
+<div class="shot"><img src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/anet-research-endcard-1-nudge.gif" width="1080" height="608" alt="ANet 笑脸 × ANet Research：轻推" loading="lazy" decoding="async"></div>
+<div class="meta"><div class="row"><span class="no">01</span><h3>轻推</h3><span class="tag">白底 #FFFFFF · 横排</span></div>
+<p>笑脸后撤蓄力，向前轻推徽标；徽标受力回弹，一道高光从接触处掠过字标；笑脸转眼望向徽标后眨眼，回到定版。</p>
+<div class="files"><span class="dur">6.0 秒 · 120 帧</span>
+<a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/anet-research-endcard-1-nudge.gif">GIF 0.89 MB</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/anet-research-endcard-1-nudge.mp4">MP4 0.23 MB</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/anet-research-endcard-1-nudge.png">PNG 定版 46 KB</a></div></div></article>
+<article class="card">
+<div class="shot"><img src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/anet-research-endcard-2-speak.gif" width="1080" height="608" alt="ANet 笑脸 × ANet Research：发声" loading="lazy" decoding="async"></div>
+<div class="meta"><div class="row"><span class="no">02</span><h3>发声</h3><span class="tag">深色 #0D0D0F · 上下排</span></div>
+<p>徽标收回笑脸气泡的尾部，笑脸开口将它重新“说”出；随后低头看向徽标，双眼一眨，回到定版。</p>
+<div class="files"><span class="dur">6.4 秒 · 128 帧</span>
+<a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/anet-research-endcard-2-speak.gif">GIF 0.67 MB</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/anet-research-endcard-2-speak.mp4">MP4 0.26 MB</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/anet-research-endcard-2-speak.png">PNG 定版 64 KB</a></div></div></article>
+<article class="card">
+<div class="shot"><img src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/anet-research-endcard-3-connect.gif" width="1080" height="608" alt="ANet 笑脸 × ANet Research：连接" loading="lazy" decoding="async"></div>
+<div class="meta"><div class="row"><span class="no">03</span><h3>连接</h3><span class="tag">浅灰 #F7F8FB · 横排 · 网络连线</span></div>
+<p>字标熄灭，笑脸伸出网络连线接入徽标，扫描光自左向右逐字点亮字标，笑脸目光随之移动并眨眼，回到定版。</p>
+<div class="files"><span class="dur">6.4 秒 · 128 帧</span>
+<a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/anet-research-endcard-3-connect.gif">GIF 0.24 MB</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/anet-research-endcard-3-connect.mp4">MP4 0.12 MB</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/anet-research-endcard-3-connect.png">PNG 定版 45 KB</a></div></div></article>
+</div></section>
+<section class="set"><h2><span class="sq" aria-hidden="true"></span>B 组<span class="sep">·</span>ANet 笑脸 × Agent Network</h2>
+<p class="sub">Agent Network 徽标取自 agentnetwork.org.cn 站点所用 SVG；版式、尺寸与动作与 A 组一致。</p>
+<div class="grid">
+<article class="card">
+<div class="shot"><img src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/agent-network-endcard-1-nudge.gif" width="1080" height="608" alt="ANet 笑脸 × Agent Network：轻推" loading="lazy" decoding="async"></div>
+<div class="meta"><div class="row"><span class="no">01</span><h3>轻推</h3><span class="tag">白底 #FFFFFF · 横排</span></div>
+<p>笑脸后撤蓄力，向前轻推徽标；徽标受力回弹，一道高光从接触处掠过字标；笑脸转眼望向徽标后眨眼，回到定版。</p>
+<div class="files"><span class="dur">6.0 秒 · 120 帧</span>
+<a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/agent-network-endcard-1-nudge.gif">GIF 0.88 MB</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/agent-network-endcard-1-nudge.mp4">MP4 0.23 MB</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/agent-network-endcard-1-nudge.png">PNG 定版 46 KB</a></div></div></article>
+<article class="card">
+<div class="shot"><img src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/agent-network-endcard-2-speak.gif" width="1080" height="608" alt="ANet 笑脸 × Agent Network：发声" loading="lazy" decoding="async"></div>
+<div class="meta"><div class="row"><span class="no">02</span><h3>发声</h3><span class="tag">深色 #0D0D0F · 上下排</span></div>
+<p>徽标收回笑脸气泡的尾部，笑脸开口将它重新“说”出；随后低头看向徽标，双眼一眨，回到定版。</p>
+<div class="files"><span class="dur">6.4 秒 · 128 帧</span>
+<a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/agent-network-endcard-2-speak.gif">GIF 0.66 MB</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/agent-network-endcard-2-speak.mp4">MP4 0.26 MB</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/agent-network-endcard-2-speak.png">PNG 定版 63 KB</a></div></div></article>
+<article class="card">
+<div class="shot"><img src="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/agent-network-endcard-3-connect.gif" width="1080" height="608" alt="ANet 笑脸 × Agent Network：连接" loading="lazy" decoding="async"></div>
+<div class="meta"><div class="row"><span class="no">03</span><h3>连接</h3><span class="tag">浅灰 #F7F8FB · 横排 · 网络连线</span></div>
+<p>字标熄灭，笑脸伸出网络连线接入徽标，扫描光自左向右逐字点亮字标，笑脸目光随之移动并眨眼，回到定版。</p>
+<div class="files"><span class="dur">6.4 秒 · 128 帧</span>
+<a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/agent-network-endcard-3-connect.gif">GIF 0.23 MB</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/agent-network-endcard-3-connect.mp4">MP4 0.12 MB</a><a href="https://github.com/ANetResearch/ANet-Entertainment/releases/download/anet-wechat-endcard/agent-network-endcard-3-connect.png">PNG 定版 45 KB</a></div></div></article>
+</div></section>
+
+<section class="src"><h2>资料来源</h2><ol>
+<li><a href="https://developers.weixin.qq.com/doc/service/api/material/permanent/api_addmaterial.html">微信开放文档：新增永久素材</a><span>素材格式与大小要求与公众平台官网一致：图片 10M，支持 bmp/png/jpeg/jpg/gif。</span></li>
+<li><a href="https://res.wx.qq.com/mmbizappmsg/zh_CN/htmledition/js/assets/tencent_portfolio_light.mx5rkgvr34ed767e.css">微信文章页样式表（2026-12-02 读取）</a><span>正文左右边距 --appmsgPageGap 为 20 px；电脑端正文栏 max-width 677 px。同日抽样的一篇文章中，1080 像素宽的正文图以 677 px 宽显示。</span></li>
+<li><a href="https://www.digitaling.com/articles/705508.html">数英网：公众号长图排版中的切图与抽帧（2022）</a><span>排版经验：所有图片不超过 10M，出于流畅考虑不超过 6M；GIF 总帧数不超过 300，帧率不超过 20。第三方资料，非官方规定。</span></li>
+<li><a href="https://365editor.com/information/detail_1139">365 编辑器：微信公众号排版图片尺寸</a><span>正文配图没有固定尺寸要求，宽度一般取 900，高度不限，支持动图。</span></li>
+</ol></section>
+<footer>制作方式：以程序逐帧渲染原始标识文件（无生成式模型参与），GIF 由 120 帧/秒子帧合成为 20 帧/秒并附带运动模糊，MP4 为 60 帧/秒 H.264。文件同时发布于 GitHub Release anet-wechat-endcard。</footer>
+</main>
+<script>
+(function () {
+  var bs = document.querySelectorAll(".seg button");
+  for (var i = 0; i < bs.length; i++) bs[i].addEventListener("click", function () {
+    document.documentElement.style.setProperty("--w", this.getAttribute("data-w") + "px");
+    for (var j = 0; j < bs.length; j++) bs[j].setAttribute("aria-pressed", String(bs[j] === this));
+  });
+})();
+</script>
+</body></html>
