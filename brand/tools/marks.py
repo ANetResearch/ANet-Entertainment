@@ -207,7 +207,7 @@ if __name__ == "__main__":
         "tokenhub-mark.svg": mark("H", "TokenHub"),
         "tokenbox-mark.svg": mark("B", "TokenBox"),
         "kllm-badge-rebuilt.svg": badge("k", "LLM", "SEAL • SERVE • RUN", "kLLM: Seal, Serve, Run"),
-        "tokenhub-badge.svg": badge("Token", "Hub", "POOL • SECURE • AUDIT", "TokenHub: Pool, Secure, Audit"),
+        "tokenhub-badge.svg": badge("Token", "Hub", "UNIFY • SECURE • AUDIT", "TokenHub: Unify, Secure, Audit"),
         "tokenbox-badge.svg": badge("Token", "Box", "KEEP • GUARD • ACT", "TokenBox: Keep, Guard, Act"),
     }
     for name, svg in jobs.items():
