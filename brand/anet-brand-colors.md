@@ -1,6 +1,6 @@
 # ANet 品牌配色
 
-版本 v1 · 2026-12-02 · 适用于 Agent Network、ANet Research、kLLM、TokenHub、TokenBox
+版本 v1.1 · 2026-12-02 · 适用于 Agent Network、ANet Research、kLLM、TokenHub、TokenBox
 
 本文件汇总 ANet 各品牌的标准色值。标志用色与界面用色分开管理：标志只使用“标志色”，网站与产品界面使用各自的“界面配色”。
 
