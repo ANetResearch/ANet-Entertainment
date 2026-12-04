@@ -1,0 +1,34 @@
+# xh02 s11_a  workflow=minimax_h3_adl_int8  duration=12s  seed=1034815024
+# input images: ['episodes/xh02/storyboard/s11.png', 'refs/characters/amu.png', 'refs/characters/xh_cassius.png', 'refs/locations/loc_engine.png', 'refs/characters/xiaoman.png']
+
+subject_definitions:
+<Subject 1> is the storyboard keyframe of this clip from <Picture 1>, serving as the first frame: it locks the opening composition, the positions of people and objects, the left/right sides and the direction of light; the still pose is not copied through the clip. On the ice plain at night: Amu at frame left points with his thumb over his shoulder at the mountain-sized planetary engine and its blue-white plasma column in the background; Captain Cassius at frame right has gone down on one knee and is pulling off his right gauntlet.
+<Subject 2> is Amu (34, male communications engineer, the protagonist) from <Picture 2>, serving as the protagonist. A 34-year-old Chinese man, communications maintenance engineer for a planetary engine. Short messy black hair, a thin old scar through his left eyebrow, light stubble, lean face, tired intelligent eyes. Worn orange-and-grey insulated work coverall with scuffed reflective strips, a small canvas tool pouch strapped across his chest, fingerless thermal gloves.
+<Subject 3> is Captain Cassius (towering armoured super-soldier captain, helmet off) from <Picture 3>, serving as the space-knight captain. Full-body three-quarter view of a towering 2.4-metre genetically enhanced super-soldier knight standing on a frozen plain at night, wearing massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, huge rounded shoulder plates, the left shoulder plate bearing a simple emblem of a small orange flame inside a ring, a broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips, a bulky power pack on the back with two round exhaust vents. His helmet is off and clipped at his hip: a shaved head, a broad weathered heavy-boned face about fifty years old, three small metal studs above his right eyebrow, a pale scar across the bridge of his nose, cold grey eyes, stern. A long chain-toothed sword hangs at his left hip.
+<Subject 4> is the planetary engine exterior on the ice plain from <Picture 4>, serving as location reference. Extreme wide exterior shot on the frozen surface of the Earth: a planetary engine the size of a mountain rises from an ice plain, a colossal industrial structure of steel and concrete, firing a blinding blue-white plasma column straight up into a black starry sky. Tiny lights of vehicles at its base give the scale, blowing snow, minus eighty degrees.
+<Subject 5> is Xiaoman (19, male apprentice) from <Picture 5>, serving as the apprentice. A 19-year-old Chinese young man born in an underground city, apprentice technician. Tall and thin, messy overgrown black hair, pale skin that has never seen the sun, quick curious eyes, an oversized battered pair of headphones hanging around his neck. Oversized olive-green field jacket with rolled sleeves and many pockets full of wires.
+
+summary:
+Amu jerks his thumb back at the engine. ... the radio crackles.
+
+retention_analysis:
+<Subject 1> (first frame of the clip): fully_preserved — composition, environment, lighting and layout retained as the opening frame.
+<Subject 2> (appears in this clip): fully_preserved — face, build, outfit and design retained; only pose and expression change.
+<Subject 3> (appears in this clip): fully_preserved — face, build, outfit and design retained; only pose and expression change.
+<Subject 4> (appears in this clip): fully_preserved — environment, lighting and layout retained as the location.
+<Subject 5> (appears in this clip): fully_preserved — face, build, outfit and design retained; only pose and expression change.
+
+detailed_description:
+16:9 horizontal, single clip 12.0s, 24fps, a shot from a big-budget live-action science-fiction war epic photographed for real: large-format cinema camera, crisp sharp focus on the subject from the first frame to the last with fine detail in faces, armour and machinery, no smeary motion blur, no focus hunting, subtle film grain, deep blacks, cold blue-white light against warm ember-orange and candle-gold, volumetric haze, deliberate composed framing, physically real weight and impact, restrained truthful acting with small readable facial changes (eyes, eyelids, jaw, breath), never cartoonish; faces, costumes and designs stay identical for the whole clip; no hard subtitles, no burned-in captions, no overlay logo/watermark/platform bugs, no on-screen text, no extra people.
+Blocking lock: Amu is at frame left, Cassius kneels at frame right, the planetary engine and its plume fill the background between them. These left/right sides never swap. The clip contains 4 shots joined by hard cuts at the times given; each shot does one thing only. 
+[Shot 1] 0.0s to 5.0s. Camera: medium shot of Amu. Action: Amu jerks his thumb back at the engine. Amu (calm, restrained male voice, early thirties, short dry sentences) says, <d>[Chinese] 我们叫它地球。一万座发动机，推了两千五百年。</d>;
+[Shot 2] 5.0s to 7.5s. Camera: close-up on Cassius's bare hand. Action: Cassius lays his bare palm flat on the ice; frost creeps over his fingers and he does not pull away. Nobody speaks in this shot.
+[Shot 3] 7.5s to 10.0s. Camera: close-up of Cassius looking up at the plume. Action: the blue-white light of the plume shines in his eyes. Captain Cassius (very deep, gravelly, solemn male voice, slow and formal) says, <d>[Chinese] 你们把泰拉……推走了？</d>;
+[Shot 4] 10.0s to 12.0s. Camera: close-up on the radio on Amu's shoulder. Action: the radio crackles. Xiaoman (young male voice, quick and excitable, heard thin and distorted through a small radio speaker; he is not in the picture) says, <d>[Chinese] 不然呢，留那儿等死啊？</d>;
+Every line is spoken once, in Mandarin Chinese, at a natural unhurried pace with the lips in sync, and completed in full; the last words heard are “，留那儿等死啊？”; after that nobody speaks. Mood: quiet awe, dry humour. End state: Cassius kneeling with his bare hand on the ice. Hold the last frame.
+
+overall_soundscape:
+the distant roar of the engine, wind, radio static; production sound and synchronised effects only, dry and unscored: strictly no background music, no score, no choir singing, no synth pad, no strings, no piano, no drums. Sound effects never cover the dialogue.
+
+non_diegetic_music:
+N/A (none: unscored production sound only)

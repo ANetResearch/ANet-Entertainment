@@ -1,0 +1,31 @@
+# xh01 s08_a  workflow=minimax_h3_adl_int8  duration=8s  seed=1721546455
+# input images: ['episodes/xh01/storyboard/s08.png', 'refs/characters/amu.png', 'refs/characters/luosi.png', 'refs/props/prop_node.png']
+
+subject_definitions:
+<Subject 1> is the storyboard keyframe of this clip from <Picture 1>, serving as the first frame: it locks the opening composition, the positions of people and objects, the left/right sides and the direction of light; the still pose is not copied through the clip. Inside a rattling open-cage freight elevator rising through a dark rock shaft: Amu, at frame left, looks down at a palm-sized handheld network node in his gloved hand whose small screen shows a jagged green waveform; the small yellow robot Luosi at frame right tilts its screen-face up at him, the face showing a puzzled expression.
+<Subject 2> is Amu (34, male communications engineer, the protagonist) from <Picture 2>, serving as the protagonist. A 34-year-old Chinese man, communications maintenance engineer for a planetary engine. Short messy black hair, a thin old scar through his left eyebrow, light stubble, lean face, tired intelligent eyes. Worn orange-and-grey insulated work coverall with scuffed reflective strips, a small canvas tool pouch strapped across his chest, fingerless thermal gloves.
+<Subject 3> is Luosi, 'Screw' (small yellow tracked maintenance robot with the ANET smiley on its screen face) from <Picture 3>, serving as the robot character; it never speaks. A small knee-high tracked maintenance robot standing on a wet concrete floor of an underground corridor, full body, three-quarter view. Boxy scratched yellow steel body with chipped paint and hand-welded patches, two rubber tracks, one folded manipulator arm, a short whip antenna. Its head is a small square black screen that displays exactly the smiley speech-bubble logo from the reference image (red rounded speech bubble outline, red connected node squares, white smile) glowing softly.
+<Subject 4> is the handmade ANET node box with the smiley sticker from <Picture 4>, serving as prop reference. Close-up product-less documentary photo of a handmade network node device on a workbench: an old dented steel ammunition tin fitted with a salvaged circuit board, a small heat sink, three tiny indicator LEDs (two red, one white) and a short screw-on antenna. On its lid is a slightly worn sticker that reproduces exactly the smiley speech-bubble logo from the reference image. Solder wire and a multimeter beside it.
+
+summary:
+shaft lamps sweep down across Amu's face as he studies the waveform on the node; Luosi's screen-face tilts. ... the elevator gate rattles open onto a white wall of blowing snow and hard blue light.
+
+retention_analysis:
+<Subject 1> (first frame of the clip): fully_preserved — composition, environment, lighting and layout retained as the opening frame.
+<Subject 2> (appears in this clip): fully_preserved — face, build, outfit and design retained; only pose and expression change.
+<Subject 3> (appears in this clip): fully_preserved — face, build, outfit and design retained; only pose and expression change.
+<Subject 4> (appears in this clip): fully_preserved — shape and surface details retained as the prop.
+
+detailed_description:
+16:9 horizontal, single clip 8.0s, 24fps, a shot from a big-budget live-action science-fiction war epic photographed for real: large-format cinema camera, crisp sharp focus on the subject from the first frame to the last with fine detail in faces, armour and machinery, no smeary motion blur, no focus hunting, subtle film grain, deep blacks, cold blue-white light against warm ember-orange and candle-gold, volumetric haze, deliberate composed framing, physically real weight and impact, restrained truthful acting with small readable facial changes (eyes, eyelids, jaw, breath), never cartoonish; faces, costumes and designs stay identical for the whole clip; no hard subtitles, no burned-in captions, no overlay logo/watermark/platform bugs, no on-screen text, no extra people.
+Blocking lock: Amu is at frame left holding the node at chest height, Luosi is at frame right on the floor of the cage; shaft lamps pass downward behind them. These left/right sides never swap. The clip contains 3 shots joined by hard cuts at the times given; each shot does one thing only. 
+[Shot 1] 0.0s to 4.0s. Camera: medium close-up, handheld, slight shake from the elevator. Action: shaft lamps sweep down across Amu's face as he studies the waveform on the node; Luosi's screen-face tilts. Amu (calm, restrained male voice, early thirties, short dry sentences) says, <d>[Chinese] 老协议。老得不像话。</d>;
+[Shot 2] 4.0s to 6.0s. Camera: insert close-up on the node in his glove. Action: the waveform on the node steadies into a slow regular pulse. Nobody speaks in this shot.
+[Shot 3] 6.0s to 8.0s. Camera: wide shot from the back of the cage. Action: the elevator gate rattles open onto a white wall of blowing snow and hard blue light. Nobody speaks in this shot.
+Every line is spoken once, in Mandarin Chinese, at a natural unhurried pace with the lips in sync, and completed in full; the last words heard are “议。老得不像话。”; after that nobody speaks. Mood: curious, tense. End state: Amu and Luosi are silhouettes against the white glare of the open gate. Hold the last frame.
+
+overall_soundscape:
+rattling elevator chains, the hum of a winch, small electronic chirps from the robot, wind roaring in when the gate opens; production sound and synchronised effects only, dry and unscored: strictly no background music, no score, no choir singing, no synth pad, no strings, no piano, no drums. Sound effects never cover the dialogue.
+
+non_diegetic_music:
+N/A (none: unscored production sound only)

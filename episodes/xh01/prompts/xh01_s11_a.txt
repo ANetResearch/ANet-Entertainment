@@ -1,0 +1,30 @@
+# xh01 s11_a  workflow=minimax_h3_adl_int8  duration=9s  seed=2107459444
+# input images: ['episodes/xh01/storyboard/s11.png', 'refs/characters/xh_marine.png', 'refs/locations/xh_surface.png', 'refs/characters/amu.png']
+
+subject_definitions:
+<Subject 1> is the storyboard keyframe of this clip from <Picture 1>, serving as the first frame: it locks the opening composition, the positions of people and objects, the left/right sides and the direction of light; the still pose is not copied through the clip. On the ice plain at night: a row of towering helmeted warriors in charcoal-black armour stand frozen in mid-stride like statues in the blowing snow, their red eye lenses flickering; Amu, tiny in his orange work suit, walks between two of them looking at the handheld node in his hand.
+<Subject 2> is an Ember Sons warrior (helmeted armoured super-soldier) from <Picture 2>, serving as a helmeted armoured warrior of the captain's squad. Full-body three-quarter view of a towering 2.4-metre armoured super-soldier standing on a frozen plain at night, wearing massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, huge rounded shoulder plates, the left shoulder plate bearing a simple emblem of a small orange flame inside a ring, a broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips, a bulky power pack on the back with two round exhaust vents, and a sealed helmet with a blunt snout-like breathing grille and two glowing red eye lenses. His armoured fists hang at his sides; a long sheathed blade is fixed to his thigh plate.
+<Subject 3> is the ice plain at the foot of the planetary engine from <Picture 3>, serving as location reference. Wide exterior at night on a frozen plain at the foot of a mountain-sized planetary engine that fires a blue-white plasma column into a black sky: three tall black teardrop-shaped drop capsules with open petal doors have smashed into the ice and stand smoking in shallow craters, steel pylons and floodlight masts, the heavy steel gate of an underground city in the middle distance, blowing snow. Empty of people.
+<Subject 4> is Amu (34, male communications engineer, the protagonist) from <Picture 4>, serving as the protagonist. A 34-year-old Chinese man, communications maintenance engineer for a planetary engine. Short messy black hair, a thin old scar through his left eyebrow, light stubble, lean face, tired intelligent eyes. Worn orange-and-grey insulated work coverall with scuffed reflective strips, a small canvas tool pouch strapped across his chest, fingerless thermal gloves.
+
+summary:
+armoured giant after armoured giant stands locked in mid-stride, snow settling on shoulder plates, red lenses flickering. ... Amu walks between two frozen giants, glancing up at one, then down at his node; the radio on his shoulder crackles.
+
+retention_analysis:
+<Subject 1> (first frame of the clip): fully_preserved — composition, environment, lighting and layout retained as the opening frame.
+<Subject 2> (appears in this clip): fully_preserved — face, build, outfit and design retained; only pose and expression change.
+<Subject 3> (appears in this clip): fully_preserved — environment, lighting and layout retained as the location.
+<Subject 4> (appears in this clip): fully_preserved — face, build, outfit and design retained; only pose and expression change.
+
+detailed_description:
+16:9 horizontal, single clip 9.0s, 24fps, a shot from a big-budget live-action science-fiction war epic photographed for real: large-format cinema camera, crisp sharp focus on the subject from the first frame to the last with fine detail in faces, armour and machinery, no smeary motion blur, no focus hunting, subtle film grain, deep blacks, cold blue-white light against warm ember-orange and candle-gold, volumetric haze, deliberate composed framing, physically real weight and impact, restrained truthful acting with small readable facial changes (eyes, eyelids, jaw, breath), never cartoonish; faces, costumes and designs stay identical for the whole clip; no hard subtitles, no burned-in captions, no overlay logo/watermark/platform bugs, no on-screen text, no extra people.
+Blocking lock: the frozen armoured giants recede from frame left to the right background; Amu walks among them at the centre. These left/right sides never swap. The clip contains 2 shots joined by hard cuts at the times given; each shot does one thing only. 
+[Shot 1] 0.0s to 4.0s. Camera: slow lateral tracking shot along the line of giants. Action: armoured giant after armoured giant stands locked in mid-stride, snow settling on shoulder plates, red lenses flickering. Nobody speaks in this shot.
+[Shot 2] 4.0s to 9.0s. Camera: medium shot following Amu from the front, handheld. Action: Amu walks between two frozen giants, glancing up at one, then down at his node; the radio on his shoulder crackles. Xiaoman (young male voice, quick and excitable, heard thin and distorted through a small radio speaker; he is not in the picture) says, <d>[Chinese] 师父你干了啥？！</d>; Amu (calm, restrained male voice, early thirties, short dry sentences) says, <d>[Chinese] 没干啥。它们问我是谁，我回了。</d>;
+Every line is spoken once, in Mandarin Chinese, at a natural unhurried pace with the lips in sync, and completed in full; the last words heard are “我是谁，我回了。”; after that nobody speaks. Mood: eerie, wry. End state: Amu standing among the frozen giants, node glowing in his hand. Hold the last frame.
+
+overall_soundscape:
+wind, snow ticking on armour plate, faint dying servo whines, radio static; production sound and synchronised effects only, dry and unscored: strictly no background music, no score, no choir singing, no synth pad, no strings, no piano, no drums. Sound effects never cover the dialogue.
+
+non_diegetic_music:
+N/A (none: unscored production sound only)

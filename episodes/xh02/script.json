@@ -913,5 +913,50 @@
    "sound": "a vast low hum of ancient machinery, a single dry tap, armour plates shifting, a whisper that fills the hall",
    "end": "the throne glowing; then cut to black."
   }
- ]
+ ],
+ "cues": [
+  {
+   "cue": "ignite_orchestra",
+   "from": "s01",
+   "to": "s01",
+   "gain": -15
+  },
+  {
+   "cue": "tension_drums",
+   "from": "s03",
+   "to": "s04",
+   "gain": -14
+  },
+  {
+   "cue": "drone_cold",
+   "from": "s06",
+   "to": "s09",
+   "gain": -18
+  },
+  {
+   "cue": "hymn_strings",
+   "from": "s10",
+   "to": "s12",
+   "gain": -15
+  },
+  {
+   "cue": "tension_drums",
+   "from": "s13",
+   "to": "s15",
+   "gain": -14
+  },
+  {
+   "cue": "drone_cold",
+   "from": "s17",
+   "to": "s19",
+   "gain": -17
+  },
+  {
+   "cue": "choir_requiem",
+   "from": "s20",
+   "to": "end",
+   "gain": -13
+  }
+ ],
+ "poster": "s12"
 }

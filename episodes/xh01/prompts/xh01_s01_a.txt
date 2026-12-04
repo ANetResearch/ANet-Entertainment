@@ -1,0 +1,29 @@
+# xh01 s01_a  workflow=minimax_h3_adl_int8  duration=8s  seed=694242687
+# input images: ['episodes/xh01/storyboard/s01.png', 'refs/locations/xh_ship.png', 'refs/locations/loc_engine.png']
+
+subject_definitions:
+<Subject 1> is the storyboard keyframe of this clip from <Picture 1>, serving as the first frame: it locks the opening composition, the positions of people and objects, the left/right sides and the direction of light; the still pose is not copied through the clip. Extreme wide low angle from a frozen plain at night: a mountain-sized planetary engine fires a blue-white plasma column into a black starry sky; high above it the sky is splitting open in a jagged violet-white tear, and the armoured plough-blade prow of a colossal gothic warship is pushing out of the tear.
+<Subject 2> is the Imperial battleship (eight-kilometre gothic cathedral warship) from <Picture 2>, serving as location reference. Exterior in space: an eight-kilometre-long gothic cathedral warship of dark iron, with an armoured plough-blade prow, rows of spires, flying buttresses and gun batteries along its flanks, thousands of tiny amber window lights, huge engine bells glowing at the stern. It hangs in black space above the night side of a frozen white Earth whose surface is dotted with dozens of blue-white plasma plumes from planetary engines.
+<Subject 3> is the planetary engine exterior on the ice plain from <Picture 3>, serving as location reference. Extreme wide exterior shot on the frozen surface of the Earth: a planetary engine the size of a mountain rises from an ice plain, a colossal industrial structure of steel and concrete, firing a blinding blue-white plasma column straight up into a black starry sky. Tiny lights of vehicles at its base give the scale, blowing snow, minus eighty degrees.
+
+summary:
+the black sky above the engine splits open in a jagged violet-white tear with silent lightning crawling along its edges; blowing snow streaks across the foreground. ... the warship's shadow sweeps across the plasma column and the ice plain goes dark.
+
+retention_analysis:
+<Subject 1> (first frame of the clip): fully_preserved — composition, environment, lighting and layout retained as the opening frame.
+<Subject 2> (appears in this clip): fully_preserved — environment, lighting and layout retained as the location.
+<Subject 3> (appears in this clip): fully_preserved — environment, lighting and layout retained as the location.
+
+detailed_description:
+16:9 horizontal, single clip 8.0s, 24fps, a shot from a big-budget live-action science-fiction war epic photographed for real: large-format cinema camera, crisp sharp focus on the subject from the first frame to the last with fine detail in faces, armour and machinery, no smeary motion blur, no focus hunting, subtle film grain, deep blacks, cold blue-white light against warm ember-orange and candle-gold, volumetric haze, deliberate composed framing, physically real weight and impact, restrained truthful acting with small readable facial changes (eyes, eyelids, jaw, breath), never cartoonish; faces, costumes and designs stay identical for the whole clip; no hard subtitles, no burned-in captions, no overlay logo/watermark/platform bugs, no on-screen text, no extra people.
+Blocking lock: the planetary engine and its plasma column stand at frame left; the tear in the sky and the emerging warship fill the upper right; the ice plain is a thin dark strip along the bottom. These left/right sides never swap. The clip contains 3 shots joined by hard cuts at the times given; each shot does one thing only. 
+[Shot 1] 0.0s to 3.0s. Camera: extreme wide shot, low angle from the ice, locked off. Action: the black sky above the engine splits open in a jagged violet-white tear with silent lightning crawling along its edges; blowing snow streaks across the foreground. Nobody speaks in this shot.
+[Shot 2] 3.0s to 6.0s. Camera: same locked frame. Action: the plough-blade prow of the gothic warship pushes through the tear and the whole hull slides out, spires and gun batteries passing overhead, far larger than the engine. Nobody speaks in this shot.
+[Shot 3] 6.0s to 8.0s. Camera: slow tilt down. Action: the warship's shadow sweeps across the plasma column and the ice plain goes dark. Nobody speaks in this shot.
+No character speaks any line in this clip; any crowd sound is indistinct, unintelligible Mandarin walla only. Mood: ominous, colossal. End state: the warship hangs motionless over the engine, its shadow covering the plain. Hold the last frame.
+
+overall_soundscape:
+a deep horn-like groan of colossal metal, crackling static, the steady roar of the planetary engine, howling wind; production sound and synchronised effects only, dry and unscored: strictly no background music, no score, no choir singing, no synth pad, no strings, no piano, no drums. Sound effects never cover the dialogue.
+
+non_diegetic_music:
+N/A (none: unscored production sound only)

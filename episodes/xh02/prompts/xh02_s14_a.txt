@@ -1,0 +1,32 @@
+# xh02 s14_a  workflow=minimax_h3_adl_int8  duration=10s  seed=1913173475
+# input images: ['episodes/xh02/storyboard/s14.png', 'refs/characters/xh_vela.png', 'refs/characters/xh_cassius.png', 'refs/locations/xh_surface.png']
+
+subject_definitions:
+<Subject 1> is the storyboard keyframe of this clip from <Picture 1>, serving as the first frame: it locks the opening composition, the positions of people and objects, the left/right sides and the direction of light; the still pose is not copied through the clip. On the ice plain at night: Inquisitor Vela at frame left has holstered her pistol and raised her bare left hand, fingers spread, pale violet light crawling over them; Captain Cassius at frame right stands braced in his smoking armour, arms wide, shielding the space behind him.
+<Subject 2> is Inquisitor Vela (pale woman in a black greatcoat and wide-brimmed hat) from <Picture 2>, serving as the inquisitor, the antagonist. Waist-up portrait of a woman about forty with a pale, sharp-boned face, thin lips, ice-blue eyes with a level merciless stare, silver-white hair in a tight braid. She wears a long black leather greatcoat with a high stiff collar and crimson lining over a polished steel breastplate, black gloves, a wide-brimmed black hat, and on her chest a palm-sized red enamel badge shaped like a tall pillar with three short crossbars. An ornate heavy pistol is holstered at her hip. Behind her, softly out of focus, the candle-lit vaulted interior of a gothic warship.
+<Subject 3> is Captain Cassius (towering armoured super-soldier captain, helmet off) from <Picture 3>, serving as the space-knight captain. Full-body three-quarter view of a towering 2.4-metre genetically enhanced super-soldier knight standing on a frozen plain at night, wearing massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, huge rounded shoulder plates, the left shoulder plate bearing a simple emblem of a small orange flame inside a ring, a broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips, a bulky power pack on the back with two round exhaust vents. His helmet is off and clipped at his hip: a shaved head, a broad weathered heavy-boned face about fifty years old, three small metal studs above his right eyebrow, a pale scar across the bridge of his nose, cold grey eyes, stern. A long chain-toothed sword hangs at his left hip.
+<Subject 4> is the ice plain at the foot of the planetary engine from <Picture 4>, serving as location reference. Wide exterior at night on a frozen plain at the foot of a mountain-sized planetary engine that fires a blue-white plasma column into a black sky: three tall black teardrop-shaped drop capsules with open petal doors have smashed into the ice and stand smoking in shallow craters, steel pylons and floodlight masts, the heavy steel gate of an underground city in the middle distance, blowing snow. Empty of people.
+
+summary:
+violet light crawls over her fingers; her pupils go pale. She closes her hand slowly. ... she lowers her hand; a thin line of blood runs from one nostril and she ignores it.
+
+retention_analysis:
+<Subject 1> (first frame of the clip): fully_preserved — composition, environment, lighting and layout retained as the opening frame.
+<Subject 2> (appears in this clip): fully_preserved — face, build, outfit and design retained; only pose and expression change.
+<Subject 3> (appears in this clip): fully_preserved — face, build, outfit and design retained; only pose and expression change.
+<Subject 4> (appears in this clip): fully_preserved — environment, lighting and layout retained as the location.
+
+detailed_description:
+16:9 horizontal, single clip 10.0s, 24fps, a shot from a big-budget live-action science-fiction war epic photographed for real: large-format cinema camera, crisp sharp focus on the subject from the first frame to the last with fine detail in faces, armour and machinery, no smeary motion blur, no focus hunting, subtle film grain, deep blacks, cold blue-white light against warm ember-orange and candle-gold, volumetric haze, deliberate composed framing, physically real weight and impact, restrained truthful acting with small readable facial changes (eyes, eyelids, jaw, breath), never cartoonish; faces, costumes and designs stay identical for the whole clip; no hard subtitles, no burned-in captions, no overlay logo/watermark/platform bugs, no on-screen text, no extra people.
+Blocking lock: Vela is at frame left with her hand raised, Cassius is at frame right; ten metres of ice between them. These left/right sides never swap. The clip contains 4 shots joined by hard cuts at the times given; each shot does one thing only. 
+[Shot 1] 0.0s to 3.0s. Camera: close-up on Vela's raised hand and her eyes. Action: violet light crawls over her fingers; her pupils go pale. She closes her hand slowly. Nobody speaks in this shot.
+[Shot 2] 3.0s to 6.0s. Camera: wide shot, side-on. Action: Cassius is lifted a metre off the ice by nothing visible, armour groaning, arms forced to his sides; snow and ice chips rise around him. Nobody speaks in this shot.
+[Shot 3] 6.0s to 8.5s. Camera: same wide shot, hard shake. Action: she flicks her wrist downward; Cassius is slammed flat onto the ice, cracks racing outward from under him, and lies pinned. Nobody speaks in this shot.
+[Shot 4] 8.5s to 10.0s. Camera: close-up of Vela. Action: she lowers her hand; a thin line of blood runs from one nostril and she ignores it. Nobody speaks in this shot.
+No character speaks any line in this clip; any crowd sound is indistinct, unintelligible Mandarin walla only. Mood: terrifying power. End state: Cassius pinned flat on cracked ice at frame right, Vela lowering her hand at frame left. Hold the last frame.
+
+overall_soundscape:
+a rising pressure hum, armour groaning, a heavy impact on ice, ice cracking, silence; production sound and synchronised effects only, dry and unscored: strictly no background music, no score, no choir singing, no synth pad, no strings, no piano, no drums. Sound effects never cover the dialogue.
+
+non_diegetic_music:
+N/A (none: unscored production sound only)

@@ -879,5 +879,38 @@
     "xh_cassius"
    ]
   }
- ]
+ ],
+ "cues": [
+  {
+   "cue": "drone_cold",
+   "from": "s01",
+   "to": "s03",
+   "gain": -17
+  },
+  {
+   "cue": "tension_drums",
+   "from": "s04",
+   "to": "s06",
+   "gain": -15
+  },
+  {
+   "cue": "tension_drums",
+   "from": "s12",
+   "to": "s14",
+   "gain": -14
+  },
+  {
+   "cue": "drone_cold",
+   "from": "s16",
+   "to": "s19",
+   "gain": -18
+  },
+  {
+   "cue": "choir_requiem",
+   "from": "s21",
+   "to": "end",
+   "gain": -13
+  }
+ ],
+ "poster": "s09"
 }

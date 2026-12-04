@@ -1,0 +1,26 @@
+# xh02 s20_a  workflow=minimax_h3_adl_int8  duration=12s  seed=537925129
+# input images: ['episodes/xh02/storyboard/s20.png']
+
+subject_definitions:
+<Subject 1> is the storyboard keyframe of this clip from <Picture 1>, serving as the first frame: it locks the opening composition, the positions of people and objects, the left/right sides and the direction of light; the still pose is not copied through the clip. Interior of an immense dark golden hall: an ancient withered figure in tattered golden robes sits utterly still on a towering throne of gold machinery, pipes and cables, seen from far below, face lost in shadow, one thin hand on the arm of the throne; shafts of golden light and incense haze; one guardian in ornate golden armour with a plumed helmet and a halberd stands at frame right.
+
+summary:
+nothing moves; dust drifts through shafts of golden light. ... golden light swells slowly behind the seated figure.
+
+retention_analysis:
+<Subject 1> (first frame of the clip): fully_preserved — composition, environment, lighting and layout retained as the opening frame.
+
+detailed_description:
+16:9 horizontal, single clip 12.0s, 24fps, a shot from a big-budget live-action science-fiction war epic photographed for real: large-format cinema camera, crisp sharp focus on the subject from the first frame to the last with fine detail in faces, armour and machinery, no smeary motion blur, no focus hunting, subtle film grain, deep blacks, cold blue-white light against warm ember-orange and candle-gold, volumetric haze, deliberate composed framing, physically real weight and impact, restrained truthful acting with small readable facial changes (eyes, eyelids, jaw, breath), never cartoonish; faces, costumes and designs stay identical for the whole clip; no hard subtitles, no burned-in captions, no overlay logo/watermark/platform bugs, no on-screen text, no extra people.
+Blocking lock: the throne and the seated figure are at frame centre high above, the golden guardian stands at frame right in the foreground with his back half turned to the throne. These left/right sides never swap. The clip contains 4 shots joined by hard cuts at the times given; each shot does one thing only. 
+[Shot 1] 0.0s to 4.0s. Camera: extreme wide shot, very slow push-in toward the throne. Action: nothing moves; dust drifts through shafts of golden light. Nobody speaks in this shot.
+[Shot 2] 4.0s to 7.5s. Camera: extreme close-up on the thin withered hand on the arm of the throne. Action: the hand lies as still as stone under a grey layer of dust. Then one finger lifts, and taps down once; dust falls from it. Nobody speaks in this shot.
+[Shot 3] 7.5s to 9.5s. Camera: close-up of the golden guardian. Action: the guardian's helmet snaps round toward the throne; the halberd shakes in his grip. Nobody speaks in this shot.
+[Shot 4] 9.5s to 12.0s. Camera: wide shot of the throne from below. Action: golden light swells slowly behind the seated figure. a dry, ancient, barely audible male whisper that seems to come from everywhere at once; no mouth moves says, <d>[Chinese] ……回来了。</d>;
+Every line is spoken once, in Mandarin Chinese, at a natural unhurried pace with the lips in sync, and completed in full; the last words heard are “……回来了。”; after that nobody speaks. Mood: sacred dread. End state: the throne glowing; then cut to black. Hold the last frame.
+
+overall_soundscape:
+a vast low hum of ancient machinery, a single dry tap, armour plates shifting, a whisper that fills the hall; production sound and synchronised effects only, dry and unscored: strictly no background music, no score, no choir singing, no synth pad, no strings, no piano, no drums. Sound effects never cover the dialogue.
+
+non_diegetic_music:
+N/A (none: unscored production sound only)

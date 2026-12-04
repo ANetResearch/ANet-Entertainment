@@ -1,0 +1,31 @@
+# xh02 s17_a  workflow=minimax_h3_adl_int8  duration=10s  seed=1529323812
+# input images: ['episodes/xh02/storyboard/s17.png', 'refs/characters/xh_vela.png', 'refs/locations/xh_ship.png', 'refs/locations/xh_surface.png']
+
+subject_definitions:
+<Subject 1> is the storyboard keyframe of this clip from <Picture 1>, serving as the first frame: it locks the opening composition, the positions of people and objects, the left/right sides and the direction of light; the still pose is not copied through the clip. Low angle on the ice plain at night: Inquisitor Vela stands at frame left, head tilted up, the faintest one-sided smile on her lips; above her the black sky around the first gothic warship is splitting open in a dozen jagged violet-white tears.
+<Subject 2> is Inquisitor Vela (pale woman in a black greatcoat and wide-brimmed hat) from <Picture 2>, serving as the inquisitor, the antagonist. Waist-up portrait of a woman about forty with a pale, sharp-boned face, thin lips, ice-blue eyes with a level merciless stare, silver-white hair in a tight braid. She wears a long black leather greatcoat with a high stiff collar and crimson lining over a polished steel breastplate, black gloves, a wide-brimmed black hat, and on her chest a palm-sized red enamel badge shaped like a tall pillar with three short crossbars. An ornate heavy pistol is holstered at her hip. Behind her, softly out of focus, the candle-lit vaulted interior of a gothic warship.
+<Subject 3> is the Imperial battleship (eight-kilometre gothic cathedral warship) from <Picture 3>, serving as location reference. Exterior in space: an eight-kilometre-long gothic cathedral warship of dark iron, with an armoured plough-blade prow, rows of spires, flying buttresses and gun batteries along its flanks, thousands of tiny amber window lights, huge engine bells glowing at the stern. It hangs in black space above the night side of a frozen white Earth whose surface is dotted with dozens of blue-white plasma plumes from planetary engines.
+<Subject 4> is the ice plain at the foot of the planetary engine from <Picture 4>, serving as location reference. Wide exterior at night on a frozen plain at the foot of a mountain-sized planetary engine that fires a blue-white plasma column into a black sky: three tall black teardrop-shaped drop capsules with open petal doors have smashed into the ice and stand smoking in shallow craters, steel pylons and floodlight masts, the heavy steel gate of an underground city in the middle distance, blowing snow. Empty of people.
+
+summary:
+one corner of Vela's mouth lifts slowly; her eyes stay cold. ... the radio crackles.
+
+retention_analysis:
+<Subject 1> (first frame of the clip): fully_preserved — composition, environment, lighting and layout retained as the opening frame.
+<Subject 2> (appears in this clip): fully_preserved — face, build, outfit and design retained; only pose and expression change.
+<Subject 3> (appears in this clip): fully_preserved — environment, lighting and layout retained as the location.
+<Subject 4> (appears in this clip): fully_preserved — environment, lighting and layout retained as the location.
+
+detailed_description:
+16:9 horizontal, single clip 10.0s, 24fps, a shot from a big-budget live-action science-fiction war epic photographed for real: large-format cinema camera, crisp sharp focus on the subject from the first frame to the last with fine detail in faces, armour and machinery, no smeary motion blur, no focus hunting, subtle film grain, deep blacks, cold blue-white light against warm ember-orange and candle-gold, volumetric haze, deliberate composed framing, physically real weight and impact, restrained truthful acting with small readable facial changes (eyes, eyelids, jaw, breath), never cartoonish; faces, costumes and designs stay identical for the whole clip; no hard subtitles, no burned-in captions, no overlay logo/watermark/platform bugs, no on-screen text, no extra people.
+Blocking lock: Vela is at the lower left, the sky with the warship and the tears fills the rest of the frame. These left/right sides never swap. The clip contains 3 shots joined by hard cuts at the times given; each shot does one thing only. 
+[Shot 1] 0.0s to 3.5s. Camera: low angle close-up of Vela. Action: one corner of Vela's mouth lifts slowly; her eyes stay cold. Inquisitor Vela (cold, low, precise female voice, quiet and unhurried) says, <d>[Chinese] 你以为，我只带了机器？</d>;
+[Shot 2] 3.5s to 7.5s. Camera: extreme wide shot of the sky, slow tilt up. Action: tear after tear opens across the whole sky and the prows of gothic warships push out of every one, dozens and dozens, until the stars are hidden. Nobody speaks in this shot.
+[Shot 3] 7.5s to 10.0s. Camera: close-up on the radio on Amu's shoulder as he kneels coughing. Action: the radio crackles. MOSS (calm, emotionless synthetic male voice, heard through a small radio speaker; it is not in the picture) says, <d>[Chinese] 计数：二百一十七艘。</d>;
+Every line is spoken once, in Mandarin Chinese, at a natural unhurried pace with the lips in sync, and completed in full; the last words heard are “：二百一十七艘。”; after that nobody speaks. Mood: escalation. End state: the whole sky filled with warships. Hold the last frame.
+
+overall_soundscape:
+a chorus of deep horn-like groans of metal overlapping, crackling static, wind, radio static; production sound and synchronised effects only, dry and unscored: strictly no background music, no score, no choir singing, no synth pad, no strings, no piano, no drums. Sound effects never cover the dialogue.
+
+non_diegetic_music:
+N/A (none: unscored production sound only)

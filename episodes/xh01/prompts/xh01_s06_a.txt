@@ -1,0 +1,29 @@
+# xh01 s06_a  workflow=minimax_h3_adl_int8  duration=10s  seed=844331568
+# input images: ['episodes/xh01/storyboard/s06.png', 'refs/characters/xh_cassius.png', 'refs/locations/xh_surface.png']
+
+subject_definitions:
+<Subject 1> is the storyboard keyframe of this clip from <Picture 1>, serving as the first frame: it locks the opening composition, the positions of people and objects, the left/right sides and the direction of light; the still pose is not copied through the clip. On the ice plain, a defender inside a yellow industrial loader exoskeleton three metres tall swings its steel arm from frame left at Captain Cassius, who stands at frame right with one gauntlet already raised; floodlight masts and blowing snow behind them.
+<Subject 2> is Captain Cassius (towering armoured super-soldier captain, helmet off) from <Picture 2>, serving as the space-knight captain. Full-body three-quarter view of a towering 2.4-metre genetically enhanced super-soldier knight standing on a frozen plain at night, wearing massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, huge rounded shoulder plates, the left shoulder plate bearing a simple emblem of a small orange flame inside a ring, a broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips, a bulky power pack on the back with two round exhaust vents. His helmet is off and clipped at his hip: a shaved head, a broad weathered heavy-boned face about fifty years old, three small metal studs above his right eyebrow, a pale scar across the bridge of his nose, cold grey eyes, stern. A long chain-toothed sword hangs at his left hip.
+<Subject 3> is the ice plain at the foot of the planetary engine from <Picture 3>, serving as location reference. Wide exterior at night on a frozen plain at the foot of a mountain-sized planetary engine that fires a blue-white plasma column into a black sky: three tall black teardrop-shaped drop capsules with open petal doors have smashed into the ice and stand smoking in shallow craters, steel pylons and floodlight masts, the heavy steel gate of an underground city in the middle distance, blowing snow. Empty of people.
+
+summary:
+the loader's steel arm swings in from the left; Cassius catches it in one open gauntlet and it stops dead, hydraulics screaming. ... Cassius lowers his hand and looks down at the camera, jaw set, lowered eyelids.
+
+retention_analysis:
+<Subject 1> (first frame of the clip): fully_preserved — composition, environment, lighting and layout retained as the opening frame.
+<Subject 2> (appears in this clip): fully_preserved — face, build, outfit and design retained; only pose and expression change.
+<Subject 3> (appears in this clip): fully_preserved — environment, lighting and layout retained as the location.
+
+detailed_description:
+16:9 horizontal, single clip 10.0s, 24fps, a shot from a big-budget live-action science-fiction war epic photographed for real: large-format cinema camera, crisp sharp focus on the subject from the first frame to the last with fine detail in faces, armour and machinery, no smeary motion blur, no focus hunting, subtle film grain, deep blacks, cold blue-white light against warm ember-orange and candle-gold, volumetric haze, deliberate composed framing, physically real weight and impact, restrained truthful acting with small readable facial changes (eyes, eyelids, jaw, breath), never cartoonish; faces, costumes and designs stay identical for the whole clip; no hard subtitles, no burned-in captions, no overlay logo/watermark/platform bugs, no on-screen text, no extra people.
+Blocking lock: the yellow loader exoskeleton is at frame left, Cassius at frame right; the camera stays on the near side of both. These left/right sides never swap. The clip contains 3 shots joined by hard cuts at the times given; each shot does one thing only. 
+[Shot 1] 0.0s to 3.5s. Camera: medium wide shot, side-on, locked. Action: the loader's steel arm swings in from the left; Cassius catches it in one open gauntlet and it stops dead, hydraulics screaming. Nobody speaks in this shot.
+[Shot 2] 3.5s to 6.5s. Camera: same side-on frame, a short whip pan following the throw. Action: Cassius twists his wrist; the steel arm buckles, and the whole loader is flung sideways and skids away across the snow on its back, its pilot unharmed inside the cage. Nobody speaks in this shot.
+[Shot 3] 6.5s to 10.0s. Camera: low angle close-up of Cassius. Action: Cassius lowers his hand and looks down at the camera, jaw set, lowered eyelids. Captain Cassius (very deep, gravelly, solemn male voice, slow and formal) says, <d>[Chinese] 凡人。跪下。</d>;
+Every line is spoken once, in Mandarin Chinese, at a natural unhurried pace with the lips in sync, and completed in full; the last words heard are “凡人。跪下。”; after that nobody speaks. Mood: brutal, effortless. End state: Cassius standing alone, the loader on its back in the snow behind him at frame left. Hold the last frame.
+
+overall_soundscape:
+screaming hydraulics, tearing steel, a heavy skid across ice, wind; production sound and synchronised effects only, dry and unscored: strictly no background music, no score, no choir singing, no synth pad, no strings, no piano, no drums. Sound effects never cover the dialogue.
+
+non_diegetic_music:
+N/A (none: unscored production sound only)
