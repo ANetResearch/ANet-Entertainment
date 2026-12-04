@@ -36,7 +36,27 @@ export type Work = {
 
 export const kindLabel: Record<Kind, string> = { film: "短片", series: "剧集", special: "番外" }
 
+const xinghuo: Work = {
+  id: "xinghuo", kind: "series", title: "星火燎银河", en: "A Spark Across the Galaxy", year: 2026,
+  tagline: "小同志，银河见。",
+  synopsis: [
+    "流浪中的地球一头撞进第 41 个千年的银河。阿斯塔特要对它执行灭绝令，一个修网的工程师用一份“谁也不用听谁的”握手协议，把铁人、机械神教、兽人和星灵一个个接进同一张网。",
+    "六十集男频爽剧，每集三分半。《流浪地球》《战锤 40K》《星际争霸》同人，人物与情节原创。完整的六十集提纲和已拍各集的分镜台词本在剧本页。",
+  ],
+  seconds: g.xinghuo.seconds, shots: g.xinghuo.shots, aspect: "16:9",
+  poster: "media/xinghuo/poster.jpg",
+  episodes: g.xinghuo.episodes,
+  srcNote: "页内播放的是 1280 宽的网络版；原画质文件在发布页。",
+  facts: [["已出片", `${g.xinghuo.episodes.length} / 60 集`], ["镜头", `${g.xinghuo.shots}`], ["风格", "科幻战争"], ["字幕", "中文"]],
+  links: [
+    { label: "六十集剧本", url: `${import.meta.env.BASE_URL}script/xinghuo/` },
+    { label: "发布页", url: `${REL}/tag/xinghuo-v1` },
+    { label: "原始片段", url: `${REPO}/tree/main/episodes/xh01` },
+  ],
+}
+
 export const works: Work[] = [
+  ...(g.xinghuo.episodes.length ? [xinghuo] : []),
   {
     id: "weixi", kind: "film", title: "未熄", en: "Unextinguished", year: 2026,
     tagline: "没有谁是光，我们只是不肯熄。",
@@ -99,7 +119,7 @@ export const works: Work[] = [
   },
 ]
 
-export const featured = works[0]
+export const featured = works.find((w) => w.id === "weixi")!
 export const work = (id: string) => works.find((w) => w.id === id)
 export const releaseFile = (tag: string, file: string) => `${REL}/download/${tag}/${file}`
 export const releasePage = (tag: string) => `${REL}/tag/${tag}`

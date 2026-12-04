@@ -7,6 +7,7 @@ import { works } from "@/data/catalog"
 import { Router, useLink, useRoute } from "@/lib/router"
 import { Home } from "@/pages/home"
 import { Lab } from "@/pages/lab"
+import { Script } from "@/pages/script"
 import { Watch } from "@/pages/watch"
 
 function NotFound() {
@@ -23,7 +24,7 @@ function NotFound() {
 function Routes() {
   const { path } = useRoute()
   const watch = path.match(/^\/watch\/([\w-]+)$/)
-  const page = path === "/" ? <Home /> : watch && works.some((w) => w.id === watch[1]) ? <Watch id={watch[1]} /> : path === "/lab/zm-u24" || path === "/lab" ? <Lab /> : <NotFound />
+  const page = path === "/" ? <Home /> : watch && works.some((w) => w.id === watch[1]) ? <Watch id={watch[1]} /> : path === "/lab/zm-u24" || path === "/lab" ? <Lab /> : path === "/script/xinghuo" || path === "/script" ? <Script /> : <NotFound />
   return <main key={path} className="route-enter">{page}</main>
 }
 

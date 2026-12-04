@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Prepare the site's posters, subtitle tracks, comparison clips and catalogue facts.
-Run from the production workspace (the directory that holds release/, episodes/, series/, compare/ and the repo checkout):
+Run from the production workspace (the directory that holds release/, episodes/, series/, lab/ and the repo checkout):
     python repo/site/scripts/build_media.py
 Writes repo/site/public/media/** and repo/site/src/data/generated.json. Needs Pillow and imageio-ffmpeg."""
 import io, json, os, re, shutil, subprocess, sys
@@ -86,6 +86,37 @@ for sid, r in m.items():
                 "u24": {**r["zm_u24"], "gen_seconds": st["gen_seconds"], "cost": st["cost"], "task_id": st["task_id"]}})
 img(frame(f"{W}/lab/zm_u24/ep14_s05.mp4", 5), f"{PUB}/lab/zm_u24/poster.jpg", 960, 82, crop=16 / 9)
 out["lab_zm_u24"] = lab
+
+# ── serial 星火燎银河: script page data, storyboard thumbnails, finished episodes ──
+xo = json.load(open(f"{W}/series/xinghuo/outline.json"))
+WHO = {"amu": "阿牧", "xiaoman": "小满", "xiaoman_radio": "小满（电台）", "xing": "邢总督", "moss": "MOSS", "moss_radio": "MOSS（电台）", "cassius": "卡修斯",
+       "cassius_vox": "卡修斯（通话）", "vela": "薇拉", "hex": "赫克斯", "armor": "动力甲机魂", "zero": "零号", "apoth": "药剂师", "trooper": "战士", "ship": "战舰机魂",
+       "emperor": "帝皇", "custodian": "禁军"}
+xo["shot"] = {}; xeps = []
+for n in range(1, 61):
+    f = f"{W}/series/xinghuo/ep{n:02d}.json"
+    if not os.path.exists(f): continue
+    d = json.load(open(f)); shots = []
+    for s in d["shots"]:
+        sb = f"{W}/episodes/xh{n:02d}/storyboard/{s['id']}.png"
+        if os.path.exists(sb): img(sb, f"{PUB}/xinghuo/sb/ep{n:02d}_{s['id']}.jpg", 320, 70, crop=16 / 9)
+        shots.append({"id": s["id"], "dur": s["dur"], "poster": f"media/xinghuo/sb/ep{n:02d}_{s['id']}.jpg",
+                      "lines": [[WHO[w], l] for b in s["beats"] for w, l in b.get("say", [])]})
+    xo["shot"][str(n)] = {"seconds": sum(s["dur"] for s in d["shots"]), "shots": shots}
+    v = f"{W}/release/xinghuo/xh{n:02d}.mp4"; web = f"{W}/web_media/xinghuo/xh{n:02d}-web.mp4"
+    if os.path.exists(v) and os.path.exists(web):
+        shutil.copy(web, f"{PUB}/xinghuo/ep{n:02d}.mp4")
+        img(f"{W}/episodes/xh{n:02d}/storyboard/{d.get('poster', 's09')}.png", f"{PUB}/xinghuo/ep{n:02d}.jpg", 640, 76, crop=16 / 9)
+        srt = f"{W}/release/xinghuo/xh{n:02d}.srt"
+        if os.path.exists(srt): vtt(srt, f"{PUB}/xinghuo/ep{n:02d}.zh.vtt")
+        act = next(a for a in xo["acts"] if a["range"][0] <= n <= a["range"][1])
+        xeps.append({"n": n, "title": d["title"], "concept": f"第{'一二三四五'[act['no'] - 1]}幕 {act['title']}", "logline": d["logline"], "seconds": dur(v), "shots": len(d["shots"]),
+                     "size_mb": round(os.path.getsize(v) / 1e6), "src": f"media/xinghuo/ep{n:02d}.mp4", "poster": f"media/xinghuo/ep{n:02d}.jpg",
+                     "subtitles": f"media/xinghuo/ep{n:02d}.zh.vtt" if os.path.exists(srt) else None})
+img(f"{W}/episodes/xh01/storyboard/s09.png", f"{PUB}/xinghuo/hero.jpg", 1920, 78, crop=16 / 9)
+img(f"{W}/episodes/xh01/storyboard/s09.png", f"{PUB}/xinghuo/poster.jpg", 960, 80, crop=16 / 9)
+json.dump(xo, open(f"{SITE}/src/data/xinghuo.json", "w"), ensure_ascii=False, indent=1)
+out["xinghuo"] = {"episodes": xeps, "seconds": sum(e["seconds"] for e in xeps), "shots": sum(e["shots"] for e in xeps)}
 os.makedirs(f"{SITE}/src/data", exist_ok=True)
 json.dump(out, open(f"{SITE}/src/data/generated.json", "w"), ensure_ascii=False, indent=1)
 print("media", round(sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(PUB) for f in fs) / 1e6), "MB;", "series", out["series"]["seconds"], "s; film", out["weixi"])

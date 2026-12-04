@@ -198,5 +198,93 @@
   "en_name": "the AutoDL logo",
   "role": "in-world logo reference",
   "en": "A blue three-bladed triangular swirl icon. Reproduce it exactly as an enamel badge on compute hardware."
+ },
+ "xh_cassius": {
+  "kind": "character",
+  "file": "refs/characters/xh_cassius.png",
+  "zh": "卡修斯连长：两米四的阿斯塔特，炭黑色动力甲镶余烬橙边，左肩火焰环徽，光头，额上三枚金属钉，鼻梁一道旧疤",
+  "en_name": "Captain Cassius (towering armoured super-soldier captain, helmet off)",
+  "role": "the space-knight captain",
+  "en": "Full-body three-quarter view of a towering 2.4-metre genetically enhanced super-soldier knight standing on a frozen plain at night, wearing massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, huge rounded shoulder plates, the left shoulder plate bearing a simple emblem of a small orange flame inside a ring, a broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips, a bulky power pack on the back with two round exhaust vents. His helmet is off and clipped at his hip: a shaved head, a broad weathered heavy-boned face about fifty years old, three small metal studs above his right eyebrow, a pale scar across the bridge of his nose, cold grey eyes, stern. A long chain-toothed sword hangs at his left hip."
+ },
+ "xh_marine": {
+  "kind": "character",
+  "file": "refs/characters/xh_marine.png",
+  "zh": "余烬之子战士：同款炭黑橙边动力甲，戴尖喙头盔，红色目镜",
+  "en_name": "an Ember Sons warrior (helmeted armoured super-soldier)",
+  "role": "a helmeted armoured warrior of the captain's squad",
+  "en": "Full-body three-quarter view of a towering 2.4-metre armoured super-soldier standing on a frozen plain at night, wearing massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, huge rounded shoulder plates, the left shoulder plate bearing a simple emblem of a small orange flame inside a ring, a broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips, a bulky power pack on the back with two round exhaust vents, and a sealed helmet with a blunt snout-like breathing grille and two glowing red eye lenses. His armoured fists hang at his sides; a long sheathed blade is fixed to his thigh plate."
+ },
+ "xh_vela": {
+  "kind": "character",
+  "file": "refs/characters/xh_vela.png",
+  "zh": "审判官薇拉：四十岁上下的女性，苍白，银白色紧辫，黑色高领长皮大衣红衬里，钢胸甲，宽檐黑帽，胸前一枚红色柱形徽章",
+  "en_name": "Inquisitor Vela (pale woman in a black greatcoat and wide-brimmed hat)",
+  "role": "the inquisitor, the antagonist",
+  "en": "Waist-up portrait of a woman about forty with a pale, sharp-boned face, thin lips, ice-blue eyes with a level merciless stare, silver-white hair in a tight braid. She wears a long black leather greatcoat with a high stiff collar and crimson lining over a polished steel breastplate, black gloves, a wide-brimmed black hat, and on her chest a palm-sized red enamel badge shaped like a tall pillar with three short crossbars. An ornate heavy pistol is holstered at her hip. Behind her, softly out of focus, the candle-lit vaulted interior of a gothic warship."
+ },
+ "xh_hex": {
+  "kind": "character",
+  "file": "refs/characters/xh_hex.png",
+  "zh": "赫克斯贤者：高瘦的机械神教贤者，锈红色连帽长袍镶齿轮纹边，黄铜呼吸面罩，一簇绿色镜头眼，背后四条金属机械臂，手持齿轮斧杖",
+  "en_name": "Magos Hex (red-robed machine-priest with green lenses and metal tentacle arms)",
+  "role": "the machine-priest",
+  "en": "Full-body view of a tall thin machine-priest in a heavy rust-red hooded robe whose hem is trimmed with a black-and-white cog-tooth pattern. Under the hood there is no human face: a brass respirator mask and a cluster of five small glowing green lenses. Four thin articulated metal tentacle-arms tipped with tools rise from his back, cables run under the robe, one hand is a brass mechanical claw holding a tall staff topped with a half-cogwheel axe blade. He stands among brass consoles and candles inside a gothic warship."
+ },
+ "xh_zero": {
+  "kind": "character",
+  "file": "refs/characters/xh_zero.png",
+  "zh": "铁人零号：十二米高的远古人形机器，枪灰与象牙白的无缝流线外壳，没有脸，头部只有一道横向的白色光带，肩上结着冰霜",
+  "en_name": "Zero, an Iron Man (twelve-metre ancient humanoid machine with a band of white light for eyes)",
+  "role": "the ancient machine giant",
+  "en": "A colossal ancient humanoid machine twelve metres tall standing on a frozen plain at night, seen full-body from a low angle with one tiny human in an orange work suit at its foot for scale. Its design is sleek, seamless and minimal, nothing gothic: smooth gunmetal-grey and ivory-white plating with fine panel lines, long limbs, broad shoulders, a smooth faceless head with a single horizontal band of pale white light where eyes would be. Old ice and frost crust its shoulders and joints, dust streaks, a few ancient scorch marks. Calm, still, immensely heavy."
+ },
+ "xh_ship": {
+  "kind": "location",
+  "file": "refs/locations/xh_ship.png",
+  "zh": "帝国战舰“余烬誓约号”：八公里长的哥特式战舰，犁刀状舰首，尖塔与飞扶壁，悬在冰封地球的夜半球上空",
+  "en_name": "the Imperial battleship (eight-kilometre gothic cathedral warship)",
+  "role": "location reference",
+  "en": "Exterior in space: an eight-kilometre-long gothic cathedral warship of dark iron, with an armoured plough-blade prow, rows of spires, flying buttresses and gun batteries along its flanks, thousands of tiny amber window lights, huge engine bells glowing at the stern. It hangs in black space above the night side of a frozen white Earth whose surface is dotted with dozens of blue-white plasma plumes from planetary engines."
+ },
+ "xh_bridge": {
+  "kind": "location",
+  "file": "refs/locations/xh_bridge.png",
+  "zh": "战舰舰桥：教堂般的拱顶大厅，巨大的尖拱舷窗外是冰封的地球，黄铜控制台，成簇的蜡烛，高处的指挥讲坛",
+  "en_name": "the battleship's cathedral bridge",
+  "role": "location reference",
+  "en": "Interior of a vast gothic cathedral-like command bridge of a warship: ribbed vaulted ceiling of dark iron, a towering pointed-arch viewport showing a frozen white planet dotted with blue-white engine plumes, tiers of brass consoles with round green cathode screens showing only abstract waveforms, clusters of dripping candles, hanging censers with smoke, a raised command pulpit with an iron railing at the centre. Empty of people."
+ },
+ "xh_shrine": {
+  "kind": "location",
+  "file": "refs/locations/xh_shrine.png",
+  "zh": "战舰反应堆圣坛：巨大的反应堆炉门如同祭坛，黄铜管道，红色经幡，地上成排的蜡烛，一座带插孔的黄铜控制台",
+  "en_name": "the reactor shrine deep in the battleship",
+  "role": "location reference",
+  "en": "Interior of a reactor shrine deep inside a gothic warship: a colossal circular reactor door glowing orange through its seams like an altar, walls of brass pipes and cog wheels, long red cloth banners without writing, rows of candles on the iron floor, one brass console with sockets and a round green screen showing an abstract waveform. Hot, smoky, reverent. Empty of people."
+ },
+ "xh_vault": {
+  "kind": "location",
+  "file": "refs/locations/xh_vault.png",
+  "zh": "发动机地基下的铁人库：望不到头的地下冰窟，成排十二米高的铁人立在黑暗里，身上落满冰霜和灰",
+  "en_name": "the vault of sleeping Iron Men under the engine foundations",
+  "role": "location reference",
+  "en": "A cavern of ice and ancient concrete deep under the foundations of a planetary engine, so long that it fades into darkness: two rows of twelve-metre humanoid machines of smooth gunmetal-grey and ivory plating stand motionless shoulder to shoulder, faceless heads bowed, covered in frost and grey dust, lit only by a faint cold light from a shaft far above. Empty of people."
+ },
+ "xh_control": {
+  "kind": "location",
+  "file": "refs/locations/xh_control.png",
+  "zh": "联合政府地下指挥大厅：阶梯式控制台，整面墙的轨道态势屏，混凝土立柱，墙里嵌着一枚红色镜头的 MOSS 终端",
+  "en_name": "the underground command hall of the United Earth Government",
+  "role": "location reference",
+  "en": "Interior of a large underground command hall cut into rock and concrete: tiers of worn steel consoles with small screens showing only abstract orbital diagrams and waveforms, one whole wall a huge display of a white planet and curved trajectories without any text, thick concrete pillars, cable trays, cold fluorescent light with red alert lamps turning, and set into the side wall a black glass terminal with a single round lens glowing deep red. Empty of people."
+ },
+ "xh_surface": {
+  "kind": "location",
+  "file": "refs/locations/xh_surface.png",
+  "zh": "发动机脚下的冰原战场：山一样的行星发动机喷着蓝白色光柱，冰面上砸着几枚冒烟的黑色空降舱，远处是地下城的闸门",
+  "en_name": "the ice plain at the foot of the planetary engine",
+  "role": "location reference",
+  "en": "Wide exterior at night on a frozen plain at the foot of a mountain-sized planetary engine that fires a blue-white plasma column into a black sky: three tall black teardrop-shaped drop capsules with open petal doors have smashed into the ice and stand smoking in shallow craters, steel pylons and floodlight masts, the heavy steel gate of an underground city in the middle distance, blowing snow. Empty of people."
  }
 }

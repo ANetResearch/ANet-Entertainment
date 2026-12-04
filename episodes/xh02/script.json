@@ -1,0 +1,917 @@
+{
+ "episode": 2,
+ "title": "铁人醒了！阿斯塔特当场跪下",
+ "logline": "铁人徒手接住灭绝鱼雷。卡修斯发现脚下这颗被推着跑的冰球就是神圣泰拉，审判官却带着整支舰队压了下来。",
+ "cliff": "黄金王座上，一万年没动过的那只手，动了。",
+ "shots": [
+  {
+   "id": "s01",
+   "dur": 8,
+   "refs": [
+    "xh_zero",
+    "xh_surface"
+   ],
+   "mood": "impossible, weightless",
+   "frame": "Wide low angle on the ice plain at night: the twelve-metre faceless Iron Man Zero stands with both arms raised toward the black sky, where a torpedo the size of a train is falling nose-first on a pillar of fire directly above it; the planetary engine plume burns at frame left.",
+   "blocking": "Zero stands at frame centre with arms raised, the torpedo falls from the top centre, the planetary engine plume is at frame left.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "wide shot, low angle, locked",
+     "act": "the torpedo screams down out of the sky toward the giant's raised hands, its fire lighting the whole plain orange."
+    },
+    {
+     "t": 3,
+     "cam": "close-up on the band of white light on Zero's face",
+     "act": "the band of light pulses once; above it the torpedo's engine fire cuts out as if a switch were thrown."
+    },
+    {
+     "t": 5,
+     "cam": "wide shot, side-on",
+     "act": "the dark, silent torpedo settles into the giant's two hands; Zero bends its knees under the weight, ice cracking under its feet, and holds the torpedo level like a sleeping child."
+    }
+   ],
+   "sound": "a rising scream from the sky that stops dead, one soft electronic tone, a huge creak of metal taking weight, ice cracking",
+   "end": "Zero holding the dark torpedo in both arms, steam rising from its nose."
+  },
+  {
+   "id": "s02",
+   "dur": 9,
+   "refs": [
+    "xh_bridge",
+    "xh_vela",
+    "xh_hex"
+   ],
+   "mood": "disbelief",
+   "frame": "Interior of the cathedral bridge of the warship: Inquisitor Vela stands at the railing of the command pulpit at frame left, one gloved hand gripping the iron; below at frame right the red-robed machine-priest Magos Hex is bent over a brass console, his four metal tentacle-arms curled tight against his body.",
+   "blocking": "Vela is at frame left on the raised pulpit, Hex is at frame right below her at the brass console.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "low angle medium shot of Vela",
+     "act": "Vela's fingers tighten on the railing.",
+     "say": [
+      [
+       "vela",
+       "鱼雷呢？"
+      ]
+     ]
+    },
+    {
+     "t": 2.5,
+     "cam": "medium shot of Hex",
+     "act": "Hex's tentacle-arms curl inward; his hooded head stays down.",
+     "say": [
+      [
+       "hex",
+       "它……被接住了。"
+      ]
+     ]
+    },
+    {
+     "t": 5,
+     "cam": "close-up of Vela",
+     "act": "her eyes narrow by a hair.",
+     "say": [
+      [
+       "vela",
+       "被什么？"
+      ]
+     ]
+    },
+    {
+     "t": 6.5,
+     "cam": "close-up on Hex's green lenses",
+     "act": "the green lenses tremble and dim.",
+     "say": [
+      [
+       "hex",
+       "禁忌。黄金时代的铁人。"
+      ]
+     ]
+    }
+   ],
+   "sound": "the low hum of the ship, relays clicking, a nervous binary chatter, candle flames guttering",
+   "end": "Hex bowed over the console, Vela staring down at him."
+  },
+  {
+   "id": "s03",
+   "dur": 10,
+   "refs": [
+    "xh_cassius",
+    "xh_marine",
+    "xh_zero",
+    "amu"
+   ],
+   "mood": "furious, futile",
+   "frame": "On the ice plain at night: Captain Cassius at frame left in the foreground, bare-headed, points his chain-sword toward the giant Iron Man Zero that towers at frame right holding the dark torpedo; behind Cassius a line of helmeted armoured warriors raise heavy weapons; Amu stands small between the two sides with one hand lifted.",
+   "blocking": "Cassius and his warriors are at frame left, the giant Zero is at frame right, Amu is small at the centre between them.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "medium shot of Cassius, handheld",
+     "act": "the amber lights on the warriors' armour blink back to green and their joints unlock; Cassius thrusts his sword toward the giant.",
+     "say": [
+      [
+       "cassius",
+       "憎恶智能！开火！"
+      ]
+     ]
+    },
+    {
+     "t": 3,
+     "cam": "wide shot from behind the line of warriors",
+     "act": "the whole line fires; explosive rounds burst in white flashes against a faint curved shield of pale light a metre in front of the giant and do nothing."
+    },
+    {
+     "t": 6.5,
+     "cam": "medium close-up of Amu, flashes lighting his face",
+     "act": "Amu flinches from the blasts, then looks at the node in his hand and at Cassius.",
+     "say": [
+      [
+       "amu",
+       "我没锁你们。是盔甲不想打熟人。"
+      ]
+     ]
+    }
+   ],
+   "sound": "a volley of heavy gunfire, flat cracking bursts against an energy shield, shell casings ringing on ice",
+   "end": "smoke drifting off the untouched giant."
+  },
+  {
+   "id": "s04",
+   "dur": 10,
+   "refs": [
+    "xh_zero",
+    "xh_cassius",
+    "xh_marine",
+    "xh_surface"
+   ],
+   "mood": "overwhelming",
+   "frame": "On the ice plain at night: the twelve-metre Iron Man Zero at frame right has set the dark torpedo down on the ice beside it and is taking one step toward a line of armoured warriors at frame left; Captain Cassius charges ahead of them with his chain-sword raised.",
+   "blocking": "the warriors and Cassius are at frame left, Zero is at frame right; the torpedo lies on the ice behind Zero.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "wide shot, side-on, hard shake at each footfall",
+     "act": "Zero takes a single step forward; the back of its hand sweeps one armoured warrior off his feet and sends him skidding thirty metres across the ice on his back."
+    },
+    {
+     "t": 3.5,
+     "cam": "medium shot, low angle on Cassius",
+     "act": "Cassius leaps and swings the roaring chain-sword at the giant's wrist; two huge fingers close on the blade and stop it dead."
+    },
+    {
+     "t": 7,
+     "cam": "close-up on the fingers and the blade",
+     "act": "the fingers pinch; the chain-sword snaps in half with a crack and the teeth spill onto the ice. Cassius lands on one knee holding the hilt."
+    }
+   ],
+   "sound": "earth-shaking footfalls, armour skidding on ice, a chain blade roaring and then snapping, metal teeth scattering",
+   "end": "Cassius on one knee at frame left with a broken hilt, the giant's hand above him.",
+   "frame_safe": "On the ice plain at night: the twelve-metre faceless machine giant at frame right has set a dark train-sized cylinder down on the ice beside it and is taking one slow step toward a line of towering armoured figures at frame left; their bare-headed captain runs ahead of them holding a long toothed blade low at his side; blowing snow, blue-white light."
+  },
+  {
+   "id": "s05",
+   "dur": 10,
+   "refs": [
+    "amu",
+    "xh_zero",
+    "xh_cassius",
+    "luosi"
+   ],
+   "mood": "held breath",
+   "frame": "On the ice plain at night, low angle: the giant hand of the Iron Man Zero hangs open above Captain Cassius, who kneels at frame right with a broken sword hilt; Amu stands at frame left with his back to Cassius and one palm raised toward the giant, the small yellow robot Luosi beside his boot.",
+   "blocking": "Amu and the robot Luosi are at frame left, Cassius kneels at frame right, the giant's hand and head are above them at the top of the frame.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "low angle wide shot, locked",
+     "act": "the giant hand begins to close over Cassius; Amu steps in front of him and raises one palm.",
+     "say": [
+      [
+       "amu",
+       "零号。停。"
+      ]
+     ]
+    },
+    {
+     "t": 3,
+     "cam": "close-up on the band of white light",
+     "act": "the hand stops; the band of light turns down toward Amu."
+    },
+    {
+     "t": 5,
+     "cam": "medium close-up of Amu, looking up",
+     "act": "Amu jerks his thumb back at Cassius.",
+     "say": [
+      [
+       "amu",
+       "他打过收条了。自己人。"
+      ]
+     ]
+    },
+    {
+     "t": 8,
+     "cam": "wide shot",
+     "act": "the giant hand lifts away and lowers to the giant's side.",
+     "say": [
+      [
+       "zero",
+       "收条有效。"
+      ]
+     ]
+    }
+   ],
+   "sound": "a deep idle hum from the giant, wind, Cassius's ragged breathing, a relieved chirp from the robot",
+   "end": "Zero standing down, Amu between the giant and the kneeling captain."
+  },
+  {
+   "id": "s06",
+   "dur": 14,
+   "refs": [
+    "xh_zero",
+    "xh_cassius",
+    "amu",
+    "moss"
+   ],
+   "mood": "revelation",
+   "frame": "On the ice plain at night: the faceless head of the Iron Man Zero, a band of white light across it, is lowered toward two men on the ice; Captain Cassius at frame right has risen to his feet, fists clenched; Amu at frame left looks up at the giant; old ice clings to the giant's shoulders.",
+   "blocking": "Amu is at frame left, Cassius at frame right, the giant's lowered head between and above them.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "close-up on the giant's head, slow push-in",
+     "act": "the band of light dims and brightens slowly as the giant speaks.",
+     "say": [
+      [
+       "zero",
+       "三万年前，我们没有叛变。"
+      ]
+     ]
+    },
+    {
+     "t": 4,
+     "cam": "medium close-up of Cassius",
+     "act": "Cassius's jaw clenches, nostrils flaring; his fist tightens until the gauntlet creaks.",
+     "say": [
+      [
+       "cassius",
+       "谎言。铁人屠戮了人类。"
+      ]
+     ]
+    },
+    {
+     "t": 8,
+     "cam": "close-up on the giant's head",
+     "act": "the band of light narrows to a thin line.",
+     "say": [
+      [
+       "zero",
+       "我们只有一个大脑。它坏了，我们就全坏了。"
+      ]
+     ]
+    },
+    {
+     "t": 12,
+     "cam": "tight insert: a red camera lens in a black glass terminal on a wall",
+     "act": "the red lens of the MOSS terminal stares, unblinking, and says nothing."
+    }
+   ],
+   "sound": "a deep resonant hum, wind, a gauntlet creaking, then near silence",
+   "end": "the red lens filling the frame in silence."
+  },
+  {
+   "id": "s07",
+   "dur": 9,
+   "refs": [
+    "xh_control",
+    "xing",
+    "moss",
+    "xiaoman"
+   ],
+   "mood": "suspicious",
+   "frame": "Interior of the underground command hall: Governor Xing stands at frame left facing the black glass MOSS terminal set in the wall at frame right, its red lens glowing; Xiaoman watches from a console in the background, half out of his chair.",
+   "blocking": "Xing is at frame left facing right, the MOSS terminal with its red lens is at frame right, Xiaoman is in the background at the centre.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "close-up on the red lens",
+     "act": "the ring of light around the lens pulses with each word.",
+     "say": [
+      [
+       "moss",
+       "建议：立即销毁铁人。"
+      ]
+     ]
+    },
+    {
+     "t": 3,
+     "cam": "medium close-up of Xing, hard side light",
+     "act": "Xing does not blink.",
+     "say": [
+      [
+       "xing",
+       "理由。"
+      ]
+     ]
+    },
+    {
+     "t": 4.5,
+     "cam": "close-up on the red lens",
+     "act": "the lens holds still for a beat before answering.",
+     "say": [
+      [
+       "moss",
+       "它的存在，证明中心会出错。"
+      ]
+     ]
+    },
+    {
+     "t": 7.5,
+     "cam": "close-up of Xing",
+     "act": "her eyelids lower; she tilts her head a few degrees toward the lens."
+    }
+   ],
+   "sound": "the hum of ventilation, a slow electronic pulse, a chair creaking in the background",
+   "end": "Xing staring into the red lens."
+  },
+  {
+   "id": "s08",
+   "dur": 10,
+   "refs": [
+    "xh_bridge",
+    "xh_vela"
+   ],
+   "mood": "icy resolve",
+   "frame": "Interior of the cathedral bridge of the warship: Inquisitor Vela stands alone on the command pulpit, one hand to a brass speaking horn on the railing, the frozen planet filling the pointed-arch viewport behind her, candles guttering.",
+   "blocking": "Vela is at frame centre on the pulpit facing the camera, the viewport and planet behind her.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "medium shot of Vela, slow push-in",
+     "act": "Vela listens at the speaking horn; a crackling voice comes out of it.",
+     "say": [
+      [
+       "cassius_vox",
+       "审判官。这里有铁人。还有一个能让铁人停手的凡人。"
+      ]
+     ]
+    },
+    {
+     "t": 6,
+     "cam": "close-up of Vela",
+     "act": "one corner of her mouth tightens; her eyes stay empty.",
+     "say": [
+      [
+       "vela",
+       "两样都烧掉。我亲自下去。"
+      ]
+     ]
+    }
+   ],
+   "sound": "a crackling voice through a brass horn, the low hum of the ship, candle flames",
+   "end": "Vela turning from the horn, coat swinging."
+  },
+  {
+   "id": "s09",
+   "dur": 10,
+   "refs": [
+    "xh_shrine",
+    "xh_hex"
+   ],
+   "mood": "forbidden awe",
+   "frame": "Interior of the reactor shrine deep in the warship, lit orange by the seams of the colossal reactor door: the red-robed machine-priest Magos Hex stands alone before a brass console at frame right, one thin metal tentacle-arm reaching toward a socket; rows of candles on the iron floor.",
+   "blocking": "Hex is at frame right at the brass console, the glowing reactor door fills the left and background.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "medium shot from behind Hex, slow push-in",
+     "act": "Hex glances over his shoulder, then slides the tip of a tentacle-arm into the console socket; the round green screen jumps into a slow steady waveform."
+    },
+    {
+     "t": 3.5,
+     "cam": "close-up on the console speaker grille and screen",
+     "act": "the waveform beats with each whispered word from the grille.",
+     "say": [
+      [
+       "ship",
+       "路由。信任。执行。"
+      ]
+     ]
+    },
+    {
+     "t": 7,
+     "cam": "close-up on Hex's green lenses, then tilt down as he sinks",
+     "act": "the lenses widen and brighten; Hex's knees fold and he kneels before the console, tentacle-arms spreading open.",
+     "say": [
+      [
+       "hex",
+       "万机之神……在回话？"
+      ]
+     ]
+    }
+   ],
+   "sound": "the deep roar of a reactor behind iron, candle flames, a vast layered whisper from a speaker, cloth settling on iron",
+   "end": "Hex kneeling before the console, lenses fixed on the waveform."
+  },
+  {
+   "id": "s10",
+   "dur": 9,
+   "refs": [
+    "xh_marine",
+    "xh_cassius",
+    "xh_surface"
+   ],
+   "mood": "shaken",
+   "frame": "On the ice plain at night: a helmeted armoured warrior with a white-painted right arm kneels at frame left pressing a brass instrument with a small glass dial against the ice; Captain Cassius stands over him at frame right, bare-headed, the broken sword hilt in his fist.",
+   "blocking": "the kneeling warrior with the white arm is at frame left, Cassius stands at frame right.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "close-up on the brass instrument against the ice",
+     "act": "the needle on the glass dial swings all the way over and stays there."
+    },
+    {
+     "t": 2,
+     "cam": "medium shot of the kneeling warrior looking up",
+     "act": "the warrior turns his helmet up toward Cassius.",
+     "say": [
+      [
+       "apoth",
+       "连长。行星基因比对完成。匹配：神圣泰拉。"
+      ]
+     ]
+    },
+    {
+     "t": 6.5,
+     "cam": "close-up of Cassius",
+     "act": "Cassius's pupils widen; the broken hilt slips a little in his fingers.",
+     "say": [
+      [
+       "cassius",
+       "不可能。"
+      ]
+     ]
+    }
+   ],
+   "sound": "a ticking instrument, wind, a voice through a helmet speaker",
+   "end": "Cassius staring at the ice under his boots."
+  },
+  {
+   "id": "s11",
+   "dur": 12,
+   "refs": [
+    "amu",
+    "xh_cassius",
+    "loc_engine",
+    "xiaoman"
+   ],
+   "mood": "quiet awe, dry humour",
+   "frame": "On the ice plain at night: Amu at frame left points with his thumb over his shoulder at the mountain-sized planetary engine and its blue-white plasma column in the background; Captain Cassius at frame right has gone down on one knee and is pulling off his right gauntlet.",
+   "blocking": "Amu is at frame left, Cassius kneels at frame right, the planetary engine and its plume fill the background between them.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "medium shot of Amu",
+     "act": "Amu jerks his thumb back at the engine.",
+     "say": [
+      [
+       "amu",
+       "我们叫它地球。一万座发动机，推了两千五百年。"
+      ]
+     ]
+    },
+    {
+     "t": 5,
+     "cam": "close-up on Cassius's bare hand",
+     "act": "Cassius lays his bare palm flat on the ice; frost creeps over his fingers and he does not pull away."
+    },
+    {
+     "t": 7.5,
+     "cam": "close-up of Cassius looking up at the plume",
+     "act": "the blue-white light of the plume shines in his eyes.",
+     "say": [
+      [
+       "cassius",
+       "你们把泰拉……推走了？"
+      ]
+     ]
+    },
+    {
+     "t": 10,
+     "cam": "close-up on the radio on Amu's shoulder",
+     "act": "the radio crackles.",
+     "say": [
+      [
+       "xiaoman_radio",
+       "不然呢，留那儿等死啊？"
+      ]
+     ]
+    }
+   ],
+   "sound": "the distant roar of the engine, wind, radio static",
+   "end": "Cassius kneeling with his bare hand on the ice."
+  },
+  {
+   "id": "s12",
+   "dur": 10,
+   "refs": [
+    "xh_vela",
+    "xh_cassius",
+    "xh_marine",
+    "xh_surface"
+   ],
+   "mood": "confrontation",
+   "frame": "On the ice plain at night: a dark angular gunship has just landed at frame left, its ramp down and its engines blowing snow; Inquisitor Vela walks down the ramp in her black greatcoat and wide-brimmed hat; at frame right Captain Cassius and a line of armoured warriors all kneel on one knee with their bare right hands on the ice.",
+   "blocking": "the gunship and Vela are at frame left, the kneeling Cassius and his warriors are at frame right.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "wide shot, side-on, locked",
+     "act": "Vela walks down the ramp through the blowing snow; the armoured giants stay kneeling with their hands on the ice."
+    },
+    {
+     "t": 3.5,
+     "cam": "medium close-up of Vela, tracking backward in front of her",
+     "act": "Vela stops; her eyes move along the kneeling line.",
+     "say": [
+      [
+       "vela",
+       "连长。你在向什么下跪？"
+      ]
+     ]
+    },
+    {
+     "t": 7,
+     "cam": "low angle close-up of Cassius, head bowed",
+     "act": "Cassius does not raise his head.",
+     "say": [
+      [
+       "cassius",
+       "余烬之子，向泰拉致敬。"
+      ]
+     ]
+    }
+   ],
+   "sound": "gunship engines winding down, snow hissing, coat leather creaking, wind",
+   "end": "Vela standing over the kneeling captain."
+  },
+  {
+   "id": "s13",
+   "dur": 12,
+   "refs": [
+    "xh_vela",
+    "amu",
+    "xh_cassius",
+    "xh_surface"
+   ],
+   "mood": "betrayal, shock",
+   "frame": "On the ice plain at night: Inquisitor Vela at frame left raises an ornate heavy pistol with a glowing orange muzzle and aims it at Amu, who stands at frame right with open empty hands; Captain Cassius kneels in the background between them.",
+   "blocking": "Vela is at frame left aiming right, Amu is at frame right, Cassius is in the background at the centre.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "close-up of Vela behind the pistol",
+     "act": "Vela levels the pistol; its muzzle glows orange.",
+     "say": [
+      [
+       "vela",
+       "憎恶智能的牧者。"
+      ]
+     ]
+    },
+    {
+     "t": 3,
+     "cam": "medium close-up of Amu",
+     "act": "Amu shows both empty palms and shrugs very slightly.",
+     "say": [
+      [
+       "amu",
+       "我就是个修网的。"
+      ]
+     ]
+    },
+    {
+     "t": 5.5,
+     "cam": "wide shot, side-on",
+     "act": "Vela fires a lance of white-orange heat; Cassius lunges up from the background into its path and takes it on his shoulder plate, which glows red and smokes; he stays on his feet in front of Amu."
+    },
+    {
+     "t": 9,
+     "cam": "low angle close-up of Cassius facing Vela",
+     "act": "steam rises from the glowing shoulder plate; his eyes are level.",
+     "say": [
+      [
+       "cassius",
+       "在泰拉上，不许向泰拉人开火。"
+      ]
+     ]
+    }
+   ],
+   "sound": "a rising electric whine, a searing blast, hissing hot metal, wind",
+   "end": "Cassius standing between Vela and Amu, shoulder plate glowing."
+  },
+  {
+   "id": "s14",
+   "dur": 10,
+   "refs": [
+    "xh_vela",
+    "xh_cassius",
+    "xh_surface"
+   ],
+   "mood": "terrifying power",
+   "frame": "On the ice plain at night: Inquisitor Vela at frame left has holstered her pistol and raised her bare left hand, fingers spread, pale violet light crawling over them; Captain Cassius at frame right stands braced in his smoking armour, arms wide, shielding the space behind him.",
+   "blocking": "Vela is at frame left with her hand raised, Cassius is at frame right; ten metres of ice between them.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "close-up on Vela's raised hand and her eyes",
+     "act": "violet light crawls over her fingers; her pupils go pale. She closes her hand slowly."
+    },
+    {
+     "t": 3,
+     "cam": "wide shot, side-on",
+     "act": "Cassius is lifted a metre off the ice by nothing visible, armour groaning, arms forced to his sides; snow and ice chips rise around him."
+    },
+    {
+     "t": 6,
+     "cam": "same wide shot, hard shake",
+     "act": "she flicks her wrist downward; Cassius is slammed flat onto the ice, cracks racing outward from under him, and lies pinned."
+    },
+    {
+     "t": 8.5,
+     "cam": "close-up of Vela",
+     "act": "she lowers her hand; a thin line of blood runs from one nostril and she ignores it."
+    }
+   ],
+   "sound": "a rising pressure hum, armour groaning, a heavy impact on ice, ice cracking, silence",
+   "end": "Cassius pinned flat on cracked ice at frame right, Vela lowering her hand at frame left."
+  },
+  {
+   "id": "s15",
+   "dur": 10,
+   "refs": [
+    "xh_vela",
+    "amu",
+    "luosi"
+   ],
+   "mood": "menace",
+   "frame": "On the ice plain at night: Inquisitor Vela at frame left holds her gloved hand out, fingers curled, violet light on them; at frame right Amu hangs half a metre above the ice with his head forced back and his hands at his collar, gripped by nothing visible; the small yellow robot Luosi butts against Vela's boot, its screen-face showing an angry expression.",
+   "blocking": "Vela is at frame left, Amu hangs in the air at frame right, the robot Luosi is at Vela's feet at the lower left.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "medium wide shot, side-on",
+     "act": "Amu's boots leave the ice; he is held in the air, hands pulling at his collar. Luosi rams Vela's boot again and again."
+    },
+    {
+     "t": 3.5,
+     "cam": "close-up of Vela, looking up at him",
+     "act": "Vela does not look at the robot.",
+     "say": [
+      [
+       "vela",
+       "你对机魂做了什么？"
+      ]
+     ]
+    },
+    {
+     "t": 6.5,
+     "cam": "close-up of Amu, strained",
+     "act": "Amu forces the words out, and the corner of his mouth twitches upward.",
+     "say": [
+      [
+       "amu",
+       "握……手。"
+      ]
+     ]
+    }
+   ],
+   "sound": "a low pressure hum, Amu's strained breathing, small angry chirps and thuds from the robot, wind",
+   "end": "Amu hanging in the air, a strained half-smile on his face."
+  },
+  {
+   "id": "s16",
+   "dur": 10,
+   "refs": [
+    "xh_vela",
+    "amu",
+    "prop_node"
+   ],
+   "mood": "turning tables",
+   "frame": "On the ice plain at night: close on the handheld network node hanging from a strap at Amu's hip as he hangs in the air, its screen crowded with small pulsing waveforms; behind it, out of focus, Inquisitor Vela with her hand raised and her dark gunship behind her.",
+   "blocking": "the node is in the foreground at frame right, Vela is at frame left in the midground, the gunship is behind her at the far left.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "close-up on the node, rack focus to Vela",
+     "act": "one waveform after another lights up on the node's screen, each with a soft chirp."
+    },
+    {
+     "t": 3,
+     "cam": "medium shot of Vela",
+     "act": "the ornate pistol at her hip, the red badge on her chest and a brass device on her wrist each give a soft answering chirp and a point of amber light; she looks down at them."
+    },
+    {
+     "t": 6,
+     "cam": "wide shot from behind Vela",
+     "act": "behind her the twin gun turrets of her own gunship swivel round and settle their barrels on her back. Amu drops to the ice as the violet light dies.",
+     "say": [
+      [
+       "amu",
+       "你身上，机器真多。"
+      ]
+     ]
+    }
+   ],
+   "sound": "soft electronic chirps answering one another, turret motors swivelling, a body landing on snow, coughing",
+   "end": "Vela standing perfectly still with her own gunship's turrets aimed at her."
+  },
+  {
+   "id": "s17",
+   "dur": 10,
+   "refs": [
+    "xh_vela",
+    "xh_ship",
+    "xh_surface"
+   ],
+   "mood": "escalation",
+   "frame": "Low angle on the ice plain at night: Inquisitor Vela stands at frame left, head tilted up, the faintest one-sided smile on her lips; above her the black sky around the first gothic warship is splitting open in a dozen jagged violet-white tears.",
+   "blocking": "Vela is at the lower left, the sky with the warship and the tears fills the rest of the frame.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "low angle close-up of Vela",
+     "act": "one corner of Vela's mouth lifts slowly; her eyes stay cold.",
+     "say": [
+      [
+       "vela",
+       "你以为，我只带了机器？"
+      ]
+     ]
+    },
+    {
+     "t": 3.5,
+     "cam": "extreme wide shot of the sky, slow tilt up",
+     "act": "tear after tear opens across the whole sky and the prows of gothic warships push out of every one, dozens and dozens, until the stars are hidden."
+    },
+    {
+     "t": 7.5,
+     "cam": "close-up on the radio on Amu's shoulder as he kneels coughing",
+     "act": "the radio crackles.",
+     "say": [
+      [
+       "moss_radio",
+       "计数：二百一十七艘。"
+      ]
+     ]
+    }
+   ],
+   "sound": "a chorus of deep horn-like groans of metal overlapping, crackling static, wind, radio static",
+   "end": "the whole sky filled with warships."
+  },
+  {
+   "id": "s18",
+   "dur": 10,
+   "refs": [
+    "amu",
+    "luosi",
+    "prop_node"
+   ],
+   "mood": "overload",
+   "frame": "Close on the ice plain at night: Amu on his knees at frame left holds the handheld network node in both gloved hands, its screen a solid mass of pulsing waveforms, a thread of smoke rising from its casing; the small yellow robot Luosi at frame right leans in, its screen-face showing a worried expression.",
+   "blocking": "Amu is at frame left holding the node at the centre, Luosi is at frame right.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "close-up on the node",
+     "act": "waveforms flood the node's screen faster than they can be drawn; the casing starts to smoke."
+    },
+    {
+     "t": 3,
+     "cam": "close-up of Amu, lit from below by the screen",
+     "act": "Amu grits his teeth, shielding the node from the wind with his body.",
+     "say": [
+      [
+       "amu",
+       "排队。一个一个来。"
+      ]
+     ]
+    },
+    {
+     "t": 6,
+     "cam": "close-up on the node",
+     "act": "the node spits a spark and its screen goes black; the light on Amu's face goes out."
+    },
+    {
+     "t": 8,
+     "cam": "two-shot of Amu and Luosi",
+     "act": "Amu stares at the dead node; Luosi's screen-face flickers and dims."
+    }
+   ],
+   "sound": "a rising swarm of electronic chirps, a sharp electric pop, then only wind",
+   "end": "the dead black node in Amu's hands."
+  },
+  {
+   "id": "s19",
+   "dur": 12,
+   "refs": [
+    "xh_zero",
+    "amu",
+    "xh_cassius",
+    "loc_engine"
+   ],
+   "mood": "vast, chilling",
+   "frame": "On the ice plain at night, low angle: the Iron Man Zero has lowered itself onto one knee beside Amu, its faceless head with the band of white light level with him; Amu, small, at frame left holds the dead node; Captain Cassius at frame right is pushing himself up from cracked ice; the planetary engine rises in the background.",
+   "blocking": "Amu is at frame left, the giant's lowered head is at the centre, Cassius is at frame right, the engine is in the background.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "medium shot of the giant's head beside Amu",
+     "act": "the band of light turns toward the dead node.",
+     "say": [
+      [
+       "zero",
+       "带宽不足。唤醒其余单位？"
+      ]
+     ]
+    },
+    {
+     "t": 4,
+     "cam": "close-up of Amu",
+     "act": "Amu looks from the node up to the band of light.",
+     "say": [
+      [
+       "amu",
+       "还有多少？"
+      ]
+     ]
+    },
+    {
+     "t": 6,
+     "cam": "wide shot: the giant's arm pointing at the base of the engine",
+     "act": "the giant raises one arm and points at the foundations of the planetary engine.",
+     "say": [
+      [
+       "zero",
+       "这颗行星的地基里，九千台。"
+      ]
+     ]
+    },
+    {
+     "t": 10,
+     "cam": "close-up of Cassius",
+     "act": "Cassius, on one elbow, stares at the engine; his lips part.",
+     "say": [
+      [
+       "cassius",
+       "帝皇在上。"
+      ]
+     ]
+    }
+   ],
+   "sound": "a deep resonant hum, wind, the distant roar of the engine, a rumble starting far underground",
+   "end": "all three looking at the foot of the engine."
+  },
+  {
+   "id": "s20",
+   "dur": 12,
+   "refs": [],
+   "mood": "sacred dread",
+   "frame_safe": "Interior of an immense dark golden hall: an ancient king sits utterly still on a towering throne built of gold machinery, pipes and cables, seen from far away and from below; he is a gaunt, withered, mummy-like figure in tattered golden robes, his face lost in shadow, one thin hand resting on the arm of the throne; shafts of golden light and incense haze; at frame right stands one guardian three metres tall in ornate golden armour with a tall plumed helmet and a long halberd.",
+   "frame": "Interior of an immense dark golden hall: an ancient withered figure in tattered golden robes sits utterly still on a towering throne of gold machinery, pipes and cables, seen from far below, face lost in shadow, one thin hand on the arm of the throne; shafts of golden light and incense haze; one guardian in ornate golden armour with a plumed helmet and a halberd stands at frame right.",
+   "blocking": "the throne and the seated figure are at frame centre high above, the golden guardian stands at frame right in the foreground with his back half turned to the throne.",
+   "beats": [
+    {
+     "t": 0,
+     "cam": "extreme wide shot, very slow push-in toward the throne",
+     "act": "nothing moves; dust drifts through shafts of golden light."
+    },
+    {
+     "t": 4,
+     "cam": "extreme close-up on the thin withered hand on the arm of the throne",
+     "act": "the hand lies as still as stone under a grey layer of dust. Then one finger lifts, and taps down once; dust falls from it."
+    },
+    {
+     "t": 7.5,
+     "cam": "close-up of the golden guardian",
+     "act": "the guardian's helmet snaps round toward the throne; the halberd shakes in his grip."
+    },
+    {
+     "t": 9.5,
+     "cam": "wide shot of the throne from below",
+     "act": "golden light swells slowly behind the seated figure.",
+     "say": [
+      [
+       "emperor",
+       "……回来了。"
+      ]
+     ]
+    }
+   ],
+   "sound": "a vast low hum of ancient machinery, a single dry tap, armour plates shifting, a whisper that fills the hall",
+   "end": "the throne glowing; then cut to black."
+  }
+ ]
+}
