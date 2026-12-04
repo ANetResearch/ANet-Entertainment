@@ -101,6 +101,7 @@ for n in range(1, 61):
         sb = f"{W}/episodes/xh{n:02d}/storyboard/{s['id']}.png"
         if os.path.exists(sb): img(sb, f"{PUB}/xinghuo/sb/ep{n:02d}_{s['id']}.jpg", 320, 70, crop=16 / 9)
         shots.append({"id": s["id"], "dur": s["dur"], "poster": f"media/xinghuo/sb/ep{n:02d}_{s['id']}.jpg",
+                      "moves": [f"{b['size']} · {b['move']}" for b in s["beats"] if "move" in b],
                       "lines": [[WHO[w], l] for b in s["beats"] for w, l in b.get("say", [])]})
     xo["shot"][str(n)] = {"seconds": sum(s["dur"] for s in d["shots"]), "shots": shots}
     v = f"{W}/release/xinghuo/xh{n:02d}.mp4"; web = f"{W}/web_media/xinghuo/xh{n:02d}-web.mp4"
@@ -113,8 +114,9 @@ for n in range(1, 61):
         xeps.append({"n": n, "title": d["title"], "concept": f"第{'一二三四五'[act['no'] - 1]}幕 {act['title']}", "logline": d["logline"], "seconds": dur(v), "shots": len(d["shots"]),
                      "size_mb": round(os.path.getsize(v) / 1e6), "src": f"media/xinghuo/ep{n:02d}.mp4", "poster": f"media/xinghuo/ep{n:02d}.jpg",
                      "subtitles": f"media/xinghuo/ep{n:02d}.zh.vtt" if os.path.exists(srt) else None})
-img(f"{W}/episodes/xh01/storyboard/s09.png", f"{PUB}/xinghuo/hero.jpg", 1920, 78, crop=16 / 9)
-img(f"{W}/episodes/xh01/storyboard/s09.png", f"{PUB}/xinghuo/poster.jpg", 960, 80, crop=16 / 9)
+_p1 = json.load(open(f"{W}/series/xinghuo/ep01.json")).get("poster", "s09")
+img(f"{W}/episodes/xh01/storyboard/{_p1}.png", f"{PUB}/xinghuo/hero.jpg", 1920, 78, crop=16 / 9)
+img(f"{W}/episodes/xh01/storyboard/{_p1}.png", f"{PUB}/xinghuo/poster.jpg", 960, 80, crop=16 / 9)
 json.dump(xo, open(f"{SITE}/src/data/xinghuo.json", "w"), ensure_ascii=False, indent=1)
 out["xinghuo"] = {"episodes": xeps, "seconds": sum(e["seconds"] for e in xeps), "shots": sum(e["shots"] for e in xeps)}
 os.makedirs(f"{SITE}/src/data", exist_ok=True)

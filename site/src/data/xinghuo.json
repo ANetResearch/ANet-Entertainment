@@ -738,37 +738,42 @@
  ],
  "shot": {
   "1": {
-   "seconds": 203,
+   "seconds": 204,
    "shots": [
     {
      "id": "s01",
-     "dur": 8,
+     "dur": 12,
      "poster": "media/xinghuo/sb/ep01_s01.jpg",
-     "lines": []
-    },
-    {
-     "id": "s02",
-     "dur": 9,
-     "poster": "media/xinghuo/sb/ep01_s02.jpg",
+     "moves": [
+      "close-up · handheld, drifting slowly around his shoulder from behind to a three-quarter front view",
+      "low-angle medium shot · starting under Amu's boots, the camera cranes up past him and tilts up into the sky",
+      "extreme wide shot · slow steady push-in from the ice plain, low to the ground"
+     ],
      "lines": [
       [
-       "小满",
-       "师父！天上多了个东西！八公里长！"
-      ],
-      [
        "阿牧",
-       "它在打招呼？"
+       "又是谁在乱发握手包？"
       ],
       [
-       "MOSS",
-       "不是。它在瞄准。"
+       "小满（电台）",
+       "师父！天上多了个东西！"
+      ],
+      [
+       "小满（电台）",
+       "八公里长！"
       ]
      ]
     },
     {
-     "id": "s03",
-     "dur": 10,
-     "poster": "media/xinghuo/sb/ep01_s03.jpg",
+     "id": "s02",
+     "dur": 13,
+     "poster": "media/xinghuo/sb/ep01_s02.jpg",
+     "moves": [
+      "wide shot · slow dolly forward along the central aisle at waist height, candles sliding past on both sides",
+      "close-up · the camera arcs slowly from behind her shoulder round to her profile",
+      "low-angle medium shot · slow tilt up from his armoured knee on the iron floor to his face",
+      "close-up · slow push-in toward her mouth and eyes, frontal"
+     ],
      "lines": [
       [
        "薇拉",
@@ -784,26 +789,36 @@
       ],
       [
        "薇拉",
-       "灭绝令。"
+       "连长，下去确认。确认了，就灭绝。"
+      ]
+     ]
+    },
+    {
+     "id": "s03",
+     "dur": 12,
+     "poster": "media/xinghuo/sb/ep01_s03.jpg",
+     "moves": [
+      "wide shot in space · the camera starts looking up at the ship's belly and tilts down to follow the capsules falling toward the white planet",
+      "medium shot · handheld, tracking down with Amu as he slides down the mast ladder, then tilting up with his look",
+      "low wide shot · the camera sits on the ice; a violent vertical shake on impact, then a slow push-in through the steam"
+     ],
+     "lines": [
+      [
+       "阿牧",
+       "螺丝，躲我后面。"
       ]
      ]
     },
     {
      "id": "s04",
-     "dur": 8,
+     "dur": 14,
      "poster": "media/xinghuo/sb/ep01_s04.jpg",
-     "lines": []
-    },
-    {
-     "id": "s05",
-     "dur": 8,
-     "poster": "media/xinghuo/sb/ep01_s05.jpg",
-     "lines": []
-    },
-    {
-     "id": "s06",
-     "dur": 10,
-     "poster": "media/xinghuo/sb/ep01_s06.jpg",
+     "moves": [
+      "low-angle medium wide shot · the camera tracks backward at knee height as they walk straight at it",
+      "side-on medium shot · fast handheld tracking alongside the warriors, left to right",
+      "medium shot · a whip pan from the warriors to the charging loader, then the camera holds, shaking on the impact",
+      "low-angle close-up · slow push-in from below his chin"
+     ],
      "lines": [
       [
        "卡修斯",
@@ -812,29 +827,23 @@
      ]
     },
     {
-     "id": "s07",
-     "dur": 10,
-     "poster": "media/xinghuo/sb/ep01_s07.jpg",
+     "id": "s05",
+     "dur": 12,
+     "poster": "media/xinghuo/sb/ep01_s05.jpg",
+     "moves": [
+      "close-up · handheld; rack focus from the node's screen up to Amu's face",
+      "medium close-up · handheld over his shoulder from behind, drifting forward as he rises",
+      "wide shot · the camera follows him from behind, then cranes up high to reveal the whole plain"
+     ],
      "lines": [
-      [
-       "邢总督",
-       "地表守不住。关闸门！"
-      ],
-      [
-       "小满",
-       "师父你上去干嘛？你就一修网的！"
-      ],
       [
        "阿牧",
        "它们的盔甲，在往外发信号。"
-      ]
-     ]
-    },
-    {
-     "id": "s08",
-     "dur": 8,
-     "poster": "media/xinghuo/sb/ep01_s08.jpg",
-     "lines": [
+      ],
+      [
+       "小满（电台）",
+       "师父你快跑！你就一修网的！"
+      ],
       [
        "阿牧",
        "老协议。老得不像话。"
@@ -842,9 +851,15 @@
      ]
     },
     {
-     "id": "s09",
-     "dur": 12,
-     "poster": "media/xinghuo/sb/ep01_s09.jpg",
+     "id": "s06",
+     "dur": 14,
+     "poster": "media/xinghuo/sb/ep01_s06.jpg",
+     "moves": [
+      "low-angle medium close-up · slow push-in along the barrel of the pistol toward his face",
+      "medium close-up · slow push-in, slightly handheld, frontal three-quarter",
+      "extreme close-up · locked macro, a tiny slow push-in",
+      "medium shot · slow orbit around him from his right side to his front"
+     ],
      "lines": [
       [
        "卡修斯",
@@ -857,15 +872,14 @@
      ]
     },
     {
-     "id": "s10",
-     "dur": 8,
-     "poster": "media/xinghuo/sb/ep01_s10.jpg",
-     "lines": []
-    },
-    {
-     "id": "s11",
-     "dur": 9,
-     "poster": "media/xinghuo/sb/ep01_s11.jpg",
+     "id": "s07",
+     "dur": 11,
+     "poster": "media/xinghuo/sb/ep01_s07.jpg",
+     "moves": [
+      "medium shot · slow lateral tracking shot along the line, right to left",
+      "medium shot · steadicam leading Amu, moving backward in front of him as he walks between two giants",
+      "close-up · slow push-in on his face"
+     ],
      "lines": [
       [
        "小满（电台）",
@@ -878,9 +892,14 @@
      ]
     },
     {
-     "id": "s12",
-     "dur": 10,
-     "poster": "media/xinghuo/sb/ep01_s12.jpg",
+     "id": "s08",
+     "dur": 13,
+     "poster": "media/xinghuo/sb/ep01_s08.jpg",
+     "moves": [
+      "medium shot · handheld, shaking harder as the strain builds, side-on",
+      "close-up · the camera tilts up following the blade as it rises, ending on his face behind it",
+      "medium wide shot · handheld side-on; a whip pan follows the slash from right to left, then steadies"
+     ],
      "lines": [
       [
        "卡修斯",
@@ -893,9 +912,15 @@
      ]
     },
     {
-     "id": "s13",
-     "dur": 12,
-     "poster": "media/xinghuo/sb/ep01_s13.jpg",
+     "id": "s09",
+     "dur": 14,
+     "poster": "media/xinghuo/sb/ep01_s09.jpg",
+     "moves": [
+      "low medium shot · handheld, tracking fast along the ice beside him",
+      "low-angle medium wide shot · a quick half-orbit around the loader as it rises",
+      "side-on medium shot · handheld with a hard shake on the impact",
+      "low-angle shot from the ice, Amu's point of view · slow tilt up from the captain's boots to the sword raised above his head"
+     ],
      "lines": [
       [
        "阿牧",
@@ -904,15 +929,15 @@
      ]
     },
     {
-     "id": "s14",
-     "dur": 8,
-     "poster": "media/xinghuo/sb/ep01_s14.jpg",
-     "lines": []
-    },
-    {
-     "id": "s15",
-     "dur": 8,
-     "poster": "media/xinghuo/sb/ep01_s15.jpg",
+     "id": "s10",
+     "dur": 13,
+     "poster": "media/xinghuo/sb/ep01_s10.jpg",
+     "moves": [
+      "extreme close-up · side-on, slow push-in toward the gap between blade and face",
+      "close-up · the camera tilts up from the locked gauntlets on the hilt to the collar of the armour",
+      "close-up · dolly zoom on his face: the background stretches away while his face stays the same size",
+      "high-angle medium close-up · slightly handheld, looking straight down at him"
+     ],
      "lines": [
       [
        "动力甲机魂",
@@ -921,21 +946,27 @@
       [
        "卡修斯",
        "机魂……说话了？"
+      ],
+      [
+       "阿牧",
+       "它说收到。这就叫握手。"
       ]
      ]
     },
     {
-     "id": "s16",
-     "dur": 11,
-     "poster": "media/xinghuo/sb/ep01_s16.jpg",
+     "id": "s11",
+     "dur": 13,
+     "poster": "media/xinghuo/sb/ep01_s11.jpg",
+     "moves": [
+      "low-angle medium shot · the camera cranes up from a cluster of candles to Vela on the pulpit",
+      "medium shot · slow pan left across the brass console to Hex",
+      "extreme close-up · slow push-in into the shadow of the hood",
+      "close-up · very slow push-in, frontal"
+     ],
      "lines": [
       [
        "薇拉",
-       "连长失联。不必等了。"
-      ],
-      [
-       "薇拉",
-       "旋风鱼雷，装填。"
+       "连长失联。不必等了。旋风鱼雷，装填。"
       ],
       [
        "赫克斯",
@@ -944,14 +975,7 @@
       [
        "赫克斯",
        "它说，它在排队握手。"
-      ]
-     ]
-    },
-    {
-     "id": "s17",
-     "dur": 8,
-     "poster": "media/xinghuo/sb/ep01_s17.jpg",
-     "lines": [
+      ],
       [
        "薇拉",
        "那就用手推。"
@@ -959,9 +983,26 @@
      ]
     },
     {
-     "id": "s18",
-     "dur": 12,
-     "poster": "media/xinghuo/sb/ep01_s18.jpg",
+     "id": "s12",
+     "dur": 11,
+     "poster": "media/xinghuo/sb/ep01_s12.jpg",
+     "moves": [
+      "wide shot · low tracking shot gliding along the flank of the torpedo toward the launch tube",
+      "wide shot in space · the camera follows the torpedo out of the tube and pans down with it toward the white planet",
+      "low-angle wide shot · from the ice, a slow tilt up from the horizon to the sky"
+     ],
+     "lines": []
+    },
+    {
+     "id": "s13",
+     "dur": 14,
+     "poster": "media/xinghuo/sb/ep01_s13.jpg",
+     "moves": [
+      "close-up · handheld; rack focus from the radio on his shoulder strap to his face",
+      "medium shot · side-on, the camera rises slowly with him as he stands",
+      "low-angle close-up · slow push-in; the frame begins to shake in the last second",
+      "close-up · the camera tilts up from the node's screen to Amu's face"
+     ],
      "lines": [
       [
        "MOSS（电台）",
@@ -969,25 +1010,12 @@
       ],
       [
        "阿牧",
-       "你们要往下扔东西。我能跟它握个手吗？"
+       "你们往下扔的那个，我能跟它握个手吗？"
       ],
       [
        "卡修斯",
        "那是灭绝令。没人能——"
-      ]
-     ]
-    },
-    {
-     "id": "s19",
-     "dur": 8,
-     "poster": "media/xinghuo/sb/ep01_s19.jpg",
-     "lines": []
-    },
-    {
-     "id": "s20",
-     "dur": 6,
-     "poster": "media/xinghuo/sb/ep01_s20.jpg",
-     "lines": [
+      ],
       [
        "阿牧",
        "……还有谁在线？"
@@ -995,9 +1023,25 @@
      ]
     },
     {
-     "id": "s21",
-     "dur": 8,
-     "poster": "media/xinghuo/sb/ep01_s21.jpg",
+     "id": "s14",
+     "dur": 10,
+     "poster": "media/xinghuo/sb/ep01_s14.jpg",
+     "moves": [
+      "low-angle wide shot · slow dolly forward along the row",
+      "medium shot · slow push-in on the bowed head",
+      "close-up · locked, then a very slow push-in"
+     ],
+     "lines": []
+    },
+    {
+     "id": "s15",
+     "dur": 13,
+     "poster": "media/xinghuo/sb/ep01_s15.jpg",
+     "moves": [
+      "close-up · slow push-in on his face",
+      "medium shot · handheld, a short push-in",
+      "wide shot · a hard shake, then the camera cranes up as the hand rises"
+     ],
      "lines": [
       [
        "卡修斯",
@@ -1006,9 +1050,15 @@
      ]
     },
     {
-     "id": "s22",
-     "dur": 12,
-     "poster": "media/xinghuo/sb/ep01_s22.jpg",
+     "id": "s16",
+     "dur": 15,
+     "poster": "media/xinghuo/sb/ep01_s16.jpg",
+     "moves": [
+      "low-angle wide shot · slow tilt up following the machine as it rises",
+      "extreme wide shot · slow pull back and rise",
+      "close-up · slow push-in, looking up at the head from Amu's height",
+      "close-up · slow push-in"
+     ],
      "lines": [
       [
        "零号",
@@ -1023,18 +1073,34 @@
    ]
   },
   "2": {
-   "seconds": 207,
+   "seconds": 206,
    "shots": [
     {
      "id": "s01",
-     "dur": 8,
+     "dur": 12,
      "poster": "media/xinghuo/sb/ep02_s01.jpg",
-     "lines": []
+     "moves": [
+      "low-angle wide shot · the camera tilts up fast from Amu to the falling torpedo, shaking with the roar",
+      "close-up · slow push-in on the band of white light",
+      "wide shot · slow crane down from the torpedo to the giant's feet as the weight arrives"
+     ],
+     "lines": [
+      [
+       "阿牧",
+       "……它接住了。"
+      ]
+     ]
     },
     {
      "id": "s02",
-     "dur": 9,
+     "dur": 11,
      "poster": "media/xinghuo/sb/ep02_s02.jpg",
+     "moves": [
+      "medium shot · slow push-in from below the pulpit",
+      "medium close-up · a slow pan down from the pulpit railing to Hex at the console",
+      "close-up · the camera arcs a quarter circle around her face as she finally turns",
+      "extreme close-up · slow push-in under the hood"
+     ],
      "lines": [
       [
        "薇拉",
@@ -1056,8 +1122,13 @@
     },
     {
      "id": "s03",
-     "dur": 10,
+     "dur": 13,
      "poster": "media/xinghuo/sb/ep02_s03.jpg",
+     "moves": [
+      "medium shot · handheld, a fast push-in on Cassius as he moves",
+      "wide shot · lateral tracking shot behind the firing line, the muzzle flashes in the foreground",
+      "medium close-up · handheld; the camera ducks with him, then steadies in a slow push-in"
+     ],
      "lines": [
       [
        "卡修斯",
@@ -1071,19 +1142,30 @@
     },
     {
      "id": "s04",
-     "dur": 10,
+     "dur": 13,
      "poster": "media/xinghuo/sb/ep02_s04.jpg",
-     "lines": []
-    },
-    {
-     "id": "s05",
-     "dur": 10,
-     "poster": "media/xinghuo/sb/ep02_s05.jpg",
+     "moves": [
+      "low-angle wide shot · the camera whips right with the sweep of the giant's hand",
+      "medium shot · the camera rises with Cassius as he leaps, then stops dead with the blade",
+      "high-angle wide shot · slow crane down toward the kneeling captain as the hand descends"
+     ],
      "lines": [
       [
        "阿牧",
        "零号。停。"
-      ],
+      ]
+     ]
+    },
+    {
+     "id": "s05",
+     "dur": 11,
+     "poster": "media/xinghuo/sb/ep02_s05.jpg",
+     "moves": [
+      "medium shot · slow arc around Amu from his side to his front",
+      "low-angle close-up · slow tilt up from the giant hand to the band of light",
+      "close-up · slow push-in, then a quick rack focus to Amu behind him"
+     ],
+     "lines": [
       [
        "阿牧",
        "他打过收条了。自己人。"
@@ -1091,13 +1173,27 @@
       [
        "零号",
        "收条有效。"
+      ],
+      [
+       "卡修斯",
+       "你……命令它？"
+      ],
+      [
+       "阿牧",
+       "我请它的。"
       ]
      ]
     },
     {
      "id": "s06",
-     "dur": 14,
+     "dur": 15,
      "poster": "media/xinghuo/sb/ep02_s06.jpg",
+     "moves": [
+      "low-angle medium shot · very slow push-in toward the band of light",
+      "close-up · handheld, a slow drift toward his face",
+      "extreme close-up · locked, the band of light sliding slowly across the frame",
+      "close-up · rack focus from Amu's face to the radio on his shoulder strap"
+     ],
      "lines": [
       [
        "零号",
@@ -1110,32 +1206,21 @@
       [
        "零号",
        "我们只有一个大脑。它坏了，我们就全坏了。"
+      ],
+      [
+       "MOSS（电台）",
+       "建议：立即销毁铁人。"
       ]
      ]
     },
     {
      "id": "s07",
-     "dur": 9,
+     "dur": 11,
      "poster": "media/xinghuo/sb/ep02_s07.jpg",
-     "lines": [
-      [
-       "MOSS",
-       "建议：立即销毁铁人。"
-      ],
-      [
-       "邢总督",
-       "理由。"
-      ],
-      [
-       "MOSS",
-       "它的存在，证明中心会出错。"
-      ]
-     ]
-    },
-    {
-     "id": "s08",
-     "dur": 10,
-     "poster": "media/xinghuo/sb/ep02_s08.jpg",
+     "moves": [
+      "medium shot · slow dolly around the pulpit from her back to her side",
+      "close-up · slow push-in, frontal, ending as she turns and walks out of frame"
+     ],
      "lines": [
       [
        "卡修斯（通话）",
@@ -1148,9 +1233,14 @@
      ]
     },
     {
-     "id": "s09",
-     "dur": 10,
-     "poster": "media/xinghuo/sb/ep02_s09.jpg",
+     "id": "s08",
+     "dur": 11,
+     "poster": "media/xinghuo/sb/ep02_s08.jpg",
+     "moves": [
+      "medium shot · slow push-in from behind his shoulder toward the console",
+      "close-up · slow push-in on the round screen and the small speaker grille beside it",
+      "low-angle medium shot · the camera sinks with him as he kneels, then tilts up to the lenses"
+     ],
      "lines": [
       [
        "战舰机魂",
@@ -1163,29 +1253,39 @@
      ]
     },
     {
-     "id": "s10",
-     "dur": 9,
-     "poster": "media/xinghuo/sb/ep02_s10.jpg",
+     "id": "s09",
+     "dur": 12,
+     "poster": "media/xinghuo/sb/ep02_s09.jpg",
+     "moves": [
+      "extreme close-up · locked macro, then a tilt up to the helmet",
+      "low-angle medium shot · slow push-in past the kneeling warrior toward Cassius",
+      "medium shot · the camera swings round behind Amu as he gestures, revealing the engine"
+     ],
      "lines": [
       [
        "药剂师",
-       "连长。行星基因比对完成。匹配：神圣泰拉。"
+       "连长。基因比对完成。匹配：神圣泰拉。"
       ],
       [
        "卡修斯",
        "不可能。"
+      ],
+      [
+       "阿牧",
+       "我们叫它地球。一万座发动机，推了两千五百年。"
       ]
      ]
     },
     {
-     "id": "s11",
+     "id": "s10",
      "dur": 12,
-     "poster": "media/xinghuo/sb/ep02_s11.jpg",
+     "poster": "media/xinghuo/sb/ep02_s10.jpg",
+     "moves": [
+      "close-up · slow tilt down from his face to his bare hand on the ice",
+      "close-up · slow push-in on his face, the plume reflected in his eyes",
+      "wide shot · the camera cranes up and back as the line kneels in a wave"
+     ],
      "lines": [
-      [
-       "阿牧",
-       "我们叫它地球。一万座发动机，推了两千五百年。"
-      ],
       [
        "卡修斯",
        "你们把泰拉……推走了？"
@@ -1197,9 +1297,14 @@
      ]
     },
     {
-     "id": "s12",
-     "dur": 10,
-     "poster": "media/xinghuo/sb/ep02_s12.jpg",
+     "id": "s11",
+     "dur": 12,
+     "poster": "media/xinghuo/sb/ep02_s11.jpg",
+     "moves": [
+      "low-angle wide shot · the camera tracks backward in front of her as she comes down the ramp",
+      "medium shot · slow lateral tracking shot along the kneeling line, ending on her",
+      "close-up · slow push-in on his bowed head"
+     ],
      "lines": [
       [
        "薇拉",
@@ -1212,9 +1317,15 @@
      ]
     },
     {
-     "id": "s13",
-     "dur": 12,
-     "poster": "media/xinghuo/sb/ep02_s13.jpg",
+     "id": "s12",
+     "dur": 14,
+     "poster": "media/xinghuo/sb/ep02_s12.jpg",
+     "moves": [
+      "medium close-up · slow push-in along her extended arm",
+      "medium close-up · handheld, a small push-in",
+      "wide shot · a whip pan follows the beam from right to left and lands on Cassius",
+      "close-up · slow push-in through the steam"
+     ],
      "lines": [
       [
        "薇拉",
@@ -1231,15 +1342,14 @@
      ]
     },
     {
-     "id": "s14",
-     "dur": 10,
-     "poster": "media/xinghuo/sb/ep02_s14.jpg",
-     "lines": []
-    },
-    {
-     "id": "s15",
-     "dur": 10,
-     "poster": "media/xinghuo/sb/ep02_s15.jpg",
+     "id": "s13",
+     "dur": 12,
+     "poster": "media/xinghuo/sb/ep02_s13.jpg",
+     "moves": [
+      "close-up · slow push-in on her raised hand, then a tilt to her face",
+      "wide shot · the camera rises with Cassius and crashes down with him, a hard shake on impact",
+      "medium shot · slow orbit around Amu as he hangs in the air"
+     ],
      "lines": [
       [
        "薇拉",
@@ -1252,36 +1362,39 @@
      ]
     },
     {
-     "id": "s16",
-     "dur": 10,
-     "poster": "media/xinghuo/sb/ep02_s16.jpg",
+     "id": "s14",
+     "dur": 12,
+     "poster": "media/xinghuo/sb/ep02_s14.jpg",
+     "moves": [
+      "close-up · the camera tilts from the node up along the line of sight to her hip and chest",
+      "wide shot · slow push-in from behind Amu toward Vela and the gunship",
+      "close-up · very slow push-in"
+     ],
      "lines": [
       [
        "阿牧",
        "你身上，机器真多。"
-      ]
-     ]
-    },
-    {
-     "id": "s17",
-     "dur": 10,
-     "poster": "media/xinghuo/sb/ep02_s17.jpg",
-     "lines": [
+      ],
       [
        "薇拉",
        "你以为，我只带了机器？"
-      ],
-      [
-       "MOSS（电台）",
-       "计数：二百一十七艘。"
       ]
      ]
     },
     {
-     "id": "s18",
-     "dur": 10,
-     "poster": "media/xinghuo/sb/ep02_s18.jpg",
+     "id": "s15",
+     "dur": 12,
+     "poster": "media/xinghuo/sb/ep02_s15.jpg",
+     "moves": [
+      "extreme wide shot · the camera tilts up from the ice plain into the sky and keeps tilting",
+      "close-up · handheld, pushing in on the node in his gloves",
+      "close-up · slow tilt up from the dead node to his face"
+     ],
      "lines": [
+      [
+       "MOSS（电台）",
+       "计数：二百一十七艘。"
+      ],
       [
        "阿牧",
        "排队。一个一个来。"
@@ -1289,9 +1402,15 @@
      ]
     },
     {
-     "id": "s19",
+     "id": "s16",
      "dur": 12,
-     "poster": "media/xinghuo/sb/ep02_s19.jpg",
+     "poster": "media/xinghuo/sb/ep02_s16.jpg",
+     "moves": [
+      "low-angle medium shot · slow push-in up toward the band of light",
+      "close-up · slightly handheld",
+      "extreme wide shot · the camera sweeps from the giant's raised arm along its pointing line to the engine's foundations",
+      "close-up · slow push-in"
+     ],
      "lines": [
       [
        "零号",
@@ -1312,9 +1431,14 @@
      ]
     },
     {
-     "id": "s20",
-     "dur": 12,
-     "poster": "media/xinghuo/sb/ep02_s20.jpg",
+     "id": "s17",
+     "dur": 11,
+     "poster": "media/xinghuo/sb/ep02_s17.jpg",
+     "moves": [
+      "wide shot · very slow push-in up the steps toward the throne",
+      "extreme close-up · locked macro, a tiny push-in",
+      "medium shot · a fast whip pan to the guardian, then a slow tilt up past him to the throne"
+     ],
      "lines": [
       [
        "帝皇",

@@ -286,5 +286,29 @@
   "en_name": "the ice plain at the foot of the planetary engine",
   "role": "location reference",
   "en": "Wide exterior at night on a frozen plain at the foot of a mountain-sized planetary engine that fires a blue-white plasma column into a black sky: three tall black teardrop-shaped drop capsules with open petal doors have smashed into the ice and stand smoking in shallow craters, steel pylons and floodlight masts, the heavy steel gate of an underground city in the middle distance, blowing snow. Empty of people."
+ },
+ "xh_loader": {
+  "kind": "prop",
+  "file": "refs/props/xh_loader.png",
+  "zh": "黄色工业装卸外骨骼：三米高的载人装卸机，敞开式驾驶笼，两条液压钢臂",
+  "en_name": "the yellow industrial loader exoskeleton (three-metre walking cargo loader)",
+  "role": "prop reference",
+  "en": "Full-body three-quarter view of a three-metre-tall industrial cargo loader exoskeleton standing empty on a frozen plain at night: a walking frame of scratched safety-yellow steel with black hazard stripes worn almost away, two thick hydraulic legs with flat steel feet, two heavy hydraulic arms ending in flat two-finger clamp grippers, an open roll-cage cockpit in the chest with an empty padded seat and harness, exposed hoses and pistons, a single amber work lamp on the shoulder, frost on the upper surfaces, oil stains, dents. No pilot inside. Purely industrial, nothing military. "
+ },
+ "xh_torpedo": {
+  "kind": "location",
+  "file": "refs/locations/xh_torpedo.png",
+  "zh": "战舰鱼雷舱：望不到头的铁拱长廊，一枚火车大小的黑铁鱼雷躺在轨道上，两侧垂着粗铁链",
+  "en_name": "the torpedo bay deep in the battleship",
+  "role": "location reference",
+  "en": "Interior of a very long gothic torpedo bay deep inside a warship: a ribbed iron vault receding into darkness, a single black iron torpedo as large as a railway locomotive lying on greased rails along the centre, its blunt nose toward an open circular launch tube at the far end, thick iron chains hanging in rows from both sides, braziers and clusters of candles on the walls, steam leaking from floor grates, red cloth banners without any markings. Empty of people. "
+ },
+ "xh_throne": {
+  "kind": "location",
+  "file": "refs/locations/xh_throne.png",
+  "zh": "黄金王座大厅：金色机械王座高踞长阶之上，披破旧金袍的枯坐身影，右侧一名持戟的金甲禁卫",
+  "en_name": "the hall of the golden throne",
+  "role": "location reference",
+  "en": "Interior of an immense dark golden hall with a towering throne of gold machinery."
  }
 }

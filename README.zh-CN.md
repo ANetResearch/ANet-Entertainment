@@ -26,7 +26,7 @@
 |---|---|---|---|---|---|---|
 | <img src="site/public/media/weixi/poster.jpg" width="150" alt="" /> | **未熄** | 短片，2.39:1，旁白、配乐、中文字幕 | 12:14 | 82 | [播放](https://anetresearch.github.io/ANet-Entertainment/watch/weixi/) | [`weixi-v3`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/weixi-v3) |
 | <img src="site/public/media/series/poster.jpg" width="150" alt="" /> | **未熄之网** | 剧集，12 集，伪纪录片体 | 77 分钟 | 497 | [播放](https://anetresearch.github.io/ANet-Entertainment/watch/series/) | [`series-v1`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/series-v1) |
-| <img src="site/public/media/xinghuo/poster.jpg" width="150" alt="" /> | **星火燎银河** | 连续短剧，剧本 60 集，已出片 2 集，16:9，同人作品 | 7 分钟 | 42 | [播放](https://anetresearch.github.io/ANet-Entertainment/watch/xinghuo/) · [剧本](https://anetresearch.github.io/ANet-Entertainment/script/xinghuo/) | [`xinghuo-v1`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/xinghuo-v1) |
+| <img src="site/public/media/xinghuo/poster.jpg" width="150" alt="" /> | **星火燎银河** | 连续短剧，剧本 60 集，已出片 2 集，16:9，同人作品 | 7 分钟 | 33 | [播放](https://anetresearch.github.io/ANet-Entertainment/watch/xinghuo/) · [剧本](https://anetresearch.github.io/ANet-Entertainment/script/xinghuo/) | [`xinghuo-v1`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/xinghuo-v1) |
 | <img src="site/public/media/sp01/poster.jpg" width="150" alt="" /> | **第一页** | 番外，粗剪 | 6:06 | 42 | [播放](https://anetresearch.github.io/ANet-Entertainment/watch/sp01/) | [`episodes/sp01`](episodes/sp01) |
 
 《未熄》附 `.srt` 字幕，并内封一条字幕轨；剧集第 5 到 12 集的 `.srt` 在发布页。

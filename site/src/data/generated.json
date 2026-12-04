@@ -524,9 +524,9 @@
     "title": "灭绝令！八公里战舰压到地球头顶",
     "concept": "第一幕 天降灭绝令",
     "logline": "流浪中的地球撞上帝国战舰，审判官下了灭绝令。修网的阿牧走上冰原，只带了一句话：先握手，再说话。",
-    "seconds": 210,
-    "shots": 22,
-    "size_mb": 235,
+    "seconds": 214,
+    "shots": 16,
+    "size_mb": 217,
     "src": "media/xinghuo/ep01.mp4",
     "poster": "media/xinghuo/ep01.jpg",
     "subtitles": "media/xinghuo/ep01.zh.vtt"
@@ -536,15 +536,15 @@
     "title": "铁人醒了！阿斯塔特当场跪下",
     "concept": "第一幕 天降灭绝令",
     "logline": "铁人徒手接住灭绝鱼雷。卡修斯发现脚下这颗被推着跑的冰球就是神圣泰拉，审判官却带着整支舰队压了下来。",
-    "seconds": 213,
-    "shots": 20,
-    "size_mb": 208,
+    "seconds": 215,
+    "shots": 17,
+    "size_mb": 213,
     "src": "media/xinghuo/ep02.mp4",
     "poster": "media/xinghuo/ep02.jpg",
     "subtitles": "media/xinghuo/ep02.zh.vtt"
    }
   ],
-  "seconds": 423,
-  "shots": 42
+  "seconds": 429,
+  "shots": 33
  }
 }

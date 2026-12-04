@@ -1,0 +1,18 @@
+[
+ {
+  "id": "xh_loader",
+  "out": "refs/props/xh_loader.png",
+  "prompt": "Full-body three-quarter view of a three-metre-tall industrial cargo loader exoskeleton standing empty on a frozen plain at night: a walking frame of scratched safety-yellow steel with black hazard stripes worn almost away, two thick hydraulic legs with flat steel feet, two heavy hydraulic arms ending in flat two-finger clamp grippers, an open roll-cage cockpit in the chest with an empty padded seat and harness, exposed hoses and pistons, a single amber work lamp on the shoulder, frost on the upper surfaces, oil stains, dents. No pilot inside. Purely industrial, nothing military. Production still from a big-budget live-action science-fiction war epic, photographed for real (not concept art, not a game render, not an illustration): large-format digital cinema camera, crisp sharp focus with fine micro-detail, subtle film grain, deep blacks, cold blue-white ice-world light set against warm ember-orange and candle-gold practical light, volumetric haze, tactile wear, soot and scratches on every surface, physically real materials. 16:9 frame. No captions, no subtitles, no watermark, no legible text anywhere.",
+  "inputs": [],
+  "size": "1536x1024"
+ },
+ {
+  "id": "xh_torpedo",
+  "out": "refs/locations/xh_torpedo.png",
+  "prompt": "Interior of a very long gothic torpedo bay deep inside a warship: a ribbed iron vault receding into darkness, a single black iron torpedo as large as a railway locomotive lying on greased rails along the centre, its blunt nose toward an open circular launch tube at the far end, thick iron chains hanging in rows from both sides, braziers and clusters of candles on the walls, steam leaking from floor grates, red cloth banners without any markings. Empty of people. Production still from a big-budget live-action science-fiction war epic, photographed for real (not concept art, not a game render, not an illustration): large-format digital cinema camera, crisp sharp focus with fine micro-detail, subtle film grain, deep blacks, cold blue-white ice-world light set against warm ember-orange and candle-gold practical light, volumetric haze, tactile wear, soot and scratches on every surface, physically real materials. 16:9 frame. No captions, no subtitles, no watermark, no legible text anywhere.",
+  "inputs": [
+   "refs/locations/xh_bridge.png"
+  ],
+  "size": "1536x1024"
+ }
+]

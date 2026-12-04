@@ -1,0 +1,102 @@
+{
+ "xh_surface": {
+  "name": "the ice plain at the foot of the planetary engine (night, blowing snow)",
+  "role": "location, lighting and blocking reference",
+  "def": "A frozen plain at night. Background, frame centre to frame left: a mountain-sized planetary engine firing a blue-white plasma column straight up into a black sky; the column is the key light, cold blue-white, coming from deep background. Midground: the heavy steel gate of an underground city set into a low ridge, warm sodium lamps along its top. Ground: hard blue-grey ice with wind-polished ridges, drifting powder snow at ankle height. Scattered steel floodlight pylons and one tall lattice communications mast; three black teardrop-shaped drop capsules with open petal doors stand smoking in shallow craters, ember-orange glow inside them. Palette: blue-white, black, ember orange. No signs, plates or any text."
+ },
+ "xh_ship": {
+  "name": "the Imperial battleship above the frozen Earth",
+  "role": "location and design reference",
+  "def": "An eight-kilometre gothic cathedral warship of dark iron seen in space: an armoured plough-blade prow, rows of spires and flying buttresses along the spine, gun batteries on the flanks, thousands of tiny amber window lights, huge engine bells glowing orange at the stern. Below it the night side of a frozen white Earth dotted with dozens of blue-white engine plumes. Light: cold planet-shine from below, amber from its own windows. It must read as a real physical ship with soot, weld seams and scale, never a toy. No lettering, no insignia text."
+ },
+ "xh_bridge": {
+  "name": "the battleship's cathedral bridge (candle light)",
+  "role": "location, lighting and blocking reference",
+  "def": "A vast gothic command bridge: a ribbed vault of dark iron, at the far end a towering pointed-arch viewport filled by a frozen white planet dotted with blue-white plumes (cold key light from the viewport). Along both sides tiers of brass consoles with round green cathode screens showing only abstract waveforms. Clusters of dripping candles and hanging censers give warm gold fill and drifting smoke. In the centre a raised command pulpit with an iron railing, reached by five steps. Palette: black iron, brass gold, cold blue-white. No text on any screen or banner."
+ },
+ "xh_vault": {
+  "name": "the vault of sleeping Iron Men under the engine foundations",
+  "role": "location and lighting reference",
+  "def": "A cavern of ice and ancient concrete so long it fades into darkness. Two facing rows of twelve-metre humanoid machines of smooth gunmetal-grey and ivory plating stand shoulder to shoulder, faceless heads bowed, crusted with frost and grey dust. The only light is a faint cold shaft falling from far above; fine dust and ice crystals drift in it. Palette: grey, ivory, cold blue. Empty of people. No text."
+ },
+ "xh_torpedo": {
+  "name": "the torpedo bay deep in the battleship",
+  "role": "location, lighting and blocking reference",
+  "def": "A very long ribbed iron vault receding into darkness. Along the centre, on greased rails, lies one black iron torpedo as large as a railway locomotive, blunt nose pointing into frame depth toward a circular launch tube. Rows of thick iron chains hang from both walls; braziers and candle clusters give ember-orange light from the sides, steam leaks from floor grates. Palette: black iron, ember orange. No markings, no text."
+ },
+ "xh_control": {
+  "name": "the underground command hall of the United Earth Government (red alert)",
+  "role": "location, lighting and blocking reference",
+  "def": "A large hall cut into rock and concrete: tiers of worn steel consoles with small screens showing only abstract orbital diagrams, one whole wall a huge display of a white planet with curved trajectories, thick concrete pillars and cable trays. Cold fluorescent light, red alert lamps turning slowly. Set into the side wall at frame right: a black glass terminal with a single round lens glowing deep red. No text on any screen."
+ },
+ "amu": {
+  "name": "Amu (code AM, 34 years old)",
+  "role": "the protagonist, a communications maintenance engineer",
+  "def": "Male, Chinese, 34. Lean face, short messy black hair, a thin old scar through the left eyebrow, light stubble, tired intelligent eyes, slightly chapped lips. About 176cm, wiry build, shoulders a little rounded from desk work; he moves economically and never strikes a hero pose. Front view: tool pouch strapped diagonally across the chest, a small radio clipped on the left shoulder strap. Side view: stubble along the jaw, coverall collar turned up. Back view: grey panel across the shoulders with scuffed reflective strips. Costume lock: worn orange-and-grey insulated work coverall + canvas chest tool pouch + fingerless thermal gloves + heavy work boots; frost on shoulders and stubble when outdoors. Next to an armoured giant he reaches only to its chest plate."
+ },
+ "luosi": {
+  "name": "Luosi the small yellow tracked robot (code LS)",
+  "role": "Amu's maintenance robot, a silent companion",
+  "def": "A knee-high tracked maintenance robot, about 45cm tall. Boxy scratched yellow steel body with chipped paint and hand-welded patches, two rubber tracks, one folded manipulator arm, a short whip antenna. Its head is a small square black screen showing a red rounded speech-bubble outline with a white smiley; the smiley is its only face and changes between a smile, round surprised eyes and a flat line. It never speaks, only short electronic beeps. Keep it small: it stays at the height of Amu's knee."
+ },
+ "prop_node": {
+  "name": "the handmade ANET node box",
+  "role": "prop reference, the thing Amu shakes hands with",
+  "def": "A palm-wide device built from an old dented steel ammunition tin: a salvaged circuit board visible under a scratched clear cover, a small heat sink, three tiny indicator LEDs (two red, one white), a thumb-sized monochrome screen that shows only a waveform line, a short screw-on antenna. A worn round sticker of a red speech bubble with a white smiley on the lid. Must read as a real hand-made object: solder blobs, tape, scratches. Held in one gloved hand. Prohibited: glowing holograms, touch screens, any readable text."
+ },
+ "xh_cassius": {
+  "name": "Captain Cassius (code CA, appears about 50)",
+  "role": "the space-knight captain, the antagonist of this episode",
+  "def": "Male, a 2.4-metre genetically enhanced super-soldier. Shaved head, broad heavy-boned weathered face, three small metal studs above the right eyebrow, a pale scar across the bridge of the nose, cold grey eyes, a mouth set like a line. Front view: massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips. Side view: huge rounded shoulder plates, the left one bearing a small orange flame inside a ring; a small speaker grille on the armour collar under the jaw. Back view: a bulky power pack with two round exhaust vents breathing heat haze. Costume lock: helmet off for the whole episode; a long chain-toothed sword at the left hip; a heavy blocky pistol in the right gauntlet when drawn. Every step is heavy and cracks the ice; armour joints growl."
+ },
+ "xh_marine": {
+  "name": "an Ember Sons warrior (code ES, helmeted)",
+  "role": "the captain's squad",
+  "def": "A 2.4-metre armoured super-soldier in the same charcoal-black powered plate armour with ember-orange trim and the flame-in-ring emblem on the left shoulder plate, wearing a sealed helmet with a blunt snout-like breathing grille and two glowing red eye lenses; no face is ever visible. Bulky power pack with two round vents on the back. They move in unison, slow and heavy. Several identical warriors may appear; all match this picture."
+ },
+ "xh_vela": {
+  "name": "Inquisitor Vela (code VE, about 40)",
+  "role": "the inquisitor who commands the warship",
+  "def": "Female, about 40. Pale sharp-boned face, thin lips, ice-blue eyes with a level merciless stare, silver-white hair in a tight braid over the right shoulder. About 172cm, very straight posture, almost no gestures. Front view: long black leather greatcoat with a high stiff collar and crimson lining over a polished steel breastplate, a palm-sized red enamel badge shaped like a tall pillar with three short crossbars on the chest. Side view: wide-brimmed black hat shadowing the eyes, the braid falling forward. Back view: the long coat hanging straight to the boots, hat brim level. Costume lock: hat on, black gloves on, an ornate heavy pistol holstered at the right hip; this never changes."
+ },
+ "xh_hex": {
+  "name": "Magos Hex (code HX)",
+  "role": "the machine-priest of the warship",
+  "def": "A tall thin machine-priest, about 2 metres. Heavy rust-red hooded robe whose hem is trimmed with a black-and-white cog-tooth pattern. Under the hood no human face: a brass respirator mask and a cluster of five small glowing green lenses. Four thin articulated metal tentacle-arms tipped with tools rise from his back and work the consoles on their own; one hand is a brass claw holding a tall staff topped with a half-cogwheel axe blade. Front view: lenses and mask in the hood's shadow. Side view: the hunched line of the back where the tentacle-arms attach. He speaks without any mouth movement; the green lenses flicker with his voice."
+ },
+ "xh_zero": {
+  "name": "Zero, an Iron Man (code Z0)",
+  "role": "the ancient machine sleeping under the engine",
+  "def": "A colossal ancient humanoid machine twelve metres tall. Sleek, seamless and minimal, nothing gothic: smooth gunmetal-grey and ivory-white plating with fine panel lines, long limbs, broad shoulders, a smooth faceless head with a single horizontal band of pale white light where eyes would be. Old ice and frost crust the shoulders and joints, dust streaks, a few ancient scorch marks. It moves slowly with immense weight; ice sheets slide off it. A human reaches only to its ankle. It has no mouth: when it speaks the band of light pulses."
+ },
+ "xh_loader": {
+  "name": "the yellow industrial loader exoskeleton",
+  "role": "prop reference, a three-metre walking cargo loader",
+  "def": "A three-metre walking cargo frame of scratched safety-yellow steel with worn black hazard stripes: two thick hydraulic legs with flat steel feet, two heavy hydraulic arms ending in flat two-finger clamp grippers, an open roll-cage cockpit in the chest with a padded seat, exposed hoses and pistons, one amber work lamp on the shoulder. Purely industrial, dented and oil-stained. Taller than a man, but its shoulder is only level with the captain's head."
+ },
+ "xiaoman": {
+  "name": "Xiaoman (code XM, 19 years old)",
+  "role": "Amu's apprentice",
+  "def": "Male, Chinese, 19. Tall and thin, messy overgrown black hair, pale skin that has never seen the sun, quick curious eyes. Oversized battered headphones around the neck. Costume lock: oversized olive-green field jacket with rolled sleeves and pockets full of wires."
+ },
+ "xing": {
+  "name": "Governor Xing (code XG, 50 years old)",
+  "role": "governor of the underground city",
+  "def": "Female, Chinese, 50. Grey-streaked hair in a tight neat bun, sharp cheekbones, composed guarded expression, straight posture, about 165cm. Costume lock: crisp dark charcoal uniform jacket with a high collar and a plain unmarked metal pin."
+ },
+ "moss": {
+  "name": "the MOSS terminal",
+  "role": "the central AI's physical presence",
+  "def": "A black glass terminal set into a brushed-steel wall panel with a single round camera lens glowing deep red and a thin ring of red light around it. It never moves; when it speaks the ring pulses."
+ },
+ "xh_throne": {
+  "name": "the hall of the golden throne",
+  "role": "location, lighting and blocking reference",
+  "def": "An immense dark hall of black stone and gold. At frame centre, at the top of a long flight of worn steps, a towering throne of gold machinery, pipes and cables; on it sits an ancient withered figure in tattered golden robes, utterly still, face lost in the shadow of a hood, one thin grey hand lying on the arm of the throne under a layer of dust. Shafts of golden light fall from the upper left through incense haze; candelabra and smoking braziers on the steps. At frame right in the foreground stands one guardian in ornate golden plate armour with a tall red-plumed helmet and a dark red cloak, holding a long halberd, his back half turned to the throne. Palette: gold, black, dusty amber. No text."
+ },
+ "xh_shrine": {
+  "name": "the reactor shrine deep in the battleship",
+  "role": "location, lighting and blocking reference",
+  "def": "A hot smoky chamber: a colossal circular reactor door glowing orange through its seams like an altar fills the depth of the frame, walls of brass pipes and cog wheels, long red cloth banners without writing, rows of candles on the iron floor. At frame right stands one brass console with sockets, a small speaker grille and a round green cathode screen showing an abstract waveform. Palette: ember orange, brass, black. No text."
+ }
+}

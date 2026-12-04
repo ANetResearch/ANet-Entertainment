@@ -3,12 +3,13 @@
 
   xh.py frames EP [--only s01,..] [--workers N] [--force]     storyboard frames (gravitex image model)
   xh.py videos EP [--takes a] [--only s01,..] [--workers N] [--dry] [--hd]   clips on AutoDL MiniMax H3
+  xh.py stills EP                                              one still per clip from the picked take (format 2)
   xh.py status
 
 A clip may hold several shots: each entry of shot["beats"] is one time block with its own camera,
 action and lines.  --hd uses the 1080p workflow (config autodl_xh.workflow_hd) and writes to video_hd/.
 """
-import argparse, json, os, sys, threading, time
+import argparse, json, os, re, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 import requests
 
@@ -121,6 +122,108 @@ def build_prompt(shot):
         "non_diegetic_music:", "N/A (none: unscored production sound only)"])
 
 
+# ---------- format 2: reference pictures only (location, people, props), timed shots with camera moves, voice references ----------
+SUBJ = json.load(open(os.path.join(ROOT, "series", "xinghuo", "subjects.json")))
+VOICE = {  # who -> (name used in the prompt, voice reference file key or None, how it is heard)
+    "amu": ("Amu", "amu", ""),
+    "xiaoman": ("Xiaoman", "xiaoman", ""),
+    "xiaoman_radio": ("Xiaoman (off screen)", "xiaoman", "heard thin and distorted from the small radio on Amu's shoulder; Xiaoman is not in the picture and nobody on screen moves their lips"),
+    "xing": ("Governor Xing", None, "a steady, composed middle-aged female voice"),
+    "moss": ("MOSS", "moss", "from the terminal's loudspeaker, no mouth moves"),
+    "moss_radio": ("MOSS (off screen)", "moss", "a calm emotionless synthetic voice from the small radio on Amu's shoulder; nobody on screen moves their lips"),
+    "cassius": ("Captain Cassius", "cassius", ""),
+    "vela": ("Inquisitor Vela", "vela", ""),
+    "cassius_vox": ("Captain Cassius (off screen)", "cassius", "crackling through a brass speaking horn; he is not in the picture and nobody on screen moves their lips"),
+    "hex": ("Magos Hex", "hex", "flat and metallic through the brass respirator, no mouth moves"),
+    "armor": ("The armour's machine spirit", None, "a very deep, slow, resonant synthetic voice from the small speaker grille on the armour's collar; no human mouth moves"),
+    "zero": ("Zero", "zero", "immense and calm, from the giant's chest; no mouth moves"),
+    "ship": ("The warship's machine spirit", None, "a vast slow whisper of many layered synthetic voices from the console speaker"),
+    "emperor": ("A voice", None, "a dry, ancient, barely audible male whisper that seems to come from everywhere; no mouth moves"),
+    "apoth": ("The Apothecary", None, "a deep male voice filtered through a sealed helmet speaker"),
+    "trooper": ("A helmeted warrior", None, "a deep male voice filtered through a sealed helmet speaker"),
+    "custodian": ("The golden guardian", None, "a deep, measured male voice from inside a sealed helmet"),
+}
+RET = {"location": "environment, lighting and layout retained as the location.",
+       "character": "face, build, outfit, armour and design retained; only pose and expression change.",
+       "prop": "shape, proportions and surface details retained as the prop."}
+HEAD = ("8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, "
+        "cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, "
+        "physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, "
+        "no color noise or excessive flares, no extra people beyond those described.")
+
+
+def pacing(b, t1):
+    if b.get("pace"):
+        return b["pace"]
+    slot = t1 - b["t"]
+    n = sum(len(re.sub(r"[，。！？…—、“”：； ]", "", l)) for _, l in b.get("say", []))
+    if not n:
+        return f"original speed — {slot:.1f}s of action at real speed with physical weight, nothing rushed, no slow motion"
+    need = n / 4.3 + 0.4 * len(b["say"])
+    if need > slot * 0.9:
+        return f"slightly compressed — {need:.2f}s of lines in {slot:.2f}s: action slightly lifted, lines brisk but every syllable clear, about 5 characters per second"
+    if need < slot * 0.6:
+        return f"slightly stretched — {need:.2f}s of lines in {slot:.2f}s: add breath before and between lines, play the action fully, do not slow the speech"
+    return f"original speed — {need:.2f}s of lines in {slot:.2f}s: action at real speed, lines at a normal 4.3 characters per second"
+
+
+def build_prompt2(shot):
+    """Returns (prompt, image files, audio files). Picture 1 is the location, then people, then props."""
+    import re as _re
+    dur = int(shot["dur"])
+    ids = [shot["loc"]] + [k for k, _ in shot["subj"]]
+    notes = [shot["lock"]] + [n for _, n in shot["subj"]]
+    assert len(ids) <= 6, shot["id"]
+    beats = shot["beats"]
+    auds = []
+    for b in beats:
+        for who, _ in b.get("say", []):
+            k = VOICE[who][1]
+            if k and k not in auds and len(auds) < 3:
+                auds.append(k)
+    subj, ret = [], []
+    for i, (k, note) in enumerate(zip(ids, notes)):
+        sd, kind = SUBJ[k], REFS[k]["kind"]
+        subj.append(f"<Subject {i+1}> is {sd['name']} from <Picture {i+1}>, serving as {sd['role']}. {sd['def']} {note}".strip())
+        where = "appears in all shots of this clip" if i == 0 else "appears in this clip"
+        ret.append(f"<Subject {i+1}> ({where}): fully_preserved — {RET[kind]}")
+    lines, first, last = [], None, None
+    for i, b in enumerate(beats):
+        t1 = beats[i + 1]["t"] if i + 1 < len(beats) else dur
+        txt = (f"[Shot {i+1}] At {float(b['t']):.1f}s, cut to {b['size']}, {b['move']}; pacing: {pacing(b, t1)}. {b['block']} "
+               f"Start: {b['start']} Middle: {b['mid']} End: {b['end']} Mood: {b['mood']}. Blur: {b['blur']}")
+        for who, line in b.get("say", []):
+            name, key, how = VOICE[who]
+            v = f"voice follows <Audio {auds.index(key)+1}>" if key in auds else "voice"
+            v += (", " if key in auds else ": ") + how if how else ""
+            txt += f" {name} says, <d>[Chinese] {line}</d>; {v}"
+            first = first or (name, line)
+            last = (name, line)
+        if not b.get("say"):
+            txt += " Nobody speaks in this shot."
+        if i == len(beats) - 1:
+            if last:
+                txt += f" Final line of this clip: end on \"{last[1]}\", complete the whole sentence, no cut-off; after it nobody speaks."
+            txt += f" Final frame: {shot['final']} Hold the last frame."
+        lines.append(txt)
+    summ = shot["summary"].strip()
+    if first:
+        summ += f" {first[0]} opens with \"{first[1]}\" The clip ends on \"{last[1]}\" with the whole sentence completed, no cut-off;"
+    else:
+        summ += " Nobody speaks in this clip;"
+    summ += f" final frame: {shot['final']}"
+    sound = shot["sound"].strip().rstrip(".") + ("; every line is spoken once in Mandarin Chinese with the lips in sync" if first else "; no speech, no voices") + "; no background music."
+    prompt = "\n".join(["subject_definitions:", *subj, "", "summary:", summ, "", "retention_analysis:", *ret, "",
+                        "detailed_description:", f"16:9 horizontal, single clip {dur}.0s, 24fps, {HEAD}", *lines, "",
+                        "overall_soundscape:", sound, "", "non_diegetic_music:", "N/A"])
+    return prompt, [REFS[k]["file"] for k in ids], [f"refs/voices/{k}.mp3" for k in auds]
+
+
+def audio_uri(rel):
+    import base64
+    return "data:audio/mpeg;base64," + base64.b64encode(open(os.path.join(ROOT, rel), "rb").read()).decode()
+
+
 def data_uri(rel, width, q):
     """JPEG data URI of a project image, downscaled to `width` (cached). The storyboard frame goes up at full clip width,
     identity references smaller: they only carry faces, costumes and designs."""
@@ -169,8 +272,9 @@ def run_take(name, out, shot, take, dry=False, hd=False):
     state_f = os.path.join(out, "tasks_hd" if hd else "tasks", f"{shot['id']}_{take}.json")
     if os.path.exists(mp4):
         return tag, "skip"
+    v2 = "loc" in shot
     frame = f"episodes/{name}/storyboard/{shot['id']}.png"
-    if not os.path.exists(os.path.join(ROOT, frame)):
+    if not v2 and not os.path.exists(os.path.join(ROOT, frame)):
         return tag, "NO_FRAME"
     os.makedirs(os.path.dirname(mp4), exist_ok=True)
     os.makedirs(os.path.dirname(state_f), exist_ok=True)
@@ -180,12 +284,17 @@ def run_take(name, out, shot, take, dry=False, hd=False):
     if not state.get("task_id") or state.get("status") == "FAILED":
         import random
         seed = random.Random(f"{tag}/{state.get('retries', 0)}").randint(1, 2**31 - 1)
-        prompt = build_prompt(shot)
-        refs = [r for r in shot["refs"] if r in REFS][:5]
-        images = [frame] + [REFS[r]["file"] for r in refs]
+        audios = []
+        if v2:
+            prompt, images, audios = build_prompt2(shot)
+            refs = [shot["loc"]] + [k for k, _ in shot["subj"]]
+        else:
+            prompt = build_prompt(shot)
+            refs = [r for r in shot["refs"] if r in REFS][:5]
+            images = [frame] + [REFS[r]["file"] for r in refs]
         dur = int(shot["dur"])
         if dry:
-            return tag, f"DRY {dur}s imgs={len(images)} {refs} chars={len(prompt)}\n{prompt}\n"
+            return tag, f"DRY {dur}s imgs={len(images)} auds={audios} {refs} chars={len(prompt)}\n{prompt}\n"
         cny = round(dur * price, 3)
         hold = "hold-" + tag
         with lock:
@@ -195,7 +304,9 @@ def run_take(name, out, shot, take, dry=False, hd=False):
             P.ledger_add({"event": "submit", "task_id": hold, "shot": tag, "seconds": dur, "cny": cny, "ts": time.strftime("%F %T")})
         body = {"prompt": prompt, "duration": dur, "resolution": "1080p横" if hd else "768p横", "seed": seed}
         for i, p in enumerate(images):
-            body[f"ref_image_{i}"] = data_uri(p, 1344, 86) if i == 0 else data_uri(p, 960, 80)
+            body[f"ref_image_{i}"] = data_uri(p, 1344, 86) if i == 0 else data_uri(p, 1024, 82)
+        for i, p in enumerate(audios):
+            body[f"ref_audio_{i}"] = audio_uri(p)
         try:
             # one attempt only: a POST that timed out may still have created (and billed) a task
             d = requests.post(f"{AD['base']}/{wf}", headers={"Authorization": AD["token"], "Content-Type": "application/json"},
@@ -208,7 +319,7 @@ def run_take(name, out, shot, take, dry=False, hd=False):
             return tag, f"SUBMIT_FAIL {json.dumps(d, ensure_ascii=False)[:300]}"
         tid = d["data"]["task_id"]
         P.ledger_add({"event": "submit", "task_id": tid, "shot": tag, "seconds": dur, "cny": cny, "ts": time.strftime("%F %T")})
-        state = {"task_id": tid, "shot": tag, "take": take, "workflow": wf, "duration": dur, "seed": seed, "images": images, "ref_ids": refs,
+        state = {"task_id": tid, "shot": tag, "take": take, "workflow": wf, "duration": dur, "seed": seed, "images": images, "audios": audios, "ref_ids": refs,
                  "prompt": prompt, "status": "QUEUED", "submitted": time.strftime("%F %T"),
                  "retries": state.get("retries", 0) + (1 if state.get("status") == "FAILED" else 0)}
         json.dump(state, open(state_f, "w"), ensure_ascii=False, indent=1)
@@ -252,6 +363,22 @@ def cmd_videos(a):
     print(f"xinghuo spent ¥{done:.2f}, pending ¥{pending:.2f}, budget ¥{AD['budget_cny']}", flush=True)
 
 
+def cmd_stills(a):
+    """Format 2 has no storyboard frames: grab one still per clip from the picked take (used by the site and the export)."""
+    import subprocess
+    name, ep, out = load_ep(a.ep)
+    pf = os.path.join(out, "picks.json"); picks = json.load(open(pf)) if os.path.exists(pf) else {}
+    os.makedirs(os.path.join(out, "storyboard"), exist_ok=True)
+    for s in ep["shots"]:
+        mp4 = os.path.join(out, "video", f"{s['id']}_{picks.get(s['id'], 'a')}.mp4")
+        if not os.path.exists(mp4):
+            print("missing", mp4); continue
+        t = ep.get("poster_t", 1.5) if s["id"] == ep.get("poster") else s.get("still_t", min(1.5, s["dur"] / 2))
+        subprocess.run([os.path.join(ROOT, "tools", "ffmpeg"), "-v", "error", "-y", "-ss", str(t), "-i", mp4, "-frames:v", "1",
+                        os.path.join(out, "storyboard", f"{s['id']}.png")], check=True)
+    print(name, "stills done")
+
+
 def cmd_status(a):
     done, pending = spent()
     print(f"xinghuo spent ¥{done:.2f}, pending ¥{pending:.2f}, budget ¥{AD['budget_cny']}")
@@ -264,6 +391,7 @@ if __name__ == "__main__":
     p.add_argument("--only", default=""); p.add_argument("--force", action="store_true"); p.set_defaults(fn=cmd_frames)
     p = sub.add_parser("videos"); p.add_argument("ep"); p.add_argument("--takes", default="a"); p.add_argument("--workers", type=int, default=6)
     p.add_argument("--only", default=""); p.add_argument("--dry", action="store_true"); p.add_argument("--hd", action="store_true"); p.set_defaults(fn=cmd_videos)
+    p = sub.add_parser("stills"); p.add_argument("ep"); p.set_defaults(fn=cmd_stills)
     p = sub.add_parser("status"); p.set_defaults(fn=cmd_status)
     a = ap.parse_args()
     a.fn(a)
