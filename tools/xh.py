@@ -66,6 +66,10 @@ def cmd_frames(a):
     name, ep, out = load_ep(a.ep)
     jobs = []
     for s in ep["shots"]:
+        if "segs" in s:
+            jobs.append({"id": s["id"], "out": f"episodes/{name}/storyboard/{s['id']}.png", "prompt": frame_prompt3(s), "size": "2048x1152",
+                         "inputs": [REFS[r]["file"] for r in s["fr"][:4]]})
+            continue
         rs = [r for r in s.get("frame_refs", s["refs"]) if r in REFS][:4]
         legend = "; ".join(f"reference image {i+1} = {REFS[r]['en_name']}" for i, r in enumerate(rs))
         prompt = (s.get("frame_safe") or s["frame"]).strip() + " Layout: " + s["blocking"].strip() + (f" ({legend})" if legend else "") + ST
@@ -219,6 +223,78 @@ def build_prompt2(shot):
     return prompt, [REFS[k]["file"] for k in ids], [f"refs/voices/{k}.mp3" for k in auds]
 
 
+# ---------- format 3 (ai-manju-skills, xingji-manju): one generation per shot, storyboard frame first, then the video block ----------
+ASSET = json.load(open(os.path.join(ROOT, "series", "xinghuo", "assets.json")))
+ZH = {"amu": "阿牧", "xiaoman": "小满", "xiaoman_radio": "小满", "xing": "邢总督", "moss": "MOSS", "moss_radio": "MOSS", "cassius": "卡修斯", "cassius_vox": "卡修斯",
+      "vela": "薇拉", "vela_vox": "薇拉", "hex": "赫克斯", "armor": "盔甲机魂", "zero": "零号", "emperor": "王座上的声音", "trooper": "战士", "apoth": "药剂师"}
+HOWZH = {"xiaoman_radio": "从阿牧肩头的小电台里传出，失真发薄，画面里没有人张嘴", "moss": "从闸门上的扩音器传出，平静没有情绪的合成男声，画面里没有人张嘴",
+         "moss_radio": "从阿牧肩头的小电台里传出，平静的合成男声，画面里没有人张嘴", "cassius_vox": "从通讯器里传出，带电流杂音，画面里没有人张嘴",
+         "vela_vox": "从盔甲领口的通讯器里传出，冷而轻的女声带电流杂音，画面里没有人张嘴", "hex": "隔着黄铜呼吸面罩的金属嗓，没有嘴，绿色镜片随声音闪烁",
+         "armor": "极低沉缓慢的合成声，从盔甲领口的小喇叭里传出，卡修斯闭着嘴", "zero": "巨大、平静、低沉的合成声，从巨人胸腔里传出，没有嘴，光带随声音脉动",
+         "emperor": "干枯苍老、几乎听不见的男声耳语，没有人张嘴", "trooper": "隔着头盔扬声器的低沉男声", "apoth": "隔着头盔扬声器的低沉男声"}
+VKEY = {"amu": "amu", "xiaoman": "xiaoman", "xiaoman_radio": "xiaoman", "moss": "moss", "moss_radio": "moss", "cassius": "cassius", "cassius_vox": "cassius",
+        "vela": "vela", "vela_vox": "vela", "hex": "hex", "zero": "zero"}
+STYLE_F = ("风格：大制作真人实拍科幻战争史诗的电影剧照（不是概念图，不是游戏渲染，不是插画），大画幅电影机，主体对焦锐利，细微胶片颗粒，深黑，冰原冷蓝白光对撞余烬橙与烛火金，"
+           "体积雾，前中后景层次分明，表面有真实磨损、烟灰与划痕。只出现写到的人物和物体，不多出任何人。人物、机器、舰船、场景与参考图保持一致。16:9横构图，无文字，无字幕，无水印。")
+STYLE_V = ("[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，"
+           "动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]")
+RULES = ("参考图使用规则：\n分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。\n"
+         "角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。\n"
+         "道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。")
+
+
+def frame_prompt3(shot):
+    rs = shot["fr"][:4]
+    legend = "｜".join(f"参考图{i+1}＝{ASSET[r]['code']} {ASSET[r]['zh']}（{ASSET[r]['anchor']}）" for i, r in enumerate(rs))
+    a = shot["A"]
+    return f"参考：{legend}\n画面：{a['pic']} 表情：{a.get('face', '无')}。\n机位：{a['cam']}\n光线：{a['light']}\n{STYLE_F}"
+
+
+def build_prompt3(shot):
+    """Video block in the xingji-manju layout ({{Mixed N}} written as <Picture N>). Returns (prompt, images, audios)."""
+    refs = shot.get("refs", [])[:5]
+    auds = []
+    for g in shot["segs"]:
+        for who, _ in g.get("say", []):
+            k = VKEY.get(who)
+            if k and k not in auds and len(auds) < 3:
+                auds.append(k)
+    anchor = ["分镜首帧 的参考图是 <Picture 1>"]
+    cast = []
+    for i, r in enumerate(refs):
+        a = ASSET[r]; kind = "角色" if a["code"][0] in "PJ" else "道具"
+        anchor.append(f"{kind} {a['zh']} 的参考图是 <Picture {i+2}>")
+        cast.append(f"{a['zh']}，{a['h']}" if a["h"] else a["zh"])
+    for i, k in enumerate(auds):
+        anchor.append(f"{ZH[k]} 的音色参考是 <Audio {i+1}>")
+    blocks, spoke = [], False
+    for g in shot["segs"]:
+        t0, t1 = g["t"]
+        pic = g["pic"].strip()
+        for who, line in g.get("say", []):
+            spoke = True
+            k = VKEY.get(who)
+            v = f"音色跟随 <Audio {auds.index(k)+1}>" if k in auds else "音色"
+            how = HOWZH.get(who)
+            pic += f" {ZH[who]}说：“{line}”（普通话，口语，自然语速，只说一遍；{v}{'，' + how if how else ''}）"
+        must = g.get("must", "").strip()
+        if g.get("say"):
+            if not any(w in HOWZH for w, _ in g["say"]):
+                must = (must + " 口型对齐台词，说完整句，不抢不拖。").strip()
+        else:
+            must = (must + " 本段没有人说话，所有人闭口。").strip()
+        blocks.append(f"{t0:g}-{t1:g}秒：\n画面：{pic}\n禁止：{g['no'].strip()}\n约束：{must}\n站位与朝向：{g['pos'].strip()}\n运镜：{g['cam'].strip()}\n音效：{g['snd'].strip()}")  # the skill's closing gist line (这段大概是…) is left out: the model reads it aloud as narration
+    keep = list(shot.get("keep", [])) + ["人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。", "不生成任何字幕、文字和水印。",
+                                         "只有现场声和动作音效，没有背景音乐。" + ("" if spoke else "全程无人说话。")]
+    parts = ["资产图锚定：", *anchor, ""]
+    if cast:
+        parts += ["出场角色：", *cast, "", "---", ""]
+    parts += ["背景场景：", shot["bg"].strip(), "", "---", "", RULES, "", "---", "", f"本镜时长{int(shot['dur'])}秒，16:9横屏。", "", "\n\n".join(blocks), "", "---", "",
+              "输出约束：", *[f"{i+1}. {k}" for i, k in enumerate(keep)], "", STYLE_V]
+    frame = f"episodes/{shot['_ep']}/storyboard/{shot['id']}.png"
+    return "\n".join(parts), [frame] + [REFS[r]["file"] for r in refs], [f"refs/voices/{k}.mp3" for k in auds]
+
+
 def audio_uri(rel):
     import base64
     return "data:audio/mpeg;base64," + base64.b64encode(open(os.path.join(ROOT, rel), "rb").read()).decode()
@@ -273,6 +349,13 @@ def run_take(name, out, shot, take, dry=False, hd=False):
     if os.path.exists(mp4):
         return tag, "skip"
     v2 = "loc" in shot
+    v3 = "segs" in shot
+    shot["_ep"] = name
+    if v3:
+        sub, tag = "video", f"{name}/{shot['id']}_{take}"
+        mp4 = os.path.join(out, sub, f"{shot['id']}_{take}.mp4"); state_f = os.path.join(out, "tasks", f"{shot['id']}_{take}.json")
+        if os.path.exists(mp4):
+            return tag, "skip"
     frame = f"episodes/{name}/storyboard/{shot['id']}.png"
     if not v2 and not os.path.exists(os.path.join(ROOT, frame)):
         return tag, "NO_FRAME"
@@ -285,7 +368,10 @@ def run_take(name, out, shot, take, dry=False, hd=False):
         import random
         seed = random.Random(f"{tag}/{state.get('retries', 0)}").randint(1, 2**31 - 1)
         audios = []
-        if v2:
+        if v3:
+            prompt, images, audios = build_prompt3(shot)
+            refs = shot.get("refs", [])[:5]
+        elif v2:
             prompt, images, audios = build_prompt2(shot)
             refs = [shot["loc"]] + [k for k, _ in shot["subj"]]
         else:
@@ -304,7 +390,7 @@ def run_take(name, out, shot, take, dry=False, hd=False):
             P.ledger_add({"event": "submit", "task_id": hold, "shot": tag, "seconds": dur, "cny": cny, "ts": time.strftime("%F %T")})
         body = {"prompt": prompt, "duration": dur, "resolution": "1080p横" if hd else "768p横", "seed": seed}
         for i, p in enumerate(images):
-            body[f"ref_image_{i}"] = data_uri(p, 1344, 86) if i == 0 else data_uri(p, 1024, 82)
+            body[f"ref_image_{i}"] = data_uri(p, 1920 if hd else 1344, 88 if hd else 86) if i == 0 else data_uri(p, 1024, 82)
         for i, p in enumerate(audios):
             body[f"ref_audio_{i}"] = audio_uri(p)
         try:

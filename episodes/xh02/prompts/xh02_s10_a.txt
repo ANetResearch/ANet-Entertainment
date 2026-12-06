@@ -1,30 +1,56 @@
-# xh02 s10_a  workflow=minimax_h3_adl_int8  duration=12s  seed=764872162
-# input images: ['refs/locations/xh_surface.png', 'refs/characters/xh_cassius.png', 'refs/characters/xh_marine.png', 'refs/characters/amu.png']
-# voice references: ['refs/voices/cassius.mp3', 'refs/voices/xiaoman.mp3']
+# xh02 s10_a  workflow=minimax_h3_adl_int8_1080p  duration=5s  seed=764872162
+# input images: ['episodes/xh02/storyboard/s10.png', 'refs/characters/xh_zero.png', 'refs/characters/xh_cassius.png']
+# voice references: []
 
-subject_definitions:
-<Subject 1> is the ice plain at the foot of the planetary engine (night, blowing snow) from <Picture 1>, serving as location, lighting and blocking reference. A frozen plain at night. Background, frame centre to frame left: a mountain-sized planetary engine firing a blue-white plasma column straight up into a black sky; the column is the key light, cold blue-white, coming from deep background. Midground: the heavy steel gate of an underground city set into a low ridge, warm sodium lamps along its top. Ground: hard blue-grey ice with wind-polished ridges, drifting powder snow at ankle height. Scattered steel floodlight pylons and one tall lattice communications mast; three black teardrop-shaped drop capsules with open petal doors stand smoking in shallow craters, ember-orange glow inside them. Palette: blue-white, black, ember orange. No signs, plates or any text. Blocking lock: the engine and its plasma column stay in the background; Amu and Luosi always on frame left facing right; the giant machine Zero stands behind Amu at frame left-centre; Cassius and his warriors always on frame right facing left; these sides never swap.
-<Subject 2> is Captain Cassius (code CA, appears about 50) from <Picture 2>, serving as the space-knight captain, the antagonist of this episode. Male, a 2.4-metre genetically enhanced super-soldier. Shaved head, broad heavy-boned weathered face, three small metal studs above the right eyebrow, a pale scar across the bridge of the nose, cold grey eyes, a mouth set like a line. Front view: massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips. Side view: huge rounded shoulder plates, the left one bearing a small orange flame inside a ring; a small speaker grille on the armour collar under the jaw. Back view: a bulky power pack with two round exhaust vents breathing heat haze. Costume lock: helmet off for the whole episode; a long chain-toothed sword at the left hip; a heavy blocky pistol in the right gauntlet when drawn. Every step is heavy and cracks the ice; armour joints growl. State lock: helmet off, bare head. His right gauntlet is off; his right hand is bare.
-<Subject 3> is an Ember Sons warrior (code ES, helmeted) from <Picture 3>, serving as the captain's squad. A 2.4-metre armoured super-soldier in the same charcoal-black powered plate armour with ember-orange trim and the flame-in-ring emblem on the left shoulder plate, wearing a sealed helmet with a blunt snout-like breathing grille and two glowing red eye lenses; no face is ever visible. Bulky power pack with two round vents on the back. They move in unison, slow and heavy. Several identical warriors may appear; all match this picture. Four of them stand behind the captain.
-<Subject 4> is Amu (code AM, 34 years old) from <Picture 4>, serving as the protagonist, a communications maintenance engineer. Male, Chinese, 34. Lean face, short messy black hair, a thin old scar through the left eyebrow, light stubble, tired intelligent eyes, slightly chapped lips. About 176cm, wiry build, shoulders a little rounded from desk work; he moves economically and never strikes a hero pose. Front view: tool pouch strapped diagonally across the chest, a small radio clipped on the left shoulder strap. Side view: stubble along the jaw, coverall collar turned up. Back view: grey panel across the shoulders with scuffed reflective strips. Costume lock: worn orange-and-grey insulated work coverall + canvas chest tool pouch + fingerless thermal gloves + heavy work boots; frost on shoulders and stubble when outdoors. Next to an armoured giant he reaches only to its chest plate. State lock: frost on his shoulders and stubble, breath steams.
+资产图锚定：
+分镜首帧 的参考图是 <Picture 1>
+角色 零号（铁人） 的参考图是 <Picture 2>
+角色 卡修斯 的参考图是 <Picture 3>
 
-summary:
-The captain lays his bare hand on the ice and understands they pushed Terra away; the apprentice asks what else they should have done; one by one the giants kneel to the ground itself. Captain Cassius opens with "你们把泰拉……推走了？" The clip ends on "不然呢，留那儿等死啊？" with the whole sentence completed, no cut-off; final frame: high wide shot: five armoured giants kneeling with their hands on the ice at frame right, Amu standing alone at frame left.
+出场角色：
+零号（铁人），高12米，人只到它脚踝
+卡修斯，身高240cm，凡人只到他胸甲
 
-retention_analysis:
-<Subject 1> (appears in all shots of this clip): fully_preserved — environment, lighting and layout retained as the location.
-<Subject 2> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 3> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 4> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
+---
 
-detailed_description:
-16:9 horizontal, single clip 12.0s, 24fps, 8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, no color noise or excessive flares, no extra people beyond those described.
-[Shot 1] At 0.0s, cut to close-up, slow tilt down from his face to his bare hand on the ice; pacing: original speed — 3.5s of action at real speed with physical weight, nothing rushed, no slow motion. Cassius at frame right, sinking to one knee. Start: he pulls off his right gauntlet. Middle: he lays his bare palm flat on the ice; frost creeps over his fingers and he does not pull away. End: his hand stays, trembling slightly. Mood: a pilgrim touching the shrine. Blur: blowing snow is soft. Nobody speaks in this shot.
-[Shot 2] At 3.5s, cut to close-up, slow push-in on his face, the plume reflected in his eyes; pacing: original speed — 2.26s of lines in 3.50s: action at real speed, lines at a normal 4.3 characters per second. Cassius at frame right, looking toward the engine in the background. Start: the blue-white light of the plume shines in his eyes. Middle: his lips move before the sound comes. End: his voice breaks on the last word. Mood: heartbreak and wonder. Blur: background blue blur. Captain Cassius says, <d>[Chinese] 你们把泰拉……推走了？</d>; voice follows <Audio 1>
-[Shot 3] At 7.0s, cut to wide shot, the camera cranes up and back as the line kneels in a wave; pacing: slightly stretched — 2.49s of lines in 5.00s: add breath before and between lines, play the action fully, do not slow the speech. Cassius kneeling at frame right, four warriors behind him, Amu standing at frame left. Start: the radio on Amu's shoulder crackles. Middle: behind the captain the warriors kneel one after another, each laying a hand on the ice. End: five giants kneel to the ground; Amu stands alone, awkward, not knowing where to look. Mood: reverence, with one embarrassed witness. Blur: snow drifts across the foreground. Xiaoman (off screen) says, <d>[Chinese] 不然呢，留那儿等死啊？</d>; voice follows <Audio 2>, heard thin and distorted from the small radio on Amu's shoulder; Xiaoman is not in the picture and nobody on screen moves their lips Final line of this clip: end on "不然呢，留那儿等死啊？", complete the whole sentence, no cut-off; after it nobody speaks. Final frame: high wide shot: five armoured giants kneeling with their hands on the ice at frame right, Amu standing alone at frame left. Hold the last frame.
+背景场景：
+S01 行星发动机脚下的夜间冰原：正北（画面纵深）是山一样大的行星发动机，蓝白色等离子光柱直冲夜空，是全场主光；西侧（画左）四百米外是地下城闸门，东侧（画右）是三枚冒着余烬的黑色空降舱；冰面蓝灰，吹雪贴地流动。
 
-overall_soundscape:
-Wind, a gauntlet unlatching, a thin distorted radio voice, heavy armour kneeling one after another; every line is spoken once in Mandarin Chinese with the lips in sync; no background music.
+---
 
-non_diegetic_music:
-N/A
+参考图使用规则：
+分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。
+角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。
+道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。
+
+---
+
+本镜时长5秒，16:9横屏。
+
+0-2.5秒：
+画面：中景。链锯剑的锯齿在两根巨大的手指之间空转，擦出火星，却一丝也切不进去；卡修斯吊在剑上晃。
+禁止：禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：本段没有人说话，所有人闭口。
+站位与朝向：零号的手在画面上方，卡修斯落向画面右下。
+运镜：镜头缓慢上摇，从吊着的卡修斯到那两根手指。
+音效：锯齿刮擦合金的尖啸。
+这段大概是铁人用两根手指捏住了链锯剑。
+
+2.5-5秒：
+画面：手指轻轻一错，剑身啪地断成两截；卡修斯握着半截断剑摔下来，重重砸在冰面上，砸出一个浅坑。
+禁止：禁止血。 禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：本段没有人说话，所有人闭口。
+站位与朝向：零号的手在画面上方，卡修斯落向画面右下。
+运镜：镜头随他坠落急速下摇，落地时一震。
+音效：金属断裂的脆响，重物砸在冰上的闷响。
+这段大概是链锯剑被掰断，卡修斯摔在冰上。
+
+---
+
+输出约束：
+1. 零号高十二米，人只到它的脚踝。
+2. 人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。
+3. 不生成任何字幕、文字和水印。
+4. 只有现场声和动作音效，没有背景音乐。全程无人说话。
+
+[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]

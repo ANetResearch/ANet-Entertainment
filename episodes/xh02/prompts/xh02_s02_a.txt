@@ -1,29 +1,48 @@
-# xh02 s02_a  workflow=minimax_h3_adl_int8  duration=11s  seed=440659293
-# input images: ['refs/locations/xh_bridge.png', 'refs/characters/xh_vela.png', 'refs/characters/xh_hex.png']
-# voice references: ['refs/voices/vela.mp3', 'refs/voices/hex.mp3']
+# xh02 s02_a  workflow=minimax_h3_adl_int8_1080p  duration=5s  seed=440659293
+# input images: ['episodes/xh02/storyboard/s02.png', 'refs/characters/amu.png', 'refs/characters/xiaoman.png']
+# voice references: ['refs/voices/xiaoman.mp3']
 
-subject_definitions:
-<Subject 1> is the battleship's cathedral bridge (candle light) from <Picture 1>, serving as location, lighting and blocking reference. A vast gothic command bridge: a ribbed vault of dark iron, at the far end a towering pointed-arch viewport filled by a frozen white planet dotted with blue-white plumes (cold key light from the viewport). Along both sides tiers of brass consoles with round green cathode screens showing only abstract waveforms. Clusters of dripping candles and hanging censers give warm gold fill and drifting smoke. In the centre a raised command pulpit with an iron railing, reached by five steps. Palette: black iron, brass gold, cold blue-white. No text on any screen or banner. Blocking lock: the viewport is in the depth of the frame; Vela on the pulpit at frame centre, Hex at the consoles on frame left; these sides never swap.
-<Subject 2> is Inquisitor Vela (code VE, about 40) from <Picture 2>, serving as the inquisitor who commands the warship. Female, about 40. Pale sharp-boned face, thin lips, ice-blue eyes with a level merciless stare, silver-white hair in a tight braid over the right shoulder. About 172cm, very straight posture, almost no gestures. Front view: long black leather greatcoat with a high stiff collar and crimson lining over a polished steel breastplate, a palm-sized red enamel badge shaped like a tall pillar with three short crossbars on the chest. Side view: wide-brimmed black hat shadowing the eyes, the braid falling forward. Back view: the long coat hanging straight to the boots, hat brim level. Costume lock: hat on, black gloves on, an ornate heavy pistol holstered at the right hip; this never changes. She stands on the raised command pulpit, gloved hands on the iron railing.
-<Subject 3> is Magos Hex (code HX) from <Picture 3>, serving as the machine-priest of the warship. A tall thin machine-priest, about 2 metres. Heavy rust-red hooded robe whose hem is trimmed with a black-and-white cog-tooth pattern. Under the hood no human face: a brass respirator mask and a cluster of five small glowing green lenses. Four thin articulated metal tentacle-arms tipped with tools rise from his back and work the consoles on their own; one hand is a brass claw holding a tall staff topped with a half-cogwheel axe blade. Front view: lenses and mask in the hood's shadow. Side view: the hunched line of the back where the tentacle-arms attach. He speaks without any mouth movement; the green lenses flicker with his voice. He stands at the brass console at frame left below the pulpit.
+资产图锚定：
+分镜首帧 的参考图是 <Picture 1>
+角色 阿牧 的参考图是 <Picture 2>
+角色 小满 的参考图是 <Picture 3>
+小满 的音色参考是 <Audio 1>
 
-summary:
-On the bridge the detonation never comes; the machine-priest has to say that the torpedo was caught, by a forbidden Iron Man. Inquisitor Vela opens with "鱼雷呢？" The clip ends on "禁忌。黄金时代的铁人。" with the whole sentence completed, no cut-off; final frame: extreme close-up of the green lenses under the hood, dimmed.
+出场角色：
+阿牧，身高176cm
+小满，身高183cm，瘦高
 
-retention_analysis:
-<Subject 1> (appears in all shots of this clip): fully_preserved — environment, lighting and layout retained as the location.
-<Subject 2> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 3> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
+---
 
-detailed_description:
-16:9 horizontal, single clip 11.0s, 24fps, 8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, no color noise or excessive flares, no extra people beyond those described.
-[Shot 1] At 0.0s, cut to medium shot, slow push-in from below the pulpit; pacing: slightly stretched — 1.10s of lines in 2.80s: add breath before and between lines, play the action fully, do not slow the speech. Vela at frame centre on the pulpit, the viewport behind her. Start: she watches the planet; no flash comes. Middle: her fingers tighten on the railing. End: she speaks without turning her head. Mood: impatience under ice. Blur: candles in the foreground are gold discs. Inquisitor Vela says, <d>[Chinese] 鱼雷呢？</d>; voice follows <Audio 1>
-[Shot 2] At 2.8s, cut to medium close-up, a slow pan down from the pulpit railing to Hex at the console; pacing: slightly stretched — 1.56s of lines in 2.70s: add breath before and between lines, play the action fully, do not slow the speech. Hex at frame left, hood lowered. Start: his tentacle-arms curl inward like a dying spider. Middle: his hooded head stays down. End: the green lenses dim. Mood: a servant afraid of his own report. Blur: green screen glow blurs in the foreground. Magos Hex says, <d>[Chinese] 它……被接住了。</d>; voice follows <Audio 2>, flat and metallic through the brass respirator, no mouth moves
-[Shot 3] At 5.5s, cut to close-up, the camera arcs a quarter circle around her face as she finally turns; pacing: slightly stretched — 1.10s of lines in 2.10s: add breath before and between lines, play the action fully, do not slow the speech. Vela at frame centre, turning toward frame left. Start: her eyes narrow by a hair. Middle: she turns her head and looks down at him. End: she waits. Mood: dangerous quiet. Blur: the viewport behind her is a pale blur. Inquisitor Vela says, <d>[Chinese] 被什么？</d>; voice follows <Audio 1>
-[Shot 4] At 7.6s, cut to extreme close-up, slow push-in under the hood; pacing: original speed — 2.49s of lines in 3.40s: action at real speed, lines at a normal 4.3 characters per second. the cluster of green lenses fills the frame. Start: the lenses tremble. Middle: they flicker out of rhythm. End: they dim almost to nothing. Mood: a forbidden word. Blur: the brass mask edge is soft. Magos Hex says, <d>[Chinese] 禁忌。黄金时代的铁人。</d>; voice follows <Audio 2>, flat and metallic through the brass respirator, no mouth moves Final line of this clip: end on "禁忌。黄金时代的铁人。", complete the whole sentence, no cut-off; after it nobody speaks. Final frame: extreme close-up of the green lenses under the hood, dimmed. Hold the last frame.
+背景场景：
+S02 地下城闸门外：二十米高的对开钢闸门嵌在冰脊里，门楣一排暖黄钠灯，门框右侧齐人高处嵌着MOSS的红色镜头，门框上方一只灰色扩音器；门前是压实的冰面。
 
-overall_soundscape:
-Reverberant hall, candle flutter, a slow machine hum, a faint electronic buzz under the priest's voice; every line is spoken once in Mandarin Chinese with the lips in sync; no background music.
+---
 
-non_diegetic_music:
-N/A
+参考图使用规则：
+分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。
+角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。
+道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。
+
+---
+
+本镜时长5秒，16:9横屏。
+
+0-5秒：
+画面：全景。鱼雷的引擎还在喷火往下压，零号的腿又往冰里陷了一截，冰面的裂缝朝两人脚下爬过来；小满撑起上半身朝上看，喊得破了音。 小满说：“它撑不住了！”（普通话，口语，自然语速，只说一遍；音色跟随 <Audio 1>）
+禁止：禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：口型对齐台词，说完整句，不抢不拖。
+站位与朝向：阿牧和小满在画左下，零号的腿在画右纵深。
+运镜：手持，镜头随冰面的震动晃，快速推近小满。
+音效：引擎的持续轰鸣，冰层崩裂声，风压的呼啸。
+这段大概是鱼雷还在往下压，零号在下陷。
+
+---
+
+输出约束：
+1. 零号高十二米，人只到它的脚踝。
+2. 人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。
+3. 不生成任何字幕、文字和水印。
+4. 只有现场声和动作音效，没有背景音乐。
+
+[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]

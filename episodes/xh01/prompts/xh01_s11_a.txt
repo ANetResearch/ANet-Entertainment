@@ -1,29 +1,45 @@
-# xh01 s11_a  workflow=minimax_h3_adl_int8  duration=13s  seed=2107459444
-# input images: ['refs/locations/xh_bridge.png', 'refs/characters/xh_vela.png', 'refs/characters/xh_hex.png']
-# voice references: ['refs/voices/vela.mp3', 'refs/voices/hex.mp3']
+# xh01 s11_a  workflow=minimax_h3_adl_int8_1080p  duration=4s  seed=2107459444
+# input images: ['episodes/xh01/storyboard/s11.png', 'refs/characters/xh_cassius.png']
+# voice references: ['refs/voices/cassius.mp3']
 
-subject_definitions:
-<Subject 1> is the battleship's cathedral bridge (candle light) from <Picture 1>, serving as location, lighting and blocking reference. A vast gothic command bridge: a ribbed vault of dark iron, at the far end a towering pointed-arch viewport filled by a frozen white planet dotted with blue-white plumes (cold key light from the viewport). Along both sides tiers of brass consoles with round green cathode screens showing only abstract waveforms. Clusters of dripping candles and hanging censers give warm gold fill and drifting smoke. In the centre a raised command pulpit with an iron railing, reached by five steps. Palette: black iron, brass gold, cold blue-white. No text on any screen or banner. Blocking lock: the viewport is in the depth of the frame; Vela on the pulpit at frame centre, Hex at the consoles on frame left, Cassius on frame right; these sides never swap.
-<Subject 2> is Inquisitor Vela (code VE, about 40) from <Picture 2>, serving as the inquisitor who commands the warship. Female, about 40. Pale sharp-boned face, thin lips, ice-blue eyes with a level merciless stare, silver-white hair in a tight braid over the right shoulder. About 172cm, very straight posture, almost no gestures. Front view: long black leather greatcoat with a high stiff collar and crimson lining over a polished steel breastplate, a palm-sized red enamel badge shaped like a tall pillar with three short crossbars on the chest. Side view: wide-brimmed black hat shadowing the eyes, the braid falling forward. Back view: the long coat hanging straight to the boots, hat brim level. Costume lock: hat on, black gloves on, an ornate heavy pistol holstered at the right hip; this never changes. She stands on the raised command pulpit, gloved hands on the iron railing.
-<Subject 3> is Magos Hex (code HX) from <Picture 3>, serving as the machine-priest of the warship. A tall thin machine-priest, about 2 metres. Heavy rust-red hooded robe whose hem is trimmed with a black-and-white cog-tooth pattern. Under the hood no human face: a brass respirator mask and a cluster of five small glowing green lenses. Four thin articulated metal tentacle-arms tipped with tools rise from his back and work the consoles on their own; one hand is a brass claw holding a tall staff topped with a half-cogwheel axe blade. Front view: lenses and mask in the hood's shadow. Side view: the hunched line of the back where the tentacle-arms attach. He speaks without any mouth movement; the green lenses flicker with his voice. He works the brass console at frame left below the pulpit.
+资产图锚定：
+分镜首帧 的参考图是 <Picture 1>
+角色 卡修斯 的参考图是 <Picture 2>
+卡修斯 的音色参考是 <Audio 1>
 
-summary:
-Told the captain is lost, Vela orders the extermination torpedo; the torpedo refuses to load because it is queueing for a handshake; she orders it pushed by hand. Inquisitor Vela opens with "连长失联。不必等了。旋风鱼雷，装填。" The clip ends on "那就用手推。" with the whole sentence completed, no cut-off; final frame: close-up of Vela, one corner of her mouth lifted, eyes cold.
+出场角色：
+卡修斯，身高240cm，凡人只到他胸甲
 
-retention_analysis:
-<Subject 1> (appears in all shots of this clip): fully_preserved — environment, lighting and layout retained as the location.
-<Subject 2> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 3> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
+---
 
-detailed_description:
-16:9 horizontal, single clip 13.0s, 24fps, 8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, no color noise or excessive flares, no extra people beyond those described.
-[Shot 1] At 0.0s, cut to low-angle medium shot, the camera cranes up from a cluster of candles to Vela on the pulpit; pacing: original speed — 3.66s of lines in 4.50s: action at real speed, lines at a normal 4.3 characters per second. candles in the foreground bottom, Vela at frame centre above, the viewport behind her. Start: candle flames fill the bottom of the frame. Middle: the crane rises to her; her gloved fingers rest on the railing, her face still. End: she gives the order without raising her voice. Mood: calm execution. Blur: the candles fall out of focus as the camera rises. Inquisitor Vela says, <d>[Chinese] 连长失联。不必等了。旋风鱼雷，装填。</d>; voice follows <Audio 1>
-[Shot 2] At 4.5s, cut to medium shot, slow pan left across the brass console to Hex; pacing: original speed — 2.49s of lines in 3.50s: action at real speed, lines at a normal 4.3 characters per second. Hex at frame left, his tentacle-arms over the console. Start: four metal tentacle-arms flick across switches. Middle: they stop moving one by one. End: his hooded head turns slowly up toward the pulpit at frame right. Mood: a machine that has met something new. Blur: green screen glow blurs in the foreground. Magos Hex says, <d>[Chinese] 审判官……鱼雷拒绝装填。</d>; voice follows <Audio 2>, flat and metallic through the brass respirator, no mouth moves
-[Shot 3] At 8.0s, cut to extreme close-up, slow push-in into the shadow of the hood; pacing: slightly compressed — 2.26s of lines in 2.50s: action slightly lifted, lines brisk but every syllable clear, about 5 characters per second. the cluster of five green lenses fills the frame. Start: the lenses glow steadily. Middle: they flicker out of rhythm with each other. End: one lens irises wide. Mood: heresy spoken aloud. Blur: the brass mask edge is soft. Magos Hex says, <d>[Chinese] 它说，它在排队握手。</d>; voice follows <Audio 2>, flat and metallic through the brass respirator, no mouth moves
-[Shot 4] At 10.5s, cut to close-up, very slow push-in, frontal; pacing: original speed — 1.56s of lines in 2.50s: action at real speed, lines at a normal 4.3 characters per second. Vela at frame centre under the hat brim. Start: her face is perfectly still. Middle: one corner of her mouth lifts very slowly; her eyes stay cold. End: she speaks almost gently. Mood: amusement without warmth. Blur: the viewport behind her is a pale blur. Inquisitor Vela says, <d>[Chinese] 那就用手推。</d>; voice follows <Audio 1> Final line of this clip: end on "那就用手推。", complete the whole sentence, no cut-off; after it nobody speaks. Final frame: close-up of Vela, one corner of her mouth lifted, eyes cold. Hold the last frame.
+背景场景：
+S03 战舰教堂式舰桥：黑铁肋拱顶，纵深尽头是尖拱巨窗，窗外是冰封的白色行星（冷蓝主光来自舷窗）；中央是五级台阶的指挥讲坛，两侧是黄铜控制台和成簇的蜡烛（暖金辅光）。
 
-overall_soundscape:
-Reverberant hall, candle flutter, ticking brass switches falling silent one by one, a faint electronic buzz under the priest's voice; every line is spoken once in Mandarin Chinese with the lips in sync; no background music.
+---
 
-non_diegetic_music:
-N/A
+参考图使用规则：
+分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。
+角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。
+道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。
+
+---
+
+本镜时长4秒，16:9横屏。
+
+0-4秒：
+画面：中景。卡修斯抬起头，拳头在胸甲上重重一磕，站起身来，盔甲关节发出低吼，他转身大步朝画右走出画面。 卡修斯说：“遵命。”（普通话，口语，自然语速，只说一遍；音色跟随 <Audio 1>）
+禁止：禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：口型对齐台词，说完整句，不抢不拖。
+站位与朝向：卡修斯在画右面朝画左。
+运镜：镜头随他起身上摇，再跟着他转身横摇。
+音效：拳头砸在胸甲上的闷响，伺服电机的吼声，沉重的脚步。
+这段大概是卡修斯领命出发。
+
+---
+
+输出约束：
+1. 人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。
+2. 不生成任何字幕、文字和水印。
+3. 只有现场声和动作音效，没有背景音乐。
+
+[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]

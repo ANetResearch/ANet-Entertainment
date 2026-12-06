@@ -63,7 +63,7 @@ for n in range(1, 13):
     img(frame(v, 21), f"{PUB}/series/ep{n:02d}.jpg", 640, 76, crop=16 / 9)
     has = os.path.exists(f"{W}/release/ep{n:02d}.srt")
     if has: vtt(f"{W}/release/ep{n:02d}.srt", f"{PUB}/series/ep{n:02d}.zh.vtt")
-    eps.append({"n": n, "title": d["title"], "concept": d["concept"].split("：")[0], "logline": d["logline"], "seconds": dur(v), "shots": len(d["shots"]),
+    eps.append({"n": n, "title": d["title"], "concept": d["concept"].split("：")[0], "logline": d.get("logline") or next(e["logline"] for e in xo["episodes"] if e["no"] == n), "seconds": dur(v), "shots": len(d["shots"]),
                 "size_mb": round(os.path.getsize(v) / 1e6), "src": f"{REL}/series-v1/ep{n:02d}.mp4", "poster": f"media/series/ep{n:02d}.jpg",
                 "subtitles": f"media/series/ep{n:02d}.zh.vtt" if has else None})
 img(frame(f"{W}/release/ep09.mp4", 40), f"{PUB}/series/poster.jpg", 960, 80, crop=16 / 9)
@@ -91,7 +91,7 @@ out["lab_zm_u24"] = lab
 xo = json.load(open(f"{W}/series/xinghuo/outline.json"))
 WHO = {"amu": "阿牧", "xiaoman": "小满", "xiaoman_radio": "小满（电台）", "xing": "邢总督", "moss": "MOSS", "moss_radio": "MOSS（电台）", "cassius": "卡修斯",
        "cassius_vox": "卡修斯（通话）", "vela": "薇拉", "hex": "赫克斯", "armor": "动力甲机魂", "zero": "零号", "apoth": "药剂师", "trooper": "战士", "ship": "战舰机魂",
-       "emperor": "帝皇", "custodian": "禁军"}
+       "emperor": "王座上的声音", "custodian": "禁军", "vela_vox": "薇拉（通话）"}
 xo["shot"] = {}; xeps = []
 for n in range(1, 61):
     f = f"{W}/series/xinghuo/ep{n:02d}.json"
@@ -100,6 +100,10 @@ for n in range(1, 61):
     for s in d["shots"]:
         sb = f"{W}/episodes/xh{n:02d}/storyboard/{s['id']}.png"
         if os.path.exists(sb): img(sb, f"{PUB}/xinghuo/sb/ep{n:02d}_{s['id']}.jpg", 320, 70, crop=16 / 9)
+        if "segs" in s:      # format 3: one storyboard shot per clip
+            shots.append({"id": s["id"], "dur": s["dur"], "name": s["name"], "poster": f"media/xinghuo/sb/ep{n:02d}_{s['id']}.jpg",
+                          "moves": [g["cam"] for g in s["segs"]], "lines": [[WHO.get(w, w), l] for g in s["segs"] for w, l in g.get("say", [])]})
+            continue
         shots.append({"id": s["id"], "dur": s["dur"], "poster": f"media/xinghuo/sb/ep{n:02d}_{s['id']}.jpg",
                       "moves": [f"{b['size']} · {b['move']}" for b in s["beats"] if "move" in b],
                       "lines": [[WHO[w], l] for b in s["beats"] for w, l in b.get("say", [])]})
@@ -111,7 +115,7 @@ for n in range(1, 61):
         srt = f"{W}/release/xinghuo/xh{n:02d}.srt"
         if os.path.exists(srt): vtt(srt, f"{PUB}/xinghuo/ep{n:02d}.zh.vtt")
         act = next(a for a in xo["acts"] if a["range"][0] <= n <= a["range"][1])
-        xeps.append({"n": n, "title": d["title"], "concept": f"第{'一二三四五'[act['no'] - 1]}幕 {act['title']}", "logline": d["logline"], "seconds": dur(v), "shots": len(d["shots"]),
+        xeps.append({"n": n, "title": d["title"], "concept": f"第{'一二三四五'[act['no'] - 1]}幕 {act['title']}", "logline": d.get("logline") or next(e["logline"] for e in xo["episodes"] if e["no"] == n), "seconds": dur(v), "shots": len(d["shots"]),
                      "size_mb": round(os.path.getsize(v) / 1e6), "src": f"media/xinghuo/ep{n:02d}.mp4", "poster": f"media/xinghuo/ep{n:02d}.jpg",
                      "subtitles": f"media/xinghuo/ep{n:02d}.zh.vtt" if os.path.exists(srt) else None})
 _p1 = json.load(open(f"{W}/series/xinghuo/ep01.json")).get("poster", "s09")

@@ -1,26 +1,47 @@
-# xh01 s14_a  workflow=minimax_h3_adl_int8  duration=10s  seed=676782861
-# input images: ['refs/locations/xh_vault.png', 'refs/characters/xh_zero.png']
+# xh01 s14_a  workflow=minimax_h3_adl_int8_1080p  duration=5s  seed=676782861
+# input images: ['episodes/xh01/storyboard/s14.png', 'refs/characters/xh_cassius.png', 'refs/characters/xh_marine.png']
 # voice references: []
 
-subject_definitions:
-<Subject 1> is the vault of sleeping Iron Men under the engine foundations from <Picture 1>, serving as location and lighting reference. A cavern of ice and ancient concrete so long it fades into darkness. Two facing rows of twelve-metre humanoid machines of smooth gunmetal-grey and ivory plating stand shoulder to shoulder, faceless heads bowed, crusted with frost and grey dust. The only light is a faint cold shaft falling from far above; fine dust and ice crystals drift in it. Palette: grey, ivory, cold blue. Empty of people. No text. Blocking lock: the two rows of giants recede into the depth of the frame; the nearest one stands at frame right.
-<Subject 2> is Zero, an Iron Man (code Z0) from <Picture 2>, serving as the ancient machine sleeping under the engine. A colossal ancient humanoid machine twelve metres tall. Sleek, seamless and minimal, nothing gothic: smooth gunmetal-grey and ivory-white plating with fine panel lines, long limbs, broad shoulders, a smooth faceless head with a single horizontal band of pale white light where eyes would be. Old ice and frost crust the shoulders and joints, dust streaks, a few ancient scorch marks. It moves slowly with immense weight; ice sheets slide off it. A human reaches only to its ankle. It has no mouth: when it speaks the band of light pulses. The nearest machine at frame right; head bowed, band of light dark until the last shot.
+资产图锚定：
+分镜首帧 的参考图是 <Picture 1>
+角色 卡修斯 的参考图是 <Picture 2>
+角色 余烬之子战士 的参考图是 <Picture 3>
 
-summary:
-Deep under the engine, among rows of sleeping giants, one bowed head lifts and a band of white light ignites. Nobody speaks in this clip; final frame: close-up of the faceless head with its band of white light fully lit.
+出场角色：
+卡修斯，身高240cm，凡人只到他胸甲
+余烬之子战士，身高240cm
 
-retention_analysis:
-<Subject 1> (appears in all shots of this clip): fully_preserved — environment, lighting and layout retained as the location.
-<Subject 2> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
+---
 
-detailed_description:
-16:9 horizontal, single clip 10.0s, 24fps, 8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, no color noise or excessive flares, no extra people beyond those described.
-[Shot 1] At 0.0s, cut to low-angle wide shot, slow dolly forward along the row; pacing: original speed — 4.0s of action at real speed with physical weight, nothing rushed, no slow motion. frosted giants pass on both sides of the frame. Start: dust drifts down through the shaft of cold light. Middle: giant after giant slides past in the gloom, heads bowed. End: the dolly slows in front of the nearest one at frame right. Mood: a tomb. Blur: the far end of the vault dissolves into darkness. Nobody speaks in this shot.
-[Shot 2] At 4.0s, cut to medium shot, slow push-in on the bowed head; pacing: original speed — 3.0s of action at real speed with physical weight, nothing rushed, no slow motion. the faceless head at frame right. Start: frost cracks along its neck. Middle: plates of old ice slide off the shoulder and shatter on the floor. End: the head lifts a few degrees. Mood: something very old waking. Blur: falling ice blurs in the foreground. Nobody speaks in this shot.
-[Shot 3] At 7.0s, cut to close-up, locked, then a very slow push-in; pacing: original speed — 3.0s of action at real speed with physical weight, nothing rushed, no slow motion. the smooth faceless head fills the frame. Start: the face is dark. Middle: a single horizontal band of pale white light ignites from the centre outward. End: the light steadies and brightens; dust glows in front of it. Mood: awake. Blur: dust motes in the foreground are soft glowing points. Nobody speaks in this shot. Final frame: close-up of the faceless head with its band of white light fully lit. Hold the last frame.
+背景场景：
+S01 行星发动机脚下的夜间冰原：正北（画面纵深）是山一样大的行星发动机，蓝白色等离子光柱直冲夜空，是全场主光；西侧（画左）四百米外是地下城闸门，东侧（画右）是三枚冒着余烬的黑色空降舱；冰面蓝灰，吹雪贴地流动。
 
-overall_soundscape:
-Deep silence, dripping water, ice cracking and shattering, a very low rising power hum. No voices, no speech of any kind; no speech, no voices; no background music.
+---
 
-non_diegetic_music:
-N/A
+参考图使用规则：
+分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。
+角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。
+道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。
+
+---
+
+本镜时长5秒，16:9横屏。
+
+0-5秒：
+画面：中全景。卡修斯迈出舱门，每一步都把冰面踩出裂纹；四名战士以同样的节奏跟在后面，蒸汽从盔甲上往下淌。他们越走越近，直到胸甲占满画面。
+禁止：禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：步伐缓慢沉重，整齐。 本段没有人说话，所有人闭口。
+站位与朝向：五人从画右走向画左和镜头。
+运镜：镜头在膝盖高度向后退，始终被他们逼着走。
+音效：极沉的脚步一下一下，冰面开裂，盔甲伺服低吼。
+这段大概是五个两米四的巨人走上冰原。
+
+---
+
+输出约束：
+1. 卡修斯全程不戴头盔；战士全程戴头盔。
+2. 人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。
+3. 不生成任何字幕、文字和水印。
+4. 只有现场声和动作音效，没有背景音乐。全程无人说话。
+
+[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]

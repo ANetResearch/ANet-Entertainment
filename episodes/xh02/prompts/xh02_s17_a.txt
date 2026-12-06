@@ -1,24 +1,45 @@
-# xh02 s17_a  workflow=minimax_h3_adl_int8  duration=11s  seed=1529323812
-# input images: ['refs/locations/xh_throne.png']
-# voice references: []
+# xh02 s17_a  workflow=minimax_h3_adl_int8_1080p  duration=4s  seed=1529323812
+# input images: ['episodes/xh02/storyboard/s17.png', 'refs/characters/amu.png']
+# voice references: ['refs/voices/amu.mp3']
 
-subject_definitions:
-<Subject 1> is the hall of the golden throne from <Picture 1>, serving as location, lighting and blocking reference. An immense dark hall of black stone and gold. At frame centre, at the top of a long flight of worn steps, a towering throne of gold machinery, pipes and cables; on it sits an ancient withered figure in tattered golden robes, utterly still, face lost in the shadow of a hood, one thin grey hand lying on the arm of the throne under a layer of dust. Shafts of golden light fall from the upper left through incense haze; candelabra and smoking braziers on the steps. At frame right in the foreground stands one guardian in ornate golden plate armour with a tall red-plumed helmet and a dark red cloak, holding a long halberd, his back half turned to the throne. Palette: gold, black, dusty amber. No text. Blocking lock: the throne and the seated figure at frame centre high above; the golden guardian at frame right in the foreground with his back half turned to the throne.
+资产图锚定：
+分镜首帧 的参考图是 <Picture 1>
+角色 阿牧 的参考图是 <Picture 2>
+阿牧 的音色参考是 <Audio 1>
 
-summary:
-Far away, in the hall of the golden throne, a hand that has not moved for ten thousand years lifts one finger; a whisper says: you came back. A voice opens with "……回来了。" The clip ends on "……回来了。" with the whole sentence completed, no cut-off; final frame: the seated figure on the throne with golden light swelling behind it, face in shadow.
+出场角色：
+阿牧，身高176cm
 
-retention_analysis:
-<Subject 1> (appears in all shots of this clip): fully_preserved — environment, lighting and layout retained as the location.
+---
 
-detailed_description:
-16:9 horizontal, single clip 11.0s, 24fps, 8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, no color noise or excessive flares, no extra people beyond those described.
-[Shot 1] At 0.0s, cut to wide shot, very slow push-in up the steps toward the throne; pacing: original speed — 3.5s of action at real speed with physical weight, nothing rushed, no slow motion. the throne at frame centre, the guardian at frame right. Start: nothing moves; dust drifts through shafts of golden light. Middle: incense smoke curls across the steps. End: the push-in continues toward the thin hand on the arm of the throne. Mood: ten thousand years of stillness. Blur: the guardian in the foreground is soft. Nobody speaks in this shot.
-[Shot 2] At 3.5s, cut to extreme close-up, locked macro, a tiny push-in; pacing: original speed — 3.0s of action at real speed with physical weight, nothing rushed, no slow motion. the thin grey hand on the gold arm of the throne fills the frame. Start: the hand lies as still as stone under a grey layer of dust. Middle: one finger lifts. End: it taps down once; dust falls from the knuckle. Mood: the impossible. Blur: the gold behind is soft. Nobody speaks in this shot.
-[Shot 3] At 6.5s, cut to medium shot, a fast whip pan to the guardian, then a slow tilt up past him to the throne; pacing: slightly stretched — 1.10s of lines in 4.50s: add breath before and between lines, play the action fully, do not slow the speech. the guardian at frame right; the throne above. Start: the guardian's helmet snaps round toward the throne; the halberd shakes in his grip. Middle: the tilt climbs to the seated figure; golden light swells slowly behind it. End: a whisper fills the hall; the figure's face stays in shadow and no mouth moves. Mood: dread and hope together. Blur: the halberd blade is soft in the foreground. A voice says, <d>[Chinese] ……回来了。</d>; voice: a dry, ancient, barely audible male whisper that seems to come from everywhere; no mouth moves Final line of this clip: end on "……回来了。", complete the whole sentence, no cut-off; after it nobody speaks. Final frame: the seated figure on the throne with golden light swelling behind it, face in shadow. Hold the last frame.
+背景场景：
+S01 行星发动机脚下的夜间冰原：正北（画面纵深）是山一样大的行星发动机，蓝白色等离子光柱直冲夜空，是全场主光；西侧（画左）四百米外是地下城闸门，东侧（画右）是三枚冒着余烬的黑色空降舱；冰面蓝灰，吹雪贴地流动。
 
-overall_soundscape:
-Vast silent hall, faint drip, a single dry tap, armour rattling, a barely audible ancient whisper with long reverberation; every line is spoken once in Mandarin Chinese with the lips in sync; no background music.
+---
 
-non_diegetic_music:
-N/A
+参考图使用规则：
+分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。
+角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。
+道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。
+
+---
+
+本镜时长4秒，16:9横屏。
+
+0-4秒：
+画面：近景。阿牧吸了吸鼻子，用下巴朝他点了点，说完转身就走，朝画左摆了摆手。 阿牧说：“谁稀罕你的命。起来，地上凉。”（普通话，口语，自然语速，只说一遍；音色跟随 <Audio 1>）
+禁止：禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：口型对齐台词，说完整句，不抢不拖。
+站位与朝向：阿牧在画左面朝画右下，卡修斯在画右前景。
+运镜：轻微手持，他转身时随他向左摇。
+音效：吸鼻子的声音，踩冰的脚步。
+这段大概是阿牧不要他的命。
+
+---
+
+输出约束：
+1. 人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。
+2. 不生成任何字幕、文字和水印。
+3. 只有现场声和动作音效，没有背景音乐。
+
+[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]

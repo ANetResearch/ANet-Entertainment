@@ -1,31 +1,47 @@
-# xh01 s06_a  workflow=minimax_h3_adl_int8  duration=14s  seed=844331568
-# input images: ['refs/locations/xh_surface.png', 'refs/characters/xh_cassius.png', 'refs/characters/amu.png', 'refs/props/prop_node.png']
-# voice references: ['refs/voices/cassius.mp3', 'refs/voices/amu.mp3']
+# xh01 s06_a  workflow=minimax_h3_adl_int8_1080p  duration=4s  seed=844331568
+# input images: ['episodes/xh01/storyboard/s06.png', 'refs/characters/xiaoman.png', 'refs/characters/luosi.png']
+# voice references: ['refs/voices/xiaoman.mp3']
 
-subject_definitions:
-<Subject 1> is the ice plain at the foot of the planetary engine (night, blowing snow) from <Picture 1>, serving as location, lighting and blocking reference. A frozen plain at night. Background, frame centre to frame left: a mountain-sized planetary engine firing a blue-white plasma column straight up into a black sky; the column is the key light, cold blue-white, coming from deep background. Midground: the heavy steel gate of an underground city set into a low ridge, warm sodium lamps along its top. Ground: hard blue-grey ice with wind-polished ridges, drifting powder snow at ankle height. Scattered steel floodlight pylons and one tall lattice communications mast; three black teardrop-shaped drop capsules with open petal doors stand smoking in shallow craters, ember-orange glow inside them. Palette: blue-white, black, ember orange. No signs, plates or any text. Blocking lock: the engine and its plasma column stay in the background; Amu and Luosi always on frame left facing right, Cassius and his warriors always on frame right facing left; these sides never swap. They face each other eight metres apart.
-<Subject 2> is Captain Cassius (code CA, appears about 50) from <Picture 2>, serving as the space-knight captain, the antagonist of this episode. Male, a 2.4-metre genetically enhanced super-soldier. Shaved head, broad heavy-boned weathered face, three small metal studs above the right eyebrow, a pale scar across the bridge of the nose, cold grey eyes, a mouth set like a line. Front view: massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips. Side view: huge rounded shoulder plates, the left one bearing a small orange flame inside a ring; a small speaker grille on the armour collar under the jaw. Back view: a bulky power pack with two round exhaust vents breathing heat haze. Costume lock: helmet off for the whole episode; a long chain-toothed sword at the left hip; a heavy blocky pistol in the right gauntlet when drawn. Every step is heavy and cracks the ice; armour joints growl. State lock: helmet off, bare head, chain-sword at the left hip. A heavy blocky pistol in his right gauntlet.
-<Subject 3> is Amu (code AM, 34 years old) from <Picture 3>, serving as the protagonist, a communications maintenance engineer. Male, Chinese, 34. Lean face, short messy black hair, a thin old scar through the left eyebrow, light stubble, tired intelligent eyes, slightly chapped lips. About 176cm, wiry build, shoulders a little rounded from desk work; he moves economically and never strikes a hero pose. Front view: tool pouch strapped diagonally across the chest, a small radio clipped on the left shoulder strap. Side view: stubble along the jaw, coverall collar turned up. Back view: grey panel across the shoulders with scuffed reflective strips. Costume lock: worn orange-and-grey insulated work coverall + canvas chest tool pouch + fingerless thermal gloves + heavy work boots; frost on shoulders and stubble when outdoors. Next to an armoured giant he reaches only to its chest plate. State lock: frost on his shoulders and stubble, breath steams.
-<Subject 4> is the handmade ANET node box from <Picture 4>, serving as prop reference, the thing Amu shakes hands with. A palm-wide device built from an old dented steel ammunition tin: a salvaged circuit board visible under a scratched clear cover, a small heat sink, three tiny indicator LEDs (two red, one white), a thumb-sized monochrome screen that shows only a waveform line, a short screw-on antenna. A worn round sticker of a red speech bubble with a white smiley on the lid. Must read as a real hand-made object: solder blobs, tape, scratches. Held in one gloved hand. Prohibited: glowing holograms, touch screens, any readable text. Amu lifts it in his right hand; its white LED blinks.
+资产图锚定：
+分镜首帧 的参考图是 <Picture 1>
+角色 小满 的参考图是 <Picture 2>
+角色 螺丝 的参考图是 <Picture 3>
+小满 的音色参考是 <Audio 1>
 
-summary:
-The captain aims at Amu and names the machine a sin; Amu raises the node and says handshake first; the trigger clicks dead and the armour locks solid. Captain Cassius opens with "凡人。你身后那台机器，是罪。" The clip ends on "先握手，再说话。" with the whole sentence completed, no cut-off; final frame: Cassius frozen in mid-stride at frame right, pistol arm locked half-raised, only his eyes alive.
+出场角色：
+小满，身高183cm，瘦高
+螺丝，高45cm，只到阿牧膝盖
 
-retention_analysis:
-<Subject 1> (appears in all shots of this clip): fully_preserved — environment, lighting and layout retained as the location.
-<Subject 2> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 3> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 4> (appears in this clip): fully_preserved — shape, proportions and surface details retained as the prop.
+---
 
-detailed_description:
-16:9 horizontal, single clip 14.0s, 24fps, 8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, no color noise or excessive flares, no extra people beyond those described.
-[Shot 1] At 0.0s, cut to low-angle medium close-up, slow push-in along the barrel of the pistol toward his face; pacing: original speed — 2.96s of lines in 4.50s: action at real speed, lines at a normal 4.3 characters per second. Cassius at frame right, pistol levelled toward frame left. Start: he raises the huge pistol in one hand and levels it. Middle: his eyes are flat and merciless above the sights. End: his armoured finger settles on the trigger. Mood: judgement. Blur: the muzzle in the foreground is a dark soft circle. Captain Cassius says, <d>[Chinese] 凡人。你身后那台机器，是罪。</d>; voice follows <Audio 1>
-[Shot 2] At 4.5s, cut to medium close-up, slow push-in, slightly handheld, frontal three-quarter; pacing: slightly stretched — 1.80s of lines in 4.00s: add breath before and between lines, play the action fully, do not slow the speech. Amu at frame left, facing frame right, the plasma column behind his shoulder. Start: he breathes out a long cloud of frost. Middle: he lifts the small node to chest height as if showing a ticket. End: he holds it there, steady, eyes on the giant. Mood: calm, almost polite. Blur: the gate lights behind him are warm bokeh. Amu says, <d>[Chinese] 先握手，再说话。</d>; voice follows <Audio 2>
-[Shot 3] At 8.5s, cut to extreme close-up, locked macro, a tiny slow push-in; pacing: original speed — 2.5s of action at real speed with physical weight, nothing rushed, no slow motion. the armoured index finger on the trigger fills the frame, barrel pointing to frame left. Start: the finger squeezes the trigger. Middle: nothing but a dry click; a small red indicator on the pistol goes dark. End: the finger squeezes again; another click. Mood: disbelief. Blur: everything but the finger and trigger is blurred. Nobody speaks in this shot.
-[Shot 4] At 11.0s, cut to medium shot, slow orbit around him from his right side to his front; pacing: original speed — 3.0s of action at real speed with physical weight, nothing rushed, no slow motion. Cassius at frame right, frozen in mid-stride. Start: he tries to step forward. Middle: his armour locks: knee joint grinding to a stop, arm fixed half-raised. End: only his eyes move, flicking down to his own locked arm. Mood: a giant caged in his own armour. Blur: the ice plain rotates softly behind him. Nobody speaks in this shot. Final line of this clip: end on "先握手，再说话。", complete the whole sentence, no cut-off; after it nobody speaks. Final frame: Cassius frozen in mid-stride at frame right, pistol arm locked half-raised, only his eyes alive. Hold the last frame.
+背景场景：
+S01 行星发动机脚下的夜间冰原：正北（画面纵深）是山一样大的行星发动机，蓝白色等离子光柱直冲夜空，是全场主光；西侧（画左）四百米外是地下城闸门，东侧（画右）是三枚冒着余烬的黑色空降舱；冰面蓝灰，吹雪贴地流动。
 
-overall_soundscape:
-Wind, armour servos, two dry metallic clicks, a descending electronic whine as the armour locks, creaking metal under strain; every line is spoken once in Mandarin Chinese with the lips in sync; no background music.
+---
 
-non_diegetic_music:
-N/A
+参考图使用规则：
+分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。
+角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。
+道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。
+
+---
+
+本镜时长4秒，16:9横屏。
+
+0-4秒：
+画面：中近景。影子从画右扫过来盖住小满的脸，他往后退了半步，一屁股坐在冰上，手指着天；螺丝倒车退到他腿后面。 小满说：“那……那是啥玩意儿？！”（普通话，口语，自然语速，只说一遍；音色跟随 <Audio 1>）
+禁止：禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：口型对齐台词，说完整句，不抢不拖。
+站位与朝向：小满和螺丝在画左，面朝画右上方。
+运镜：镜头快速推近到他的脸。
+音效：次声低吼持续，螺丝两声短促的滴声。
+这段大概是小满被头顶的战舰吓得坐倒。
+
+---
+
+输出约束：
+1. 人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。
+2. 不生成任何字幕、文字和水印。
+3. 只有现场声和动作音效，没有背景音乐。
+
+[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]

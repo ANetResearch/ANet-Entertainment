@@ -14,7 +14,7 @@ import { asset, clock } from "@/lib/format"
 import { useLink } from "@/lib/router"
 
 type Ep = (typeof x.episodes)[number]
-type Shot = { id: string; dur: number; poster: string; moves?: string[]; lines: string[][] }
+type Shot = { id: string; dur: number; name?: string; poster: string; moves?: string[]; lines: string[][] }
 const shot = x.shot as Record<string, { seconds: number; shots: Shot[] }>
 const filmed = works.find((w) => w.id === "xinghuo")?.episodes?.map((e) => e.n) ?? []
 
@@ -33,10 +33,10 @@ function Screenplay({ n }: { n: number }) {
   return (
     <figure className="mt-5 rounded-[18px] bg-background px-3 pt-4 pb-3 sm:px-5">
       <h4 className="text-[15px] font-bold tracking-[-0.02em]">分镜台词本</h4>
-      <p className="mt-[3px] mb-2 text-[11.5px] text-muted-foreground">{s.shots.length} 个片段 · {clock(s.seconds)} · 每个片段内含多个镜头 · 图取自成片</p>
+      <p className="mt-[3px] mb-2 text-[11.5px] text-muted-foreground">{s.shots.length} 镜 · 素材 {clock(s.seconds)} · 一镜一张分镜稿，以它为首帧生成 · 成片按台词修剪</p>
       <Table>
         <TableHeader>
-          <TableRow><TableHead className="w-14">时间</TableHead><TableHead className="w-28">画面</TableHead><TableHead>台词</TableHead><TableHead className="hidden w-[38%] md:table-cell">镜头与运镜</TableHead></TableRow>
+          <TableRow><TableHead className="w-14">时间</TableHead><TableHead className="w-40">分镜</TableHead><TableHead>台词</TableHead><TableHead className="hidden w-[38%] md:table-cell">镜头与运镜</TableHead></TableRow>
         </TableHeader>
         <TableBody>
           {s.shots.map((c) => {
@@ -45,8 +45,9 @@ function Screenplay({ n }: { n: number }) {
             return (
               <TableRow key={c.id}>
                 <TableCell className="tnum align-top text-muted-foreground">{clock(at)}</TableCell>
-                <TableCell className="align-top"><img src={asset(c.poster)} alt="" loading="lazy" className="aspect-video w-24 rounded-md object-cover" /></TableCell>
+                <TableCell className="align-top"><img src={asset(c.poster)} alt="" loading="lazy" className="aspect-video w-36 rounded-md object-cover" /></TableCell>
                 <TableCell className="align-top whitespace-normal">
+                  {c.name ? <p className="mb-1 text-[11.5px] text-muted-foreground"><span className="tnum mr-1.5 font-bold">{c.id.slice(1)}</span>{c.name}</p> : null}
                   {c.lines.length ? c.lines.map(([who, line], i) => (
                     <p key={i} className="leading-relaxed"><span className="mr-2 text-xs font-bold text-muted-foreground">{who}</span>{line}</p>
                   )) : <span className="text-xs text-muted-foreground">无对白</span>}

@@ -1,28 +1,38 @@
-# xh01 s12_a  workflow=minimax_h3_adl_int8  duration=11s  seed=401899884
-# input images: ['refs/locations/xh_torpedo.png', 'refs/locations/xh_ship.png', 'refs/locations/xh_surface.png']
+# xh01 s12_a  workflow=minimax_h3_adl_int8_1080p  duration=4s  seed=401899884
+# input images: ['episodes/xh01/storyboard/s12.png']
 # voice references: []
 
-subject_definitions:
-<Subject 1> is the torpedo bay deep in the battleship from <Picture 1>, serving as location, lighting and blocking reference. A very long ribbed iron vault receding into darkness. Along the centre, on greased rails, lies one black iron torpedo as large as a railway locomotive, blunt nose pointing into frame depth toward a circular launch tube. Rows of thick iron chains hang from both walls; braziers and candle clusters give ember-orange light from the sides, steam leaks from floor grates. Palette: black iron, ember orange. No markings, no text. Blocking lock: the torpedo lies along the centre of the bay pointing into the depth of the frame.
-<Subject 2> is the Imperial battleship above the frozen Earth from <Picture 2>, serving as location and design reference. An eight-kilometre gothic cathedral warship of dark iron seen in space: an armoured plough-blade prow, rows of spires and flying buttresses along the spine, gun batteries on the flanks, thousands of tiny amber window lights, huge engine bells glowing orange at the stern. Below it the night side of a frozen white Earth dotted with dozens of blue-white engine plumes. Light: cold planet-shine from below, amber from its own windows. It must read as a real physical ship with soot, weld seams and scale, never a toy. No lettering, no insignia text. Seen from outside along its flank in the second shot; in the third it is a dark shape in the sky.
-<Subject 3> is the ice plain at the foot of the planetary engine (night, blowing snow) from <Picture 3>, serving as location, lighting and blocking reference. A frozen plain at night. Background, frame centre to frame left: a mountain-sized planetary engine firing a blue-white plasma column straight up into a black sky; the column is the key light, cold blue-white, coming from deep background. Midground: the heavy steel gate of an underground city set into a low ridge, warm sodium lamps along its top. Ground: hard blue-grey ice with wind-polished ridges, drifting powder snow at ankle height. Scattered steel floodlight pylons and one tall lattice communications mast; three black teardrop-shaped drop capsules with open petal doors stand smoking in shallow craters, ember-orange glow inside them. Palette: blue-white, black, ember orange. No signs, plates or any text. The third shot is on this ice plain, looking up.
+资产图锚定：
+分镜首帧 的参考图是 <Picture 1>
 
-summary:
-Hooded labourers drag the torpedo into its tube by chain; it launches and becomes a new star falling toward the ice plain. Nobody speaks in this clip; final frame: a growing white star beside the dark warship, falling straight toward the ice plain.
+背景场景：
+S01 行星发动机脚下的夜间冰原：正北（画面纵深）是山一样大的行星发动机，蓝白色等离子光柱直冲夜空，是全场主光；西侧（画左）四百米外是地下城闸门，东侧（画右）是三枚冒着余烬的黑色空降舱；冰面蓝灰，吹雪贴地流动。
 
-retention_analysis:
-<Subject 1> (appears in all shots of this clip): fully_preserved — environment, lighting and layout retained as the location.
-<Subject 2> (appears in this clip): fully_preserved — environment, lighting and layout retained as the location.
-<Subject 3> (appears in this clip): fully_preserved — environment, lighting and layout retained as the location.
+---
 
-detailed_description:
-16:9 horizontal, single clip 11.0s, 24fps, 8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, no color noise or excessive flares, no extra people beyond those described.
-[Shot 1] At 0.0s, cut to wide shot, low tracking shot gliding along the flank of the torpedo toward the launch tube; pacing: original speed — 4.0s of action at real speed with physical weight, nothing rushed, no slow motion. the torpedo along frame centre; two rows of hooded labourers in rust-red rags haul chains on both sides, faces hidden. Start: chains snap taut. Middle: the rows heave together; the locomotive-sized torpedo grinds forward on its rails. End: its blunt nose slides into the circular tube. Mood: grim, medieval. Blur: chains in the foreground swing past, blurred. Nobody speaks in this shot.
-[Shot 2] At 4.0s, cut to wide shot in space, the camera follows the torpedo out of the tube and pans down with it toward the white planet; pacing: original speed — 3.5s of action at real speed with physical weight, nothing rushed, no slow motion. the warship's flank at frame top, the planet below. Start: a white flash at the launch tube. Middle: the torpedo leaves the hull and dives, engine burning. End: it shrinks to a hard white point above the planet. Mood: irreversible. Blur: the hull sharp, the planet softly glowing. Nobody speaks in this shot.
-[Shot 3] At 7.5s, cut to low-angle wide shot, from the ice, a slow tilt up from the horizon to the sky; pacing: original speed — 3.5s of action at real speed with physical weight, nothing rushed, no slow motion. the engine at frame centre, the dark ship above. Start: the ice plain and the frozen line of warriors, tiny. Middle: the tilt finds a new star beside the warship. End: the star grows brighter and larger, falling straight toward camera. Mood: the sky itself coming down. Blur: blowing snow in the foreground is soft. Nobody speaks in this shot. Final frame: a growing white star beside the dark warship, falling straight toward the ice plain. Hold the last frame.
+参考图使用规则：
+分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。
+角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。
+道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。
 
-overall_soundscape:
-Chains rattling and groaning in unison, iron wheels grinding on rails, a deep launch thump, then thin wind on the ice. No voices at all; no speech, no voices; no background music.
+---
 
-non_diegetic_music:
-N/A
+本镜时长4秒，16:9横屏。
+
+0-4秒：
+画面：远景。十个舱体拖着火越坠越快，从小点变成拳头大，尖啸着朝镜头压下来；最前面一个几乎扑满画面。
+禁止：禁止出现人物。 禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：本段没有人说话，所有人闭口。
+站位与朝向：战舰在上，舱体朝镜头坠落。
+运镜：镜头固定后微微后仰，最后一下剧烈震动。
+音效：由远及近的尖啸，空气被撕开的轰鸣。
+这段大概是十枚空降舱砸向冰原。
+
+---
+
+输出约束：
+1. 人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。
+2. 不生成任何字幕、文字和水印。
+3. 只有现场声和动作音效，没有背景音乐。全程无人说话。
+
+[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]

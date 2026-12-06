@@ -1,30 +1,46 @@
-# xh02 s01_a  workflow=minimax_h3_adl_int8  duration=12s  seed=1225167974
-# input images: ['refs/locations/xh_surface.png', 'refs/characters/xh_zero.png', 'refs/characters/amu.png', 'refs/characters/xh_cassius.png']
-# voice references: ['refs/voices/amu.mp3']
+# xh02 s01_a  workflow=minimax_h3_adl_int8_1080p  duration=5s  seed=1225167974
+# input images: ['episodes/xh02/storyboard/s01.png', 'refs/characters/xh_zero.png']
+# voice references: []
 
-subject_definitions:
-<Subject 1> is the ice plain at the foot of the planetary engine (night, blowing snow) from <Picture 1>, serving as location, lighting and blocking reference. A frozen plain at night. Background, frame centre to frame left: a mountain-sized planetary engine firing a blue-white plasma column straight up into a black sky; the column is the key light, cold blue-white, coming from deep background. Midground: the heavy steel gate of an underground city set into a low ridge, warm sodium lamps along its top. Ground: hard blue-grey ice with wind-polished ridges, drifting powder snow at ankle height. Scattered steel floodlight pylons and one tall lattice communications mast; three black teardrop-shaped drop capsules with open petal doors stand smoking in shallow craters, ember-orange glow inside them. Palette: blue-white, black, ember orange. No signs, plates or any text. Blocking lock: the engine and its plasma column stay in the background; Amu and Luosi always on frame left facing right; the giant machine Zero stands behind Amu at frame left-centre; Cassius and his warriors always on frame right facing left; these sides never swap. The torpedo, a black iron cylinder as large as a railway locomotive with a burning engine, falls from the top of the frame.
-<Subject 2> is Zero, an Iron Man (code Z0) from <Picture 2>, serving as the ancient machine sleeping under the engine. A colossal ancient humanoid machine twelve metres tall. Sleek, seamless and minimal, nothing gothic: smooth gunmetal-grey and ivory-white plating with fine panel lines, long limbs, broad shoulders, a smooth faceless head with a single horizontal band of pale white light where eyes would be. Old ice and frost crust the shoulders and joints, dust streaks, a few ancient scorch marks. It moves slowly with immense weight; ice sheets slide off it. A human reaches only to its ankle. It has no mouth: when it speaks the band of light pulses. It stands at its full twelve metres; a human reaches only to its ankle. It stands at frame centre and raises both arms to the sky.
-<Subject 3> is Amu (code AM, 34 years old) from <Picture 3>, serving as the protagonist, a communications maintenance engineer. Male, Chinese, 34. Lean face, short messy black hair, a thin old scar through the left eyebrow, light stubble, tired intelligent eyes, slightly chapped lips. About 176cm, wiry build, shoulders a little rounded from desk work; he moves economically and never strikes a hero pose. Front view: tool pouch strapped diagonally across the chest, a small radio clipped on the left shoulder strap. Side view: stubble along the jaw, coverall collar turned up. Back view: grey panel across the shoulders with scuffed reflective strips. Costume lock: worn orange-and-grey insulated work coverall + canvas chest tool pouch + fingerless thermal gloves + heavy work boots; frost on shoulders and stubble when outdoors. Next to an armoured giant he reaches only to its chest plate. State lock: frost on his shoulders and stubble, breath steams. At its foot on frame left.
-<Subject 4> is Captain Cassius (code CA, appears about 50) from <Picture 4>, serving as the space-knight captain, the antagonist of this episode. Male, a 2.4-metre genetically enhanced super-soldier. Shaved head, broad heavy-boned weathered face, three small metal studs above the right eyebrow, a pale scar across the bridge of the nose, cold grey eyes, a mouth set like a line. Front view: massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips. Side view: huge rounded shoulder plates, the left one bearing a small orange flame inside a ring; a small speaker grille on the armour collar under the jaw. Back view: a bulky power pack with two round exhaust vents breathing heat haze. Costume lock: helmet off for the whole episode; a long chain-toothed sword at the left hip; a heavy blocky pistol in the right gauntlet when drawn. Every step is heavy and cracks the ice; armour joints growl. State lock: helmet off, bare head. Locked in his armour at frame right, face lifted.
+资产图锚定：
+分镜首帧 的参考图是 <Picture 1>
+角色 零号（铁人） 的参考图是 <Picture 2>
 
-summary:
-The extermination torpedo screams down; the Iron Man raises its hands, the torpedo's engine cuts out like a switch, and it settles into the giant's arms. Amu opens with "……它接住了。" The clip ends on "……它接住了。" with the whole sentence completed, no cut-off; final frame: wide shot: the giant machine cradling the dark torpedo in both arms, Amu small at frame left looking up.
+出场角色：
+零号（铁人），高12米，人只到它脚踝
 
-retention_analysis:
-<Subject 1> (appears in all shots of this clip): fully_preserved — environment, lighting and layout retained as the location.
-<Subject 2> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 3> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 4> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
+---
 
-detailed_description:
-16:9 horizontal, single clip 12.0s, 24fps, 8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, no color noise or excessive flares, no extra people beyond those described.
-[Shot 1] At 0.0s, cut to low-angle wide shot, the camera tilts up fast from Amu to the falling torpedo, shaking with the roar; pacing: original speed — 3.5s of action at real speed with physical weight, nothing rushed, no slow motion. Zero at frame centre with both arms raised, the torpedo falling from the top of the frame. Start: the torpedo's fire lights the whole plain orange. Middle: it fills the sky, a locomotive of black iron on a pillar of flame. End: Zero's open hands reach up to meet it. Mood: the end arriving. Blur: snow streaks blur across the lens. Nobody speaks in this shot.
-[Shot 2] At 3.5s, cut to close-up, slow push-in on the band of white light; pacing: original speed — 3.0s of action at real speed with physical weight, nothing rushed, no slow motion. the faceless head at frame centre, orange fire reflected on its plating. Start: the band of light is steady. Middle: it pulses once. End: above it the roaring fire cuts out as if a switch were thrown; the orange light on the plating dies to blue. Mood: a command given without a word. Blur: falling embers are soft points. Nobody speaks in this shot.
-[Shot 3] At 6.5s, cut to wide shot, slow crane down from the torpedo to the giant's feet as the weight arrives; pacing: slightly stretched — 1.33s of lines in 5.50s: add breath before and between lines, play the action fully, do not slow the speech. Zero at frame centre holding the dark torpedo across both arms, Amu small at frame left, Cassius at frame right. Start: the dark silent torpedo settles into the giant's two hands. Middle: Zero bends its knees under the weight; the ice cracks in rings around its feet. End: it straightens, holding the torpedo like a sleeping child; Amu lowers the arm that shielded his face. Mood: impossible calm. Blur: ice dust drifts in the foreground. Amu says, <d>[Chinese] ……它接住了。</d>; voice follows <Audio 1> Final line of this clip: end on "……它接住了。", complete the whole sentence, no cut-off; after it nobody speaks. Final frame: wide shot: the giant machine cradling the dark torpedo in both arms, Amu small at frame left looking up. Hold the last frame.
+背景场景：
+S01 行星发动机脚下的夜间冰原：正北（画面纵深）是山一样大的行星发动机，蓝白色等离子光柱直冲夜空，是全场主光；西侧（画左）四百米外是地下城闸门，东侧（画右）是三枚冒着余烬的黑色空降舱；冰面蓝灰，吹雪贴地流动。
 
-overall_soundscape:
-A falling scream of a rocket engine, then sudden silence, wind, a deep metallic groan of weight, ice cracking in rings; every line is spoken once in Mandarin Chinese with the lips in sync; no background music.
+---
 
-non_diegetic_music:
-N/A
+参考图使用规则：
+分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。
+角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。
+道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。
+
+---
+
+本镜时长5秒，16:9横屏。
+
+0-5秒：
+画面：大远景。鱼雷砸进零号的双掌，冲击波呈环形在冰面上炸开，碎冰和雪雾向四面八方掀起；零号的双臂被压得一沉，肘部弯了下去，又一寸一寸顶了回来。
+禁止：禁止鱼雷爆炸，禁止出现人物特写。 禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：动作有极大的重量，零号是在硬扛。 本段没有人说话，所有人闭口。
+站位与朝向：零号在画面中央，鱼雷在它正上方。
+运镜：镜头被冲击波震得剧烈晃动，然后缓慢推近。
+音效：撞击的巨响，冲击波的轰鸣，金属受压的呻吟。
+这段大概是零号用双手接住了灭绝鱼雷。
+
+---
+
+输出约束：
+1. 零号高十二米，人只到它的脚踝。
+2. 鱼雷有一节火车头那么大，零号双手才能抱住。
+3. 人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。
+4. 不生成任何字幕、文字和水印。
+5. 只有现场声和动作音效，没有背景音乐。全程无人说话。
+
+[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]

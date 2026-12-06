@@ -1,32 +1,39 @@
-# xh01 s07_a  workflow=minimax_h3_adl_int8  duration=11s  seed=40636250
-# input images: ['refs/locations/xh_surface.png', 'refs/characters/xh_marine.png', 'refs/characters/amu.png', 'refs/characters/luosi.png', 'refs/characters/xh_cassius.png']
-# voice references: ['refs/voices/xiaoman.mp3', 'refs/voices/amu.mp3']
+# xh01 s07_a  workflow=minimax_h3_adl_int8_1080p  duration=5s  seed=40636250
+# input images: ['episodes/xh01/storyboard/s07.png']
+# voice references: ['refs/voices/moss.mp3']
 
-subject_definitions:
-<Subject 1> is the ice plain at the foot of the planetary engine (night, blowing snow) from <Picture 1>, serving as location, lighting and blocking reference. A frozen plain at night. Background, frame centre to frame left: a mountain-sized planetary engine firing a blue-white plasma column straight up into a black sky; the column is the key light, cold blue-white, coming from deep background. Midground: the heavy steel gate of an underground city set into a low ridge, warm sodium lamps along its top. Ground: hard blue-grey ice with wind-polished ridges, drifting powder snow at ankle height. Scattered steel floodlight pylons and one tall lattice communications mast; three black teardrop-shaped drop capsules with open petal doors stand smoking in shallow craters, ember-orange glow inside them. Palette: blue-white, black, ember orange. No signs, plates or any text. Blocking lock: the engine and its plasma column stay in the background; Amu and Luosi always on frame left facing right, Cassius and his warriors always on frame right facing left; these sides never swap. The frozen warriors stand in a line across the frame.
-<Subject 2> is an Ember Sons warrior (code ES, helmeted) from <Picture 2>, serving as the captain's squad. A 2.4-metre armoured super-soldier in the same charcoal-black powered plate armour with ember-orange trim and the flame-in-ring emblem on the left shoulder plate, wearing a sealed helmet with a blunt snout-like breathing grille and two glowing red eye lenses; no face is ever visible. Bulky power pack with two round vents on the back. They move in unison, slow and heavy. Several identical warriors may appear; all match this picture. Five of them, all locked in mid-stride like statues, red lenses flickering.
-<Subject 3> is Amu (code AM, 34 years old) from <Picture 3>, serving as the protagonist, a communications maintenance engineer. Male, Chinese, 34. Lean face, short messy black hair, a thin old scar through the left eyebrow, light stubble, tired intelligent eyes, slightly chapped lips. About 176cm, wiry build, shoulders a little rounded from desk work; he moves economically and never strikes a hero pose. Front view: tool pouch strapped diagonally across the chest, a small radio clipped on the left shoulder strap. Side view: stubble along the jaw, coverall collar turned up. Back view: grey panel across the shoulders with scuffed reflective strips. Costume lock: worn orange-and-grey insulated work coverall + canvas chest tool pouch + fingerless thermal gloves + heavy work boots; frost on shoulders and stubble when outdoors. Next to an armoured giant he reaches only to its chest plate. State lock: frost on his shoulders and stubble, breath steams.
-<Subject 4> is Luosi the small yellow tracked robot (code LS) from <Picture 4>, serving as Amu's maintenance robot, a silent companion. A knee-high tracked maintenance robot, about 45cm tall. Boxy scratched yellow steel body with chipped paint and hand-welded patches, two rubber tracks, one folded manipulator arm, a short whip antenna. Its head is a small square black screen showing a red rounded speech-bubble outline with a white smiley; the smiley is its only face and changes between a smile, round surprised eyes and a flat line. It never speaks, only short electronic beeps. Keep it small: it stays at the height of Amu's knee. Rolling one step behind Amu.
-<Subject 5> is Captain Cassius (code CA, appears about 50) from <Picture 5>, serving as the space-knight captain, the antagonist of this episode. Male, a 2.4-metre genetically enhanced super-soldier. Shaved head, broad heavy-boned weathered face, three small metal studs above the right eyebrow, a pale scar across the bridge of the nose, cold grey eyes, a mouth set like a line. Front view: massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips. Side view: huge rounded shoulder plates, the left one bearing a small orange flame inside a ring; a small speaker grille on the armour collar under the jaw. Back view: a bulky power pack with two round exhaust vents breathing heat haze. Costume lock: helmet off for the whole episode; a long chain-toothed sword at the left hip; a heavy blocky pistol in the right gauntlet when drawn. Every step is heavy and cracks the ice; armour joints growl. State lock: helmet off, bare head, chain-sword at the left hip. Locked in mid-stride, pistol arm half-raised.
+资产图锚定：
+分镜首帧 的参考图是 <Picture 1>
+MOSS 的音色参考是 <Audio 1>
 
-summary:
-Every giant on the plain is locked like a statue; Amu walks between them and tells his apprentice all he did was answer. Xiaoman (off screen) opens with "师父你干了啥？！" The clip ends on "没干啥。它们问我是谁，我回了。" with the whole sentence completed, no cut-off; final frame: close-up of Cassius, eyes open and burning, his shoulder plate trembling.
+背景场景：
+S02 地下城闸门外：二十米高的对开钢闸门嵌在冰脊里，门楣一排暖黄钠灯，门框右侧齐人高处嵌着MOSS的红色镜头，门框上方一只灰色扩音器；门前是压实的冰面。
 
-retention_analysis:
-<Subject 1> (appears in all shots of this clip): fully_preserved — environment, lighting and layout retained as the location.
-<Subject 2> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 3> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 4> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 5> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
+---
 
-detailed_description:
-16:9 horizontal, single clip 11.0s, 24fps, 8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, no color noise or excessive flares, no extra people beyond those described.
-[Shot 1] At 0.0s, cut to medium shot, slow lateral tracking shot along the line, right to left; pacing: original speed — 3.5s of action at real speed with physical weight, nothing rushed, no slow motion. the warriors pass through frame one after another. Start: an armoured giant stands locked in mid-stride, snow gathering on its shoulder plates. Middle: a second, a third, each frozen in a different step, red lenses flickering weakly. End: the last one's lenses dim to a dull glow. Mood: eerie stillness. Blur: the far engine is a soft blue glow. Nobody speaks in this shot.
-[Shot 2] At 3.5s, cut to medium shot, steadicam leading Amu, moving backward in front of him as he walks between two giants; pacing: slightly compressed — 4.99s of lines in 4.50s: action slightly lifted, lines brisk but every syllable clear, about 5 characters per second. Amu at frame centre-left walking toward camera, towering black armour on both edges of the frame. Start: he glances up at the giant beside him, which reaches far above his head. Middle: he looks down at the node, shrugs slightly and keeps walking; Luosi rolls after him. End: he passes out of the gap between them. Mood: dry understatement. Blur: the armour at the frame edges is soft and huge. Xiaoman (off screen) says, <d>[Chinese] 师父你干了啥？！</d>; voice follows <Audio 1>, heard thin and distorted from the small radio on Amu's shoulder; Xiaoman is not in the picture and nobody on screen moves their lips Amu says, <d>[Chinese] 没干啥。它们问我是谁，我回了。</d>; voice follows <Audio 2>
-[Shot 3] At 8.0s, cut to close-up, slow push-in on his face; pacing: original speed — 3.0s of action at real speed with physical weight, nothing rushed, no slow motion. Cassius at frame right, frost forming on his brow. Start: he closes his eyes for one second. Middle: he opens them; a muscle jumps in his jaw. End: his right shoulder plate begins to tremble. Mood: humiliation turning to fury. Blur: background a dark blue blur. Nobody speaks in this shot. Final line of this clip: end on "没干啥。它们问我是谁，我回了。", complete the whole sentence, no cut-off; after it nobody speaks. Final frame: close-up of Cassius, eyes open and burning, his shoulder plate trembling. Hold the last frame.
+参考图使用规则：
+分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。
+角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。
+道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。
 
-overall_soundscape:
-Wind over armour, faint idle hum of locked servos, boots and small tracks on ice, a thin radio voice, a low rising strain of metal; every line is spoken once in Mandarin Chinese with the lips in sync; no background music.
+---
 
-non_diegetic_music:
-N/A
+本镜时长5秒，16:9横屏。
+
+0-5秒：
+画面：仰拍。战舰的腹部缓缓滑过头顶，遮住了最后一片星空；扩音器上的红色警示灯开始旋转，把门楣一下一下染红。 MOSS说：“警告。不明舰船。长度，八公里。”（普通话，口语，自然语速，只说一遍；音色跟随 <Audio 1>，从闸门上的扩音器传出，平静没有情绪的合成男声，画面里没有人张嘴）
+禁止：禁止出现人物。 禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：
+站位与朝向：扩音器在画面下沿，战舰占满上方。
+运镜：镜头缓慢后拉并继续上仰，让战舰越来越满。
+音效：扩音器的电流啸叫，低沉的警报声一长一短。
+这段大概是MOSS播报来者的大小。
+
+---
+
+输出约束：
+1. 人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。
+2. 不生成任何字幕、文字和水印。
+3. 只有现场声和动作音效，没有背景音乐。
+
+[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]

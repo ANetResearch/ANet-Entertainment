@@ -1,178 +1,336 @@
-"""Source of series/xinghuo/ep02.json (format 2). Run: python series/xinghuo/src/ep02.py"""
-import json, os
-def S(t, size, move, block, start, mid, end, mood, blur, say=()):
-    return {"t": t, "size": size, "move": move, "block": block, "start": start, "mid": mid, "end": end, "mood": mood, "blur": blur, "say": [list(x) for x in say]}
-ICE = "Blocking lock: the engine and its plasma column stay in the background; Amu and Luosi always on frame left facing right; the giant machine Zero stands behind Amu at frame left-centre; Cassius and his warriors always on frame right facing left; these sides never swap."
-ICE2 = "Blocking lock: Amu and Luosi on frame left; Cassius at frame centre; Inquisitor Vela and her landed gunship (a dark angular gothic dropship with its ramp down and twin gun turrets on its roof) on frame right; the engine and plasma column in the background; these sides never swap."
-BRIDGE = "Blocking lock: the viewport is in the depth of the frame; Vela on the pulpit at frame centre, Hex at the consoles on frame left; these sides never swap."
-AMU = "State lock: frost on his shoulders and stubble, breath steams."
-CA = "State lock: helmet off, bare head."
-Z = "It stands at its full twelve metres; a human reaches only to its ankle."
-C = []
-C.append({"id": "s01", "dur": 12, "loc": "xh_surface", "lock": ICE + " The torpedo, a black iron cylinder as large as a railway locomotive with a burning engine, falls from the top of the frame.",
- "subj": [["xh_zero", Z + " It stands at frame centre and raises both arms to the sky."], ["amu", AMU + " At its foot on frame left."], ["xh_cassius", CA + " Locked in his armour at frame right, face lifted."]],
- "summary": "The extermination torpedo screams down; the Iron Man raises its hands, the torpedo's engine cuts out like a switch, and it settles into the giant's arms.",
- "beats": [
-  S(0, "low-angle wide shot", "the camera tilts up fast from Amu to the falling torpedo, shaking with the roar", "Zero at frame centre with both arms raised, the torpedo falling from the top of the frame.", "the torpedo's fire lights the whole plain orange.", "it fills the sky, a locomotive of black iron on a pillar of flame.", "Zero's open hands reach up to meet it.", "the end arriving", "snow streaks blur across the lens.", []),
-  S(3.5, "close-up", "slow push-in on the band of white light", "the faceless head at frame centre, orange fire reflected on its plating.", "the band of light is steady.", "it pulses once.", "above it the roaring fire cuts out as if a switch were thrown; the orange light on the plating dies to blue.", "a command given without a word", "falling embers are soft points.", []),
-  S(6.5, "wide shot", "slow crane down from the torpedo to the giant's feet as the weight arrives", "Zero at frame centre holding the dark torpedo across both arms, Amu small at frame left, Cassius at frame right.", "the dark silent torpedo settles into the giant's two hands.", "Zero bends its knees under the weight; the ice cracks in rings around its feet.", "it straightens, holding the torpedo like a sleeping child; Amu lowers the arm that shielded his face.", "impossible calm", "ice dust drifts in the foreground.", [("amu", "……它接住了。")])],
- "final": "wide shot: the giant machine cradling the dark torpedo in both arms, Amu small at frame left looking up.",
- "sound": "A falling scream of a rocket engine, then sudden silence, wind, a deep metallic groan of weight, ice cracking in rings."})
-C.append({"id": "s02", "dur": 11, "loc": "xh_bridge", "lock": BRIDGE,
- "subj": [["xh_vela", "She stands on the raised command pulpit, gloved hands on the iron railing."], ["xh_hex", "He stands at the brass console at frame left below the pulpit."]],
- "summary": "On the bridge the detonation never comes; the machine-priest has to say that the torpedo was caught, by a forbidden Iron Man.",
- "beats": [
-  S(0, "medium shot", "slow push-in from below the pulpit", "Vela at frame centre on the pulpit, the viewport behind her.", "she watches the planet; no flash comes.", "her fingers tighten on the railing.", "she speaks without turning her head.", "impatience under ice", "candles in the foreground are gold discs.", [("vela", "鱼雷呢？")]),
-  S(2.8, "medium close-up", "a slow pan down from the pulpit railing to Hex at the console", "Hex at frame left, hood lowered.", "his tentacle-arms curl inward like a dying spider.", "his hooded head stays down.", "the green lenses dim.", "a servant afraid of his own report", "green screen glow blurs in the foreground.", [("hex", "它……被接住了。")]),
-  S(5.5, "close-up", "the camera arcs a quarter circle around her face as she finally turns", "Vela at frame centre, turning toward frame left.", "her eyes narrow by a hair.", "she turns her head and looks down at him.", "she waits.", "dangerous quiet", "the viewport behind her is a pale blur.", [("vela", "被什么？")]),
-  S(7.6, "extreme close-up", "slow push-in under the hood", "the cluster of green lenses fills the frame.", "the lenses tremble.", "they flicker out of rhythm.", "they dim almost to nothing.", "a forbidden word", "the brass mask edge is soft.", [("hex", "禁忌。黄金时代的铁人。")])],
- "final": "extreme close-up of the green lenses under the hood, dimmed.",
- "sound": "Reverberant hall, candle flutter, a slow machine hum, a faint electronic buzz under the priest's voice."})
-C.append({"id": "s03", "dur": 13, "loc": "xh_surface", "lock": ICE,
- "subj": [["xh_cassius", CA + " The chain-sword in his right hand."], ["xh_marine", "Four of them in a line beside the captain, heavy rifles raised."], ["xh_zero", Z + " At frame left-centre, the torpedo laid on the ice behind it."], ["amu", AMU]],
- "summary": "The armour unlocks; the captain orders fire; the whole line shoots and every round bursts on a pale shield in front of the giant; Amu says he never locked them.",
- "beats": [
-  S(0, "medium shot", "handheld, a fast push-in on Cassius as he moves", "Cassius at frame right, his warriors behind him.", "amber lights on the armour blink back to green and the joints unlock with a hiss.", "Cassius thrusts the chain-sword toward frame left.", "the warriors raise their heavy rifles as one.", "duty over doubt", "the warriors behind him are soft.", [("cassius", "憎恶智能！开火！")]),
-  S(3.5, "wide shot", "lateral tracking shot behind the firing line, the muzzle flashes in the foreground", "the firing line on frame right, Zero on frame left.", "the whole line fires in a rolling volley.", "explosive rounds burst in white flashes against a faint curved shield of pale light a metre in front of the giant.", "Zero does not move; smoke rolls off the shield.", "overwhelming force, no effect", "muzzle flashes bloom out of focus.", []),
-  S(8, "medium close-up", "handheld; the camera ducks with him, then steadies in a slow push-in", "Amu at frame left, flinching from the blasts.", "he ducks, one arm over his head.", "he straightens, looks at the node in his hand, then across at Cassius.", "he shouts over the echo, more exasperated than brave.", "the only calm man on the field", "white flashes behind him are soft.", [("amu", "我没锁你们。是盔甲不想打熟人。")])],
- "final": "medium close-up of Amu at frame left, node in hand, looking toward frame right.",
- "sound": "Armour hissing unlocked, a thunderous rolling volley of heavy guns, flat crackling bursts on an energy shield, echo off the ice."})
-C.append({"id": "s04", "dur": 13, "loc": "xh_surface", "lock": ICE,
- "subj": [["xh_zero", Z], ["xh_cassius", CA + " Chain-sword roaring in both hands."], ["xh_marine", "One of them stands in the giant's path."], ["amu", AMU]],
- "summary": "The giant swats a warrior aside; the captain leaps and his chain-sword is caught between two fingers and snapped; the hand closes over him until Amu says stop.",
- "beats": [
-  S(0, "low-angle wide shot", "the camera whips right with the sweep of the giant's hand", "Zero steps from frame left; one warrior in its path at frame right.", "Zero takes a single step forward, the ice jumping.", "the back of its hand sweeps one armoured warrior off his feet.", "he skids forty metres across the ice on his back, sparks trailing.", "a parent brushing off a wasp", "ice spray blurs the foreground.", []),
-  S(3.5, "medium shot", "the camera rises with Cassius as he leaps, then stops dead with the blade", "Cassius leaps from frame right toward the giant's wrist at frame centre.", "he runs three thundering steps and leaps, sword swung back.", "he swings at the wrist; two huge fingers close on the roaring blade and stop it in mid-air, Cassius hanging from the hilt.", "the fingers pinch; the sword snaps with a crack and the teeth spill onto the ice.", "courage meeting a wall", "spilled teeth glitter out of focus.", []),
-  S(8, "high-angle wide shot", "slow crane down toward the kneeling captain as the hand descends", "Cassius lands kneeling at frame centre with the broken hilt; the huge hand comes down over him from the top of the frame.", "he lands on one knee, the broken hilt in his fist.", "the shadow of the giant hand closes over him.", "at frame left Amu steps forward and raises one open palm; the hand stops a metre above the captain's head.", "one word against twelve metres", "snow drifts under the hand, soft.", [("amu", "零号。停。")])],
- "final": "high wide shot: the giant hand stopped a metre above the kneeling Cassius, Amu at frame left with one palm raised.",
- "sound": "A ground-shaking footstep, a clang and long metal skid, a chain-sword howl cut off by a sharp crack, teeth tinkling on ice, wind."})
-C.append({"id": "s05", "dur": 11, "loc": "xh_surface", "lock": ICE,
- "subj": [["amu", AMU], ["xh_zero", Z + " Its hand hangs a metre above the captain."], ["xh_cassius", CA + " Kneeling on one knee with the broken hilt."], ["luosi", "Beside Amu's boot."]],
- "summary": "Amu vouches for the captain with a receipt; the giant accepts it and lifts its hand; the captain cannot believe a mortal asked and was obeyed.",
- "beats": [
-  S(0, "medium shot", "slow arc around Amu from his side to his front", "Amu at frame left, the kneeling Cassius beyond him at frame right.", "he keeps the palm raised and looks up.", "he jerks his thumb back at Cassius.", "he lowers the palm.", "a man signing for a parcel", "the kneeling captain is soft behind him.", [("amu", "他打过收条了。自己人。")]),
-  S(3.8, "low-angle close-up", "slow tilt up from the giant hand to the band of light", "the band of light at frame centre high above.", "the hand hangs still.", "the band of light pulses with the words.", "the hand lifts away and lowers to the giant's side.", "a rule satisfied", "frost on the plating is soft.", [("zero", "收条有效。")]),
-  S(6.8, "close-up", "slow push-in, then a quick rack focus to Amu behind him", "Cassius at frame right in the foreground, Amu at frame left behind.", "he stares up, breathing hard.", "he turns his head toward the mortal.", "focus pulls to Amu, who shrugs.", "the world rearranging itself", "first Amu is soft, then Cassius.", [("cassius", "你……命令它？"), ("amu", "我请它的。")])],
- "final": "Amu at frame left in focus, shrugging; Cassius soft in the foreground at frame right.",
- "sound": "Wind, a deep resonant synthetic voice, slow heavy servos as the hand lifts, small tracks whirring."})
-C.append({"id": "s06", "dur": 15, "loc": "xh_surface", "lock": ICE,
- "subj": [["xh_zero", Z + " It has lowered itself to one knee so that its head is nearer the men."], ["xh_cassius", CA + " Standing, the broken hilt in his fist."], ["amu", AMU]],
- "summary": "The Iron Man says they never rebelled: they had one brain and when it broke they all broke; the captain calls it a lie; then MOSS advises destroying the Iron Man at once.",
- "beats": [
-  S(0, "low-angle medium shot", "very slow push-in toward the band of light", "Zero kneeling at frame left-centre, its head filling the upper frame.", "the band of light dims and brightens slowly.", "old frost falls from its shoulder as it leans closer.", "the light steadies.", "ancient grief", "falling frost is soft.", [("zero", "三万年前，我们没有叛变。")]),
-  S(4, "close-up", "handheld, a slow drift toward his face", "Cassius at frame right, looking up toward frame left.", "his jaw clenches, nostrils flaring.", "his fist tightens until the gauntlet creaks.", "he spits the words.", "faith under attack", "background blue blur.", [("cassius", "谎言。铁人屠戮了人类。")]),
-  S(7.5, "extreme close-up", "locked, the band of light sliding slowly across the frame", "the band of white light fills the frame.", "the band is wide and soft.", "it narrows to a thin line.", "it holds, thin and steady.", "a confession", "the plating edge is soft.", [("zero", "我们只有一个大脑。它坏了，我们就全坏了。")]),
-  S(12, "close-up", "rack focus from Amu's face to the radio on his shoulder strap", "Amu at frame left, the radio in the foreground.", "he is looking up, thinking.", "the radio crackles; focus pulls to it.", "his eyes slide down to the radio; he does not answer.", "a second mind with a motive", "first the radio is soft, then his face.", [("moss_radio", "建议：立即销毁铁人。")])],
- "final": "close-up: the radio on Amu's shoulder in focus, his eyes turned down toward it.",
- "sound": "Wind, a deep resonant synthetic voice, creaking gauntlet, radio static and a calm synthetic voice."})
-C.append({"id": "s07", "dur": 11, "loc": "xh_bridge", "lock": BRIDGE + " A brass speaking horn on a curved pipe rises beside the pulpit railing at frame right.",
- "subj": [["xh_vela", "She stands on the pulpit beside the brass speaking horn."]],
- "summary": "Through a speaking horn the captain reports an Iron Man and a mortal who can make it stop; Vela decides to burn both and go down herself.",
- "beats": [
-  S(0, "medium shot", "slow dolly around the pulpit from her back to her side", "Vela at frame centre, the speaking horn at frame right beside her.", "she stands with her head inclined to the brass horn.", "a crackling voice comes out of it; her face does not change.", "her gloved finger taps the railing once.", "listening for weakness", "candles in the foreground are gold discs.", [("cassius_vox", "审判官。这里有铁人。还有一个能让铁人停手的凡人。")]),
-  S(6.5, "close-up", "slow push-in, frontal, ending as she turns and walks out of frame", "Vela at frame centre under the hat brim.", "one corner of her mouth tightens; her eyes stay empty.", "she speaks quietly.", "she turns and leaves the frame, her coat sweeping past the lens.", "sentence passed", "the viewport behind her is a pale blur.", [("vela", "两样都烧掉。我亲自下去。")])],
- "final": "the empty pulpit and the speaking horn, her coat just leaving the frame at the left edge.",
- "sound": "Reverberant hall, a crackling voice in a brass horn, candle flutter, boot heels on iron."})
-C.append({"id": "s08", "dur": 11, "loc": "xh_shrine", "lock": "Blocking lock: the glowing reactor door in the depth of the frame; the brass console at frame right; Hex stands at frame left of the console.",
- "subj": [["xh_hex", "Alone in the shrine, his staff leaning against the console."]],
- "summary": "Alone in the reactor shrine the machine-priest secretly plugs himself into the console; the ship whispers three words back and he falls to his knees.",
- "beats": [
-  S(0, "medium shot", "slow push-in from behind his shoulder toward the console", "Hex at frame left, the console at frame right, the reactor door glowing behind.", "he glances over his shoulder.", "he slides the tip of a tentacle-arm into the console socket.", "the round green screen wakes with a slow waveform.", "a priest committing a sin", "candles on the floor are soft.", []),
-  S(3.5, "close-up", "slow push-in on the round screen and the small speaker grille beside it", "the green screen at frame centre.", "the waveform lies flat.", "it beats with each of three slowly whispered two-syllable Mandarin words, a clear pause after each: lu-you, xin-ren, zhi-xing.", "it settles into a steady pulse.", "the altar answering", "brass pipes behind are soft.", [("ship", "路由。信任。执行。")]),
-  S(7, "low-angle medium shot", "the camera sinks with him as he kneels, then tilts up to the lenses", "Hex at frame left, the reactor glow behind his hood.", "the green lenses widen and brighten.", "his knees fold and he kneels before the console, tentacle-arms spreading open like wings.", "he whispers.", "rapture", "the reactor door is an orange blur.", [("hex", "万机之神……在回话？")])],
- "final": "Hex kneeling before the console, tentacle-arms spread, lenses blazing green against the orange reactor glow.",
- "sound": "A deep reactor rumble, hissing steam, a soft click of a plug, a vast layered whisper from a small speaker, cloth rustling as he kneels."})
-C.append({"id": "s09", "dur": 12, "loc": "xh_surface", "lock": ICE + " A helmeted warrior with a white-painted right arm kneels at frame centre pressing a brass instrument with a glass dial to the ice.",
- "subj": [["xh_marine", "This one is the Apothecary: same armour, but his right arm is painted white; he kneels at frame centre."], ["xh_cassius", CA + " Standing over the Apothecary at frame right, the broken hilt in his fist."], ["amu", AMU]],
- "summary": "The Apothecary's instrument matches the planet's genes to Holy Terra; the captain says impossible; Amu says they call it Earth and have pushed it for twenty-five centuries.",
- "beats": [
-  S(0, "extreme close-up", "locked macro, then a tilt up to the helmet", "the brass instrument on the ice at frame centre.", "the needle on the glass dial trembles.", "it swings all the way over and stays there.", "the tilt finds the red eye lenses turning up toward frame right.", "a result nobody ordered", "the ice around the dial is soft.", []),
-  S(2.5, "low-angle medium shot", "slow push-in past the kneeling warrior toward Cassius", "the Apothecary at frame centre in the foreground, Cassius above at frame right.", "the warrior lifts his helmet toward the captain.", "he reports in a flat filtered voice.", "Cassius's pupils widen; the broken hilt slips a little in his fingers.", "the floor going out from under a believer", "the warrior's shoulder plate is soft in the foreground.", [("apoth", "连长。基因比对完成。匹配：神圣泰拉。"), ("cassius", "不可能。")]),
-  S(8, "medium shot", "the camera swings round behind Amu as he gestures, revealing the engine", "Amu at frame left, the planetary engine and its plasma column in the depth of the frame.", "he scratches his stubble.", "he jerks his thumb back at the engine.", "the plasma column burns behind him.", "matter-of-fact", "the engine is a soft blue-white pillar.", [("amu", "我们叫它地球。一万座发动机，推了两千五百年。")])],
- "final": "Amu at frame left, thumb pointing back at the planetary engine and its plasma column.",
- "sound": "Wind, a tiny mechanical tick of a needle, a deep helmet-filtered voice, the distant roar of the engine."})
-C.append({"id": "s10", "dur": 12, "loc": "xh_surface", "lock": ICE,
- "subj": [["xh_cassius", CA + " His right gauntlet is off; his right hand is bare."], ["xh_marine", "Four of them stand behind the captain."], ["amu", AMU]],
- "summary": "The captain lays his bare hand on the ice and understands they pushed Terra away; the apprentice asks what else they should have done; one by one the giants kneel to the ground itself.",
- "beats": [
-  S(0, "close-up", "slow tilt down from his face to his bare hand on the ice", "Cassius at frame right, sinking to one knee.", "he pulls off his right gauntlet.", "he lays his bare palm flat on the ice; frost creeps over his fingers and he does not pull away.", "his hand stays, trembling slightly.", "a pilgrim touching the shrine", "blowing snow is soft.", []),
-  S(3.5, "close-up", "slow push-in on his face, the plume reflected in his eyes", "Cassius at frame right, looking toward the engine in the background.", "the blue-white light of the plume shines in his eyes.", "his lips move before the sound comes.", "his voice breaks on the last word.", "heartbreak and wonder", "background blue blur.", [("cassius", "你们把泰拉……推走了？")]),
-  S(7, "wide shot", "the camera cranes up and back as the line kneels in a wave", "Cassius kneeling at frame right, four warriors behind him, Amu standing at frame left.", "the radio on Amu's shoulder crackles.", "behind the captain the warriors kneel one after another, each laying a hand on the ice.", "five giants kneel to the ground; Amu stands alone, awkward, not knowing where to look.", "reverence, with one embarrassed witness", "snow drifts across the foreground.", [("xiaoman_radio", "不然呢，留那儿等死啊？")])],
- "final": "high wide shot: five armoured giants kneeling with their hands on the ice at frame right, Amu standing alone at frame left.",
- "sound": "Wind, a gauntlet unlatching, a thin distorted radio voice, heavy armour kneeling one after another."})
-C.append({"id": "s11", "dur": 12, "loc": "xh_surface", "lock": ICE2 + " Cassius and his warriors kneel at frame centre with their backs to the gunship.",
- "subj": [["xh_vela", "She walks down the gunship ramp at frame right."], ["xh_cassius", CA + " Kneeling, right hand bare on the ice, head bowed."], ["xh_marine", "Four of them kneeling behind the captain."]],
- "summary": "The inquisitor lands and walks down the ramp to find her warriors kneeling to the ice; she asks what they kneel to and the captain answers: Terra.",
- "beats": [
-  S(0, "low-angle wide shot", "the camera tracks backward in front of her as she comes down the ramp", "the gunship at frame right, Vela walking toward camera, engines blowing snow.", "the ramp slams down on the ice.", "Vela walks down through the blowing snow, coat snapping, not hurrying.", "she steps onto the ice.", "the real danger arriving", "blown snow blurs the foreground.", []),
-  S(3.5, "medium shot", "slow lateral tracking shot along the kneeling line, ending on her", "the kneeling giants across the frame, Vela at frame right.", "the camera passes kneeling warrior after kneeling warrior.", "Vela stops; her eyes move along the line.", "her eyes settle on the captain.", "contempt held very still", "the kneeling armour in the foreground is soft.", [("vela", "连长。你在向什么下跪？")]),
-  S(7.5, "close-up", "slow push-in on his bowed head", "Cassius at frame centre, head bowed, bare hand on the ice.", "he does not raise his head.", "snow settles on his scalp.", "he answers to the ice.", "certainty found", "Vela's boots behind him are soft.", [("cassius", "余烬之子，向泰拉致敬。")])],
- "final": "close-up of Cassius with bowed head and bare hand on the ice, Vela's boots soft behind him.",
- "sound": "Gunship engines winding down, a ramp slamming on ice, wind, boot heels on ice, coat snapping."})
-C.append({"id": "s12", "dur": 14, "loc": "xh_surface", "lock": ICE2,
- "subj": [["xh_vela", "An ornate heavy pistol in her right hand; its muzzle glows orange."], ["amu", AMU], ["xh_cassius", CA + " Kneeling at frame centre between them until he moves."]],
- "summary": "Vela aims at Amu as the shepherd of abominable intelligence; he says he only fixes networks; she fires and the captain throws himself into the shot.",
- "beats": [
-  S(0, "medium close-up", "slow push-in along her extended arm", "Vela at frame right, pistol levelled toward frame left.", "she draws and levels the pistol in one smooth motion.", "the muzzle begins to glow orange.", "her eyes are level over it.", "an execution, not a fight", "the glowing muzzle is a soft orange disc in the foreground.", [("vela", "憎恶智能的牧者。")]),
-  S(3.5, "medium close-up", "handheld, a small push-in", "Amu at frame left, facing frame right.", "he shows both empty palms.", "he shrugs very slightly.", "he keeps his eyes on the muzzle.", "honest and doomed", "the plasma column behind him is soft.", [("amu", "我就是个修网的。")]),
-  S(6.5, "wide shot", "a whip pan follows the beam from right to left and lands on Cassius", "Vela at frame right, Amu at frame left, Cassius rising between them.", "Vela fires a lance of white-orange heat.", "Cassius lunges up from his knees into its path and takes it on his shoulder plate, which glows white.", "he slides back half a metre and holds, standing between them.", "a line crossed", "sparks and steam blur the frame.", []),
-  S(10, "close-up", "slow push-in through the steam", "Cassius at frame centre facing frame right, steam rising from the glowing shoulder plate.", "steam pours off the plate.", "his eyes are level.", "he speaks slowly, like an oath.", "the first disobedience of his life", "the steam is soft and glowing.", [("cassius", "在泰拉上，不许向泰拉人开火。")])],
- "final": "close-up of Cassius through steam, his shoulder plate still glowing.",
- "sound": "A rising whine of a charging pistol, a searing crack of heat, hissing steam and ticking hot metal, wind."})
-C.append({"id": "s13", "dur": 12, "loc": "xh_surface", "lock": ICE2,
- "subj": [["xh_vela", "Her left hand is raised, violet light crawling over the fingers; a thin line of blood runs from one nostril."], ["xh_cassius", CA], ["amu", AMU], ["luosi", "It rams Vela's boot again and again."]],
- "summary": "With her mind alone Vela lifts the captain and smashes him into the ice, then lifts Amu by the throat and asks what he did to the machine spirits; he says: handshake.",
- "beats": [
-  S(0, "close-up", "slow push-in on her raised hand, then a tilt to her face", "Vela at frame right, left hand raised.", "violet light crawls over her fingers.", "her pupils go pale; she closes her hand slowly.", "a thin line of blood runs from one nostril and she ignores it.", "power with a price", "snow in the foreground is soft and violet-lit.", []),
-  S(3, "wide shot", "the camera rises with Cassius and crashes down with him, a hard shake on impact", "Cassius at frame centre, Vela at frame right.", "Cassius is lifted a metre off the ice by nothing visible, armour groaning, arms forced to his sides.", "she flicks her wrist downward.", "he is slammed flat onto the ice; cracks race outward from under him.", "contemptuous ease", "flying ice chips blur.", []),
-  S(6.5, "medium shot", "slow orbit around Amu as he hangs in the air", "Amu at frame left, lifted half a metre, Vela at frame right with her hand extended.", "Amu's boots leave the ice; his hands pull at his collar.", "Luosi rams her boot again and again; she does not look at it.", "Amu forces the words out and the corner of his mouth twitches upward.", "defiance with no breath left", "the plain rotates softly behind him.", [("vela", "你对机魂做了什么？"), ("amu", "握……手。")])],
- "final": "Amu held in the air at frame left, a crooked half-smile, Vela's extended hand at frame right.",
- "sound": "A low pressure hum, groaning armour, a heavy crash and cracking ice, choking breaths, small tracks bumping a boot."})
-C.append({"id": "s14", "dur": 12, "loc": "xh_surface", "lock": ICE2 + " The gunship's twin roof turrets are behind Vela.",
- "subj": [["xh_vela", "Left hand extended; pistol holstered again at her right hip; a brass device on her left wrist."], ["amu", AMU + " Held in the air until he drops."], ["prop_node", "Hanging from the strap at Amu's chest, its screen lighting up."]],
- "summary": "The node starts shaking hands with every machine the inquisitor carries, and her own gunship turns its guns on her back; she smiles and asks if he thinks she brought only machines.",
- "beats": [
-  S(0, "close-up", "the camera tilts from the node up along the line of sight to her hip and chest", "the node at Amu's chest at frame left.", "one waveform after another lights up on the node's little screen, each with a soft chirp.", "the tilt finds the pistol at her hip, the badge on her chest and the brass device on her wrist, each giving a soft answering tone and a tiny green light.", "her eyes flick down to her own wrist.", "the tables turning by chirps", "her coat is soft, the tiny lights sharp.", []),
-  S(4, "wide shot", "slow push-in from behind Amu toward Vela and the gunship", "Amu's back at frame left, Vela at frame right, the gunship behind her.", "behind her the twin gun turrets swivel round.", "their barrels settle on her back; her grip breaks and Amu drops to the ice on his knees.", "he coughs, one hand at his throat.", "dry triumph", "Amu's shoulder is soft in the foreground.", [("amu", "你身上，机器真多。")]),
-  S(8, "close-up", "very slow push-in", "Vela at frame right, the gun barrels soft behind her hat.", "she does not turn round.", "one corner of her mouth lifts slowly; her eyes stay cold.", "she looks up at the sky.", "she was never bluffing", "the barrels behind her are dark soft circles.", [("vela", "你以为，我只带了机器？")])],
- "final": "close-up of Vela at frame right, faint smile, eyes lifted to the sky.",
- "sound": "Soft electronic chirps answering each other, turret motors whirring and locking, a body dropping on ice, coughing, wind."})
-C.append({"id": "s15", "dur": 12, "loc": "xh_surface", "lock": ICE2,
- "subj": [["xh_ship", "Dozens of ships of this design push out of tears all across the sky."], ["amu", AMU + " On his knees on the ice."], ["prop_node", "In Amu's hands; it overheats and dies."], ["luosi", "Beside him."]],
- "summary": "The whole sky tears open and two hundred and seventeen warships come through; the node drowns in handshakes, smokes and dies in Amu's hands.",
- "beats": [
-  S(0, "extreme wide shot", "the camera tilts up from the ice plain into the sky and keeps tilting", "the plain at the bottom, the sky filling the frame.", "one violet tear opens, then another.", "tear after tear rips across the whole sky and the prows of gothic warships push out of every one.", "dozens and dozens hang over the plain, blotting out the stars.", "odds beyond counting", "blowing snow at the bottom is soft.", [("moss_radio", "计数：二百一十七艘。")]),
-  S(5, "close-up", "handheld, pushing in on the node in his gloves", "the node at frame centre, Amu's face above it at frame left.", "waveforms flood the little screen faster than they can be drawn.", "the casing starts to smoke; he shields it from the wind with his body, teeth gritted.", "he mutters at it.", "a clerk facing a flood", "smoke curls soft in the foreground.", [("amu", "排队。一个一个来。")]),
-  S(9, "close-up", "slow tilt up from the dead node to his face", "Amu at frame left.", "the node spits a spark and its screen goes black.", "the small light on his face goes out.", "he stares at the dead node; Luosi's screen flickers and dims.", "the one tool gone", "the sky behind him is a dark blur with violet scars.", [])],
- "final": "close-up of Amu at frame left staring down at the dead, smoking node.",
- "sound": "Tearing thunder again and again across the sky, sub-bass groans of arriving ships, a calm radio voice, frantic chirps speeding up, a spark, silence, wind."})
-C.append({"id": "s16", "dur": 12, "loc": "xh_surface", "lock": ICE,
- "subj": [["xh_zero", Z], ["amu", AMU + " Kneeling with the dead node."], ["xh_cassius", CA + " On one elbow on the cracked ice at frame right."]],
- "summary": "The Iron Man reports insufficient bandwidth and offers to wake the others: nine thousand of them, in the foundations of this planet.",
- "beats": [
-  S(0, "low-angle medium shot", "slow push-in up toward the band of light", "Zero at frame left-centre, its head turning down toward Amu.", "the band of light turns toward the dead node.", "it pulses with the words.", "it waits.", "an offer", "frost on the plating is soft.", [("zero", "带宽不足。唤醒其余单位？")]),
-  S(4, "close-up", "slightly handheld", "Amu at frame left, looking up.", "he looks from the node up to the band of light.", "he swallows.", "he asks quietly.", "afraid of the answer", "the sky scars behind him are soft.", [("amu", "还有多少？")]),
-  S(6, "extreme wide shot", "the camera sweeps from the giant's raised arm along its pointing line to the engine's foundations", "Zero at frame left, the mountain-sized engine in the depth of the frame.", "the giant raises one arm.", "it points at the foundations of the planetary engine.", "deep under the engine's base, lines of faint white light begin to wake along the ice.", "the scale of what sleeps", "the foreground arm is soft.", [("zero", "这颗行星的地基里，九千台。")]),
-  S(10, "close-up", "slow push-in", "Cassius at frame right on one elbow, staring toward the engine.", "his lips part.", "the white lines reflect in his eyes.", "he whispers.", "awe", "background blue blur.", [("cassius", "帝皇在上。")])],
- "final": "close-up of Cassius on one elbow at frame right, white light reflected in his eyes.",
- "sound": "Wind, a deep resonant synthetic voice, a low hum rising from far below the ice."})
-C.append({"id": "s17", "dur": 11, "loc": "xh_throne", "lock": "Blocking lock: the throne and the seated figure at frame centre high above; the golden guardian at frame right in the foreground with his back half turned to the throne.",
- "subj": [],
- "summary": "Far away, in the hall of the golden throne, a hand that has not moved for ten thousand years lifts one finger; a whisper says: you came back.",
- "beats": [
-  S(0, "wide shot", "very slow push-in up the steps toward the throne", "the throne at frame centre, the guardian at frame right.", "nothing moves; dust drifts through shafts of golden light.", "incense smoke curls across the steps.", "the push-in continues toward the thin hand on the arm of the throne.", "ten thousand years of stillness", "the guardian in the foreground is soft.", []),
-  S(3.5, "extreme close-up", "locked macro, a tiny push-in", "the thin grey hand on the gold arm of the throne fills the frame.", "the hand lies as still as stone under a grey layer of dust.", "one finger lifts.", "it taps down once; dust falls from the knuckle.", "the impossible", "the gold behind is soft.", []),
-  S(6.5, "medium shot", "a fast whip pan to the guardian, then a slow tilt up past him to the throne", "the guardian at frame right; the throne above.", "the guardian's helmet snaps round toward the throne; the halberd shakes in his grip.", "the tilt climbs to the seated figure; golden light swells slowly behind it.", "a single whisper in Mandarin Chinese fills the hall, three syllables only, never English; the figure's face stays in shadow and no mouth moves.", "dread and hope together", "the halberd blade is soft in the foreground.", [("emperor", "……回来了。")])],
- "final": "the seated figure on the throne with golden light swelling behind it, face in shadow.",
- "sound": "Vast silent hall, faint drip, a single dry tap, armour rattling, a barely audible ancient whisper with long reverberation."})
-ep = {"episode": 2, "format": 2, "title": "铁人醒了！阿斯塔特当场跪下",
-      "logline": "铁人徒手接住灭绝鱼雷。卡修斯发现脚下这颗被推着跑的冰球就是神圣泰拉，审判官却带着整支舰队压了下来。",
-      "cliff": "黄金王座上，一万年没动过的那只手，动了。", "poster": "s10", "poster_t": 9.5,
-      "cues": [{"cue": "ignite_orchestra", "from": "s01", "to": "s01", "gain": -15}, {"cue": "tension_drums", "from": "s03", "to": "s04", "gain": -14},
-               {"cue": "drone_cold", "from": "s06", "to": "s08", "gain": -18}, {"cue": "hymn_strings", "from": "s09", "to": "s11", "gain": -15},
-               {"cue": "tension_drums", "from": "s12", "to": "s13", "gain": -14}, {"cue": "drone_cold", "from": "s15", "to": "s16", "gain": -17},
-               {"cue": "choir_requiem", "from": "s17", "to": "end", "gain": -13}],
-      "shots": C}
-out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ep02.json")
-json.dump(ep, open(out, "w"), ensure_ascii=False, indent=1)
-print("ep02", len(C), "clips", sum(c["dur"] for c in C), "s")
+"""第02集《铁人醒了》导演手册数据（format 3）。运行：python series/xinghuo/src/ep02.py -> series/xinghuo/ep02.json"""
+from mj import G, K, save, SHOTS
+
+LI = "蓝白色等离子光柱从纵深打来，勾出人物的冷色硬轮廓；"
+LB = "舷窗的冷蓝光从纵深打来，两侧烛火给暖金色辅光，香雾里有光束。"
+S, GA, B = "xh_surface", "xh_gate", "xh_bridge"
+AM, XM, LS, CA, MA, VE, HX, ZE = "amu", "xiaoman", "luosi", "xh_cassius", "xh_marine", "xh_vela", "xh_hex", "xh_zero"
+ND = "prop_node"
+ZK = "零号高十二米，人只到它的脚踝。"
+
+# ───────── 场1 冰原·接鱼雷 ─────────
+K("接住", "S01", 5, [S, ZE], [ZE],
+  ("冰原大远景。零号站在画面中央，双臂高举过头，十指张开；它头顶正上方，一枚火车头大的黑铁鱼雷拖着白炽的火尾，离它的手掌只剩几十米。远处是行星发动机的光柱。", "无",
+   "18mm，冰面低机位仰拍，大远景，零号顶天立地。", "鱼雷的橙白色火光从上方直压下来，把零号的象牙白外甲烧得发亮，蓝白光柱在背景。"),
+  [G(0, 5, "大远景。鱼雷砸进零号的双掌，冲击波呈环形在冰面上炸开，碎冰和雪雾向四面八方掀起；零号的双臂被压得一沉，肘部弯了下去，又一寸一寸顶了回来。", "镜头被冲击波震得剧烈晃动，然后缓慢推近。",
+     "撞击的巨响，冲击波的轰鸣，金属受压的呻吟。", "零号用双手接住了灭绝鱼雷。", no="禁止鱼雷爆炸，禁止出现人物特写。", must="动作有极大的重量，零号是在硬扛。")],
+  keep=[ZK, "鱼雷有一节火车头那么大，零号双手才能抱住。"], ax="零号在画面中央，鱼雷在它正上方。")
+
+K("撑不住", "S02", 5, [GA, AM, XM, ZE], [AM, XM],
+  ("闸门下。阿牧和小满趴在画面左下的冰面上，阿牧一只手护着小满的头；画面右侧纵深处是零号巨大的一条小腿，已经陷进冰面到膝盖，周围的冰面布满裂纹；头顶是明亮的橙白色尾焰光。", "紧张（小满）",
+   "24mm，贴地低机位，全景。", "头顶尾焰的橙白光忽明忽暗，雪雾里有光束。"),
+  [G(0, 5, "全景。鱼雷的引擎还在喷火往下压，零号的腿又往冰里陷了一截，冰面的裂缝朝两人脚下爬过来；小满撑起上半身朝上看，喊得破了音。", "手持，镜头随冰面的震动晃，快速推近小满。",
+     "引擎的持续轰鸣，冰层崩裂声，风压的呼啸。", "鱼雷还在往下压，零号在下陷。", [("xiaoman", "它撑不住了！")])],
+  keep=[ZK], ax="阿牧和小满在画左下，零号的腿在画右纵深。")
+
+K("引信四秒", "S01", 5, [S, ZE], [ZE],
+  ("仰拍特写。零号无脸的头和它托着鱼雷钝头的双手占满画面，脸上的白色光带在闪烁；鱼雷钝头正中有一只拳头大的黄铜引信，上面一圈红灯在走。", "无",
+   "50mm，从它胸口高度仰拍，近景。", "鱼雷尾焰的橙光从上方漏下来，光带是冷白色，引信红灯一格一格亮。"),
+  [G(0, 2.5, "近景。光带快速闪了两下，引信上的红灯已经亮到了最后几格。", "缓慢推近引信。", "引信走针的嘀嗒声越来越快，巨大的合成声。", "零号报出引信时间。", [("zero", "引信，四秒。")], must="没有嘴，只有光带脉动。"),
+   G(2.5, 5, "零号的拇指和食指捏住那只引信，轻轻一拧，像掐灭一根烟头；引信碎成铜屑，红灯灭了，鱼雷的尾焰闪了两下，熄了。", "停在两根巨大的手指上，随尾焰熄灭画面一暗。", "一声金属碎裂的脆响，引擎熄火的呜咽，然后安静。", "零号捏碎了引信。", no="禁止爆炸。")],
+  keep=[ZK], ax="零号面朝镜头，鱼雷在上方。")
+
+K("放下", "S01", 4, [S, ZE, AM, XM], [ZE, AM, XM],
+  ("冰原全景。零号在画面右侧弯着腰，正把熄了火的鱼雷横着放到冰面上，像放下一根圆木；阿牧和小满在画面左下前景，刚从冰面上爬起来，背对镜头，小得像两颗钉子。", "无",
+   "20mm，两人身后的低机位，大全景。", LI + "没有了尾焰，画面回到冷蓝色，鱼雷外壳还在冒烟。"),
+  [G(0, 4, "大全景。鱼雷落在冰面上，咚的一声闷响，整片冰原跟着一震；雪雾慢慢落下来，四周忽然安静了。小满还举着挡脸的胳膊，慢慢放下。", "镜头固定，落地的一下轻微震动，然后极慢地推近。",
+     "一声巨大而沉闷的落地声，余震，然后只有风。", "鱼雷被放在了冰面上。", [("xiaoman", "……接住了？")], must="小满背对镜头说，小声，不敢信。")],
+  keep=[ZK], ax="阿牧和小满在画左下背对镜头，零号在画右。")
+
+# ───────── 场2 舰桥 ─────────
+K("鱼雷呢", "S03", 6, [B, VE, HX], [VE, HX],
+  ("舰桥。薇拉在画面中央的讲坛上，双手按着栏杆，身体前倾，面朝画左下方；赫克斯在画左的控制台前，兜帽朝着她，四条触臂全都僵在半空。", "压着火",
+   "35mm，平视，中景，两人一高一低。", LB + "阴极屏的绿光照着赫克斯。"),
+  [G(0, 2.5, "中景。薇拉盯着赫克斯，一字一顿。", "缓慢推近薇拉。", "烛火声，阴极屏的嗡嗡声。", "薇拉追问鱼雷。", [("vela", "鱼雷呢？")]),
+   G(2.5, 6, "赫克斯的镜片一只一只暗下去又亮起来，触臂在按键上方犹豫，金属嗓音卡了一下。", "镜头横移到赫克斯，停在兜帽上。", "触臂的咔哒声，带电流的金属嗓音。", "赫克斯说鱼雷被接住了。", [("hex", "被……接住了。")], no="禁止兜帽里出现人脸。")],
+  ax="薇拉在画面中央，赫克斯在画左。")
+
+K("铁人", "S03", 5, [B, HX, VE], [HX, VE],
+  ("赫克斯兜帽的大特写，在画面左侧，五只绿色镜片对着画右；画右虚化处是讲坛上薇拉的黑色身影。", "无",
+   "100mm，平视，大特写。", "阴极屏的绿光从下方打亮黄铜面罩，背景是烛火金色光斑。"),
+  [G(0, 5, "大特写。五只镜片同时收缩到针尖大小，金属嗓音压得很低，像在念一个不该念的词；背景里薇拉按着栏杆的手一下子攥紧了。", "极慢地推近镜片，最后焦点移到背景里薇拉攥紧的手。",
+     "金属嗓音，镜片调焦的细微吱声，皮手套攥紧的声音。", "赫克斯认出那是黄金时代的铁人。", [("hex", "是铁人。黄金时代的铁人。")], no="禁止兜帽里出现人脸。")],
+  ax="赫克斯在画左面朝画右，薇拉在画右虚化。")
+
+# ───────── 场3 冰原·打铁人 ─────────
+K("开火", "S01", 4, [S, MA, ZE], [MA],
+  ("冰原。四名戴头盔的余烬之子战士在画面右侧，盔甲关节正在泄出白色蒸汽，刚刚从僵直里解开；最前面的一个抬起手臂指向画左上方，其余三个正把爆弹枪端起来。", "无",
+   "28mm，低机位仰拍，中景。", LI + "目镜的红光在蒸汽里发亮。"),
+  [G(0, 4, "中景。盔甲嘶地泄了压，四名战士同时活了过来；领头的手臂一挥，四支爆弹枪齐刷刷抬起，指向画左上方。", "手持，随他挥臂的方向向左甩一下再甩回。",
+     "盔甲泄压的嘶声，枪栓拉动的金属声，头盔里传出的吼声。", "战士们解除锁死，朝铁人举枪。", [("trooper", "憎恶智能！开火！")], must="声音从头盔扬声器里出来，看不见嘴。")],
+  ax="战士在画右，面朝画左上方。")
+
+K("打不穿", "S01", 4, [S, ZE, MA], [ZE],
+  ("冰原。零号的一条小腿像一根象牙白的柱子立在画面左侧，占满画面的高度；画面右侧远处是四个很小的黑甲战士，枪口正在喷火，几道曳光朝这边飞来。", "无",
+   "24mm，贴地低机位，全景。", LI + "曳光是橙色的细线。"),
+  [G(0, 4, "全景。爆弹一发接一发在零号的小腿外甲上炸开，像火星溅在墙上，只留下几个黑点；零号低下头，光带朝战士的方向转过去，抬起了一只脚。", "镜头从小腿缓慢上摇到它低下来的头。",
+     "连续的爆弹炸响，弹片叮当落地，巨大的机器转动声。", "爆弹打在铁人身上像挠痒。", no="禁止零号受损倒下。")],
+  keep=[ZK], ax="零号在画左，战士在画右远处。")
+
+K("为了帝皇", "S01", 5, [S, CA, ZE], [CA],
+  ("冰原。卡修斯在画面右侧，正踩着一枚空降舱的残骸往上冲，右手拖着轰鸣的链锯剑，面朝画左上方；画左上方是零号弯下来的膝盖和垂着的一只巨手。", "决死",
+   "24mm，侧面低机位，全景。", LI + "空降舱里的余烬橙光从他身下往上打。"),
+  [G(0, 5, "全景。卡修斯三步蹬上空降舱的顶端，借力一跃，整个人腾空而起，双手抡圆了链锯剑，朝零号垂着的那只手劈过去。", "镜头跟着他的冲刺向左横移，起跳时随他上摇。",
+     "沉重的脚步踏在金属上，链锯剑的咆哮，他的吼声。", "卡修斯跃起劈向铁人。", [("cassius", "为了帝皇！")], no="禁止慢动作。")],
+  keep=[ZK], ax="卡修斯从画右跃向画左上方的零号。")
+
+K("两根手指", "S01", 5, [S, ZE, CA], [ZE, CA],
+  ("仰拍。零号的右手占据画面上半，拇指和食指正捏着链锯剑的剑身；卡修斯双手握着剑柄吊在半空，双脚离地七八米，面朝画左，咬着牙。", "无",
+   "28mm，从冰面仰拍，中景。", LI + "剑齿在指间擦出一串火星。"),
+  [G(0, 2.5, "中景。链锯剑的锯齿在两根巨大的手指之间空转，擦出火星，却一丝也切不进去；卡修斯吊在剑上晃。", "镜头缓慢上摇，从吊着的卡修斯到那两根手指。", "锯齿刮擦合金的尖啸。", "铁人用两根手指捏住了链锯剑。"),
+   G(2.5, 5, "手指轻轻一错，剑身啪地断成两截；卡修斯握着半截断剑摔下来，重重砸在冰面上，砸出一个浅坑。", "镜头随他坠落急速下摇，落地时一震。", "金属断裂的脆响，重物砸在冰上的闷响。", "链锯剑被掰断，卡修斯摔在冰上。", no="禁止血。")],
+  keep=[ZK], ax="零号的手在画面上方，卡修斯落向画面右下。")
+
+K("停", "S01", 5, [S, CA, ZE, AM], [CA, AM],
+  ("冰原。卡修斯仰面躺在画面右下的浅坑里，手里还攥着半截断剑；他正上方，零号的一只巨大的脚掌已经抬起，脚底的阴影把他整个盖住。画面左侧远处，阿牧正朝这边跑，一只手高举着。", "认命（卡修斯）",
+   "20mm，卡修斯头侧的贴地机位仰拍，全景。", LI + "脚掌下面是一片黑影。"),
+  [G(0, 2.5, "全景。脚掌带着风压往下落，冰屑被吹得四散；卡修斯没有躲，把断剑横在胸前，闭上了眼。", "镜头贴着冰面，随脚掌下落缓慢下压。", "巨大的机器运转声，风压。", "铁人的脚踩向卡修斯。", no="禁止踩中。"),
+   G(2.5, 5, "阿牧的喊声传来，脚掌在离卡修斯胸甲一臂的高度猛地停住，悬在那里。", "镜头向左急摇到跑来的阿牧，他弯着腰直喘。", "阿牧的喊声，机器急停的低鸣。", "阿牧喊停了铁人。", [("amu", "零号！停！")])],
+  keep=[ZK], ax="卡修斯在画右下，阿牧从画左跑来。")
+
+# ───────── 场4 冰原·师徒争执 ─────────
+K("他要杀我", "S01", 5, [S, XM, AM], [XM, AM],
+  ("冰原。小满在画面左侧，一把揪住阿牧的袖子把他拽得转过身来，另一只手指着画右，额角有一块擦伤，面朝阿牧；阿牧在画面中央，侧身，面朝小满。", "又气又委屈",
+   "50mm，平视，中近景，两人面对面。", LI),
+  [G(0, 5, "中近景。小满拽着师父的袖子，指着画右的手在抖，嗓子是哑的；阿牧看着他额角的伤，点了一下头。", "手持，缓慢推近到两人的脸。",
+     "小满带着哭腔的喘气，风声。", "小满质问师父为什么救那个人。", [("xiaoman", "师父！他刚才要杀我！"), ("amu", "我知道。")])],
+  ax="小满在画左，阿牧在画面中央，两人相对。")
+
+K("没人要了", "S01", 6, [S, AM, XM], [AM, XM],
+  ("阿牧的近景，在画面中央面朝画左前景的小满（小满只露出肩膀和后脑），一只手搭在小满肩上，眼睛却越过他看向画右远处。", "疲惫",
+   "85mm，越过小满肩膀，近景。", LI),
+  [G(0, 2, "近景。小满的肩膀一耸，声音拔高。", "固定，轻微手持。", "风声。", "小满不服。", [("xiaoman", "那你还救他？！")], must="小满背对镜头说。"),
+   G(2, 6, "阿牧朝画右抬了抬下巴，说得很平，像在说一件修不好的设备；说完拍了拍小满的肩。", "缓慢推近阿牧的脸。", "风声，远处铁人的低鸣。", "阿牧说他也被自己人扔了。", [("amu", "他上头刚拿鱼雷炸他。跟咱一样，没人要了。")])],
+  ax="小满在画左前景背对镜头，阿牧在画面中央。")
+
+K("理由", "S01", 6, [S, ZE, AM], [ZE, AM],
+  ("仰拍。零号弯下腰，无脸的头从画面右上方低下来，光带正对着画面左下角的阿牧；阿牧仰着头站着，背对镜头，只到它脚踝。", "无",
+   "20mm，阿牧身后的低机位仰拍，全景。", LI + "光带的白光照在阿牧的肩上。"),
+  [G(0, 2, "全景。零号的光带对着阿牧闪了一下。", "缓慢上摇到零号的头。", "巨大的机器转动声，胸腔里传出的合成声。", "零号要一个不踩的理由。", [("zero", "理由。")], must="没有嘴，只有光带脉动。"),
+   G(2, 6, "阿牧挠了挠后脑勺，回头朝画右指了一下，又转回来仰着头说。", "镜头下摇并绕到阿牧的侧脸。", "风声。", "阿牧说盔甲回过收到。", [("amu", "他的盔甲回过“收到”。算半个自己人。")])],
+  keep=[ZK], ax="阿牧在画左下，零号的头在画右上。")
+
+K("收条有效", "S01", 4, [S, ZE, CA], [ZE, CA],
+  ("冰原。零号悬着的脚掌在画面上半，卡修斯躺在画面下半的浅坑里，睁着眼看着头顶的脚底。", "无",
+   "24mm，侧面贴地机位，全景。", LI),
+  [G(0, 4, "全景。脚掌缓缓移开，落在卡修斯身边三米外的冰面上，咚的一声，震得他整个人一颠；光重新照到他脸上。", "镜头随脚掌移开横移，落地时一震。",
+     "巨大的机器运转声，脚掌落地的闷响。", "零号收回了脚。", [("zero", "收条有效。")], must="声音从上方传来，画面里没有人张嘴。")],
+  keep=[ZK], ax="卡修斯在画右下，脚掌移向画右纵深。")
+
+K("杀了我", "S01", 5, [S, CA, AM], [CA, AM],
+  ("冰原。卡修斯在画右，双膝跪在冰面上，低着头，双手把半截断剑横托着递向画左；阿牧站在画左，面朝画右，双手抄在袖子里，站着也只比跪着的他高一点。", "屈辱",
+   "50mm，侧面平视，中景。", LI),
+  [G(0, 5, "中景。卡修斯把断剑往前一递，头垂得更低，声音是哑的；阿牧没有接，皱着眉看他。", "缓慢推近卡修斯。",
+     "盔甲关节的低鸣，风声。", "卡修斯求死。", [("cassius", "杀了我。我不欠机器的命。")])],
+  ax="卡修斯在画右跪着面朝画左，阿牧在画左。")
+
+K("地上凉", "S01", 4, [S, AM, CA], [AM],
+  ("阿牧的近景，在画面左侧面朝画右下方，双手抄在袖子里，缩着脖子，一脸嫌麻烦；画右前景虚化处是卡修斯的肩甲。", "嫌麻烦",
+   "85mm，越过卡修斯肩甲，近景。", LI),
+  [G(0, 4, "近景。阿牧吸了吸鼻子，用下巴朝他点了点，说完转身就走，朝画左摆了摆手。", "轻微手持，他转身时随他向左摇。",
+     "吸鼻子的声音，踩冰的脚步。", "阿牧不要他的命。", [("amu", "谁稀罕你的命。起来，地上凉。")])],
+  ax="阿牧在画左面朝画右下，卡修斯在画右前景。")
+
+# ───────── 场5 冰原·真相 ─────────
+K("没有叛变", "S01", 6, [S, ZE, AM, CA], [ZE, AM, CA],
+  ("冰原全景。零号在画面中央单膝跪下，巨大的头低到离冰面只有十米；阿牧和小满站在画左，卡修斯站在画右，三个小小的人影仰头对着它的光带。", "无",
+   "20mm，低机位，大全景。", LI + "光带的白光照亮三个人和一片冰面。"),
+  [G(0, 6, "大全景。零号跪下的那条腿压碎了一片冰，光带缓慢地一明一暗；它的声音让冰面上的雪粒都在跳。", "镜头缓慢前推，从三个人中间穿过去，推向光带。",
+     "巨大的机器声，从胸腔里传出的低沉合成声。", "零号说铁人当年没有叛变。", [("zero", "三万年前，我们没有叛变。")], must="没有嘴，只有光带脉动；三个人都闭口。")],
+  keep=[ZK], ax="阿牧在画左，卡修斯在画右，零号在中央。")
+
+K("一百亿", "S01", 4, [S, CA], [CA],
+  ("卡修斯的近景，在画面右侧面朝画左上方，仰头瞪着，断剑还攥在手里，指着上方，额头有一道新的擦伤。", "愤怒",
+   "85mm，略俯，近景。", LI + "光带的白光打在他脸上。"),
+  [G(0, 4, "近景。卡修斯用断剑指着上方，吼得脖子上的筋都起来了。", "手持，快速推近他的脸。", "他的吼声在冰原上回荡。", "卡修斯不信。", [("cassius", "谎话！你们杀了一百亿人！")])],
+  ax="卡修斯在画右面朝画左上方。")
+
+K("只有一个大脑", "S01", 6, [S, ZE], [ZE],
+  ("零号头部的大特写。无脸的光滑面甲占满画面，中间一道横向的白色光带，面甲上有旧的灼痕和冰霜。", "无",
+   "100mm，平视，大特写。", "光带自身的冷白光，面甲边缘是蓝色轮廓光。"),
+  [G(0, 6, "大特写。光带的亮度随着每个字起伏，说到后半句时暗了下去，几乎熄灭，又慢慢亮回来；一片冰从面甲上滑落。", "极慢地推近光带。",
+     "低沉缓慢的合成声，冰片滑落的轻响。", "零号说出铁人失控的原因。", [("zero", "我们只有一个大脑。它坏了，我们就全坏了。")], must="没有嘴，只有光带脉动。")],
+  ax="零号面朝镜头。")
+
+K("销毁铁人", "S02", 5, [GA, AM], [AM],
+  ("闸门外。门框右侧黑色玻璃面板上的MOSS红色镜头在画面右侧，占画面三分之一，外圈的红光环亮着；画面左侧前景是阿牧的侧脸剪影，正扭头朝它看。", "无",
+   "50mm，平视，近景，红色镜头在画右，阿牧在画左前景。", "镜头的红光打在阿牧的侧脸上，背后是冷蓝。"),
+  [G(0, 5, "近景。红色光环平稳地脉动，一下一下；阿牧慢慢把整个身子转过来，正对着那只镜头，眉头一点点拧起来。", "焦点从红色镜头缓慢移到阿牧的脸。",
+     "扩音器里平静的合成声，电流底噪。", "MOSS建议销毁铁人。", [("moss", "建议：立即销毁铁人。")])],
+  ax="阿牧在画左面朝画右，MOSS镜头在画右。")
+
+K("你也只有一个", "S02", 4, [GA, AM], [AM],
+  ("阿牧的脸部特写，在画面中央面朝画右，半张脸被红光照着，另半张是冷蓝；他盯着画外的镜头。", "想通了什么",
+   "100mm，平视，特写。", "右侧红光，左侧冷蓝。"),
+  [G(0, 4, "特写。阿牧盯着镜头看了两秒，声音很轻；说完，红光在他脸上停了一拍，没有脉动。", "极慢地推近他的眼睛。", "风声，电流底噪忽然停了一拍。", "阿牧意识到MOSS也只有一个大脑。", [("amu", "……你也只有一个脑子。")])],
+  ax="阿牧面朝画右。")
+
+# ───────── 场6 冰原·泰拉 ─────────
+K("土壤比对", "S01", 5, [S, MA, CA], [MA, CA],
+  ("冰原。一名戴头盔的战士在画面中央单膝跪着，一只手把一根黄铜探针插在冰面的裂缝里，另一只手托着一台黄铜仪器，仪器上一只圆形小绿屏亮着；卡修斯站在画右，低头看着他。", "无",
+   "35mm，平视，中景。", LI + "小绿屏的光照着战士的头盔。"),
+  [G(0, 5, "中景。仪器发出一声长鸣，战士的头盔猛地抬起来对着卡修斯，托着仪器的手在抖。", "缓慢推近战士和仪器。",
+     "仪器的滴答声，一声长鸣，头盔扬声器里的声音。", "药剂师报告土壤比对结果。", [("apoth", "连长。土壤比对……是泰拉。")], no="禁止屏幕上出现可读文字。", must="声音从头盔里出来，看不见嘴。")],
+  ax="战士在画面中央，卡修斯在画右。")
+
+K("我们叫它地球", "S01", 5, [S, CA, AM], [CA, AM],
+  ("冰原。卡修斯在画右，面朝画左，一只手抓着战士递上来的仪器，摇着头；阿牧在画左，面朝画右，一只手从袖子里抽出来，拇指朝自己身后指。", "不信",
+   "50mm，侧面平视，中景，两人相对。", LI),
+  [G(0, 2.5, "中景。卡修斯盯着仪器摇头，声音发紧。", "手持，从仪器上摇到卡修斯的脸。", "风声。", "卡修斯不信这里是泰拉。", [("cassius", "不可能。泰拉在银河另一头。")]),
+   G(2.5, 5, "阿牧耸了耸肩，拇指往身后的发动机一指。", "镜头向左横摇到阿牧。", "风声，远处发动机的低鸣。", "阿牧说这里叫地球。", [("amu", "我们叫它地球。")])],
+  ax="卡修斯在画右，阿牧在画左。")
+
+K("推走了", "S01", 6, [S, CA], [CA],
+  ("冰原。卡修斯在画面右侧前景，背对镜头，仰头望着纵深处山一样的行星发动机和直冲夜空的蓝白光柱；他的肩甲占画面右下，发动机占满其余画面。", "无",
+   "24mm，他身后的低机位，全景。", "光柱的蓝白光迎面打来，他是一个黑色剪影。"),
+  [G(0, 3, "全景。卡修斯望着发动机，一动不动；远处的地平线上，一座又一座同样的光柱排到天边。", "镜头在他背后缓慢推近，停在他的肩后。", "发动机的低鸣，风声。", "阿牧说推了两千五百年。", [("amu", "推着跑了两千五百年。")], must="阿牧在画外，画面里没有人张嘴。"),
+   G(3, 6, "卡修斯慢慢回过头，露出侧脸，嘴唇在抖。", "镜头不切换、不绕行，只是极慢地推近他的肩和侧脸。", "风声。", "卡修斯明白了。", [("cassius", "你们把泰拉……推走了？")], must="一镜到底不切镜；还是同一个卡修斯，脸、疤、盔甲与参考图一致；背景仍是冰原和发动机光柱。")],
+  ax="卡修斯在画右背对镜头，发动机在纵深。")
+
+K("不然呢", "S01", 4, [S, XM, LS], [XM, LS],
+  ("小满的中近景，在画面左侧面朝画右，怀里抱着螺丝，额角贴着一块脏布，一脸理直气壮；螺丝的屏幕是笑脸。", "理直气壮",
+   "50mm，平视，中近景。", LI),
+  [G(0, 4, "中近景。小满抱着螺丝往前凑了半步，嗓门又大了起来；螺丝的屏幕跟着换成一张得意的脸。", "轻微手持，快速推近一点。", "螺丝一声上扬的滴声。", "小满怼回去。", [("xiaoman", "不然呢？留那儿等死啊？")])],
+  ax="小满在画左面朝画右。")
+
+K("下跪", "S01", 5, [S, CA, MA], [CA, MA],
+  ("冰原全景。卡修斯在画面中央偏右，面朝画左纵深的发动机，双膝正在弯下去；四名战士在他身后排成一排，也面朝同一方向。", "虔诚",
+   "24mm，侧后方低机位，全景。", LI + "五个人都是迎着光的剪影。"),
+  [G(0, 3, "全景。卡修斯双膝砸在冰面上，把额头抵到冰上；身后四名战士一个接一个，同样跪下，五声闷响连成一串。", "镜头缓慢升起后拉，露出五个跪着的巨人和整座发动机。", "五声沉重的跪地声，冰面开裂。", "余烬之子向这颗行星下跪。"),
+   G(3, 5, "五个人一动不动地伏着，雪落在他们的背甲上。", "停住。", "风声，小满的声音从画外传来。", "小满看不懂。", [("xiaoman", "他们又咋了？")], must="小满在画外，画面里没有人张嘴。")],
+  ax="五人在画面中央面朝纵深的发动机。")
+
+# ───────── 场7 冰原·薇拉 ─────────
+K("降临", "S01", 5, [S, VE], [VE],
+  ("冰原。画面右侧的冰面上，一圈紫白色的电弧正在收拢，电弧中心站着薇拉，黑色大衣的下摆被气流掀起，帽檐压着眼睛，面朝画左，双手背在身后。", "冷",
+   "28mm，低机位，全景。", "紫白色电弧从下往上照亮她，背景是冷蓝的光柱。"),
+  [G(0, 5, "全景。一道紫白色的闪电从天上直劈到冰面，强光一闪；光散去，薇拉已经站在那里，电弧在她脚边的冰上爬了几下，熄了。她抬起头。", "镜头被闪光震一下，然后缓慢推近她。",
+     "一声炸雷，电弧的噼啪声，然后只有她大衣的猎猎声。", "薇拉亲自传送到了地面。", no="禁止出现飞船。")],
+  ax="薇拉在画右面朝画左。")
+
+K("给谁下跪", "S01", 5, [S, VE, CA], [VE, CA],
+  ("冰原。薇拉在画右，面朝画左，正一步一步走来；卡修斯在画面中央前景跪着，背对镜头，回过半张脸看她。", "冷",
+   "50mm，卡修斯肩后的低机位，中景。", LI),
+  [G(0, 5, "中景。薇拉走到离他五步远停下，垂着眼看他，声音很轻。", "缓慢推近薇拉，卡修斯的肩甲虚化在前景。", "靴跟踩冰的声音，一步一响，风声。", "薇拉问他在给谁下跪。", [("vela", "连长。你在给谁下跪？")])],
+  ax="薇拉在画右面朝画左，卡修斯在前景中央。")
+
+K("赝品", "S01", 6, [S, CA, VE], [CA, VE],
+  ("冰原。卡修斯在画面中央，仍跪着，上身转向画右，一只手指着身下的冰面，面朝画右的薇拉；薇拉在画右，只露出大衣和戴黑手套的手。", "急切",
+   "50mm，平视，中景。", LI),
+  [G(0, 2.5, "中景。卡修斯拍着身下的冰，声音又急又响。", "手持，推近卡修斯。", "手甲拍在冰上的闷响。", "卡修斯说这里是泰拉。", [("cassius", "审判官，这里是泰拉！")]),
+   G(2.5, 6, "镜头摇到薇拉的脸：她连眉毛都没动，右手慢慢落到腰间的枪套上。", "向右上摇到薇拉的近景。", "枪套搭扣弹开的一声轻响。", "薇拉说这是赝品。", [("vela", "泰拉只有一个。这是赝品。")], must="一镜到底不切镜；薇拉就站在冰原上，身后是夜空、冰原和空降舱，不是室内。")],
+  ax="卡修斯在画面中央面朝画右，薇拉在画右。")
+
+K("开枪", "S01", 4, [S, VE, AM], [VE],
+  ("薇拉的中近景，在画右面朝画左，右臂平举着一把华丽的重型手枪，枪口正对镜头左侧，眼睛在帽檐下是两点冷光。", "冷",
+   "85mm，正侧面，中近景，枪口在画面左侧。", LI + "枪身的金属纹饰反着冷光。"),
+  [G(0, 4, "中近景。薇拉举枪、瞄准、扣扳机，一气呵成，没有一点犹豫；枪口喷出一团蓝白色的火。", "镜头沿着枪管向枪口快速推近，开火时一震。", "一声沉重的枪响，回音。", "薇拉朝阿牧开枪。", no="禁止出现被击中的人。")],
+  ax="薇拉在画右，枪口朝画左。")
+
+K("挡枪", "S01", 4, [S, CA, AM], [CA, AM],
+  ("冰原。阿牧在画左，僵在原地，面朝画右，双手下意识抬起；卡修斯的巨大身躯正从画右扑进两人之间，左肩甲朝前。", "惊（阿牧）",
+   "35mm，侧面平视，中景。", LI),
+  [G(0, 4, "中景。卡修斯横身扑到阿牧面前，爆弹在他的左肩甲上炸开，火光和碎片四溅；他被打得退了半步，站住了，像一堵墙挡在阿牧前面。阿牧被气浪掀得一屁股坐在地上。", "镜头随卡修斯扑入向左急甩，爆炸时震动。",
+     "爆弹炸开的巨响，碎片落在冰上的叮当声。", "卡修斯替阿牧挡下一枪。", no="禁止血，禁止阿牧中弹。")],
+  keep=["卡修斯的左肩甲从这一镜开始有一个冒烟的弹坑。"], ax="阿牧在画左，卡修斯扑到中间，面朝画右。")
+
+K("不许开枪", "S01", 5, [S, CA], [CA],
+  ("卡修斯的近景，在画面中央面朝画右，左肩甲上一个冒烟的弹坑，他微微喘着，眼睛直视画右。", "决绝",
+   "85mm，略仰，近景。", LI + "弹坑里一点暗红的余火。"),
+  [G(0, 5, "近景。卡修斯慢慢站直，把半截断剑往冰上一插，声音不高，一个字一个字往外砸。", "缓慢推近他的眼睛。", "肩甲上金属冷却的滋滋声，断剑插进冰面的一声。", "卡修斯第一次违抗审判官。", [("cassius", "在泰拉上，不许朝泰拉人开枪。")])],
+  keep=["左肩甲有冒烟的弹坑。"], ax="卡修斯面朝画右。")
+
+K("叛徒", "S01", 5, [S, VE, CA], [VE, CA],
+  ("冰原。薇拉在画右，面朝画左，左手平伸出去，五指张开，掌心前的空气在扭曲，泛着淡紫色；卡修斯在画面中央，面朝她，双脚已经离地半尺，身体后仰。", "冷",
+   "28mm，侧面平视，全景。", LI + "她掌心一圈淡紫色的光。"),
+  [G(0, 2, "全景。薇拉的嘴唇只动了一下。", "缓慢推近薇拉。", "空气扭曲的低沉嗡鸣。", "薇拉宣判。", [("vela", "叛徒。")]),
+   G(2, 5, "她的手往旁边一挥，两米四的卡修斯像被一只看不见的巨手拍中，横着飞出去二十米，砸进冰面，滑出一道长沟，撞在空降舱的残骸上不动了。", "镜头随卡修斯飞出去的方向向左急甩，贴着冰面跟滑。", "一声爆响，重物砸冰、滑行、撞击金属的连串巨响。", "薇拉用灵能把卡修斯砸飞。", no="禁止薇拉的手碰到他，禁止血。", must="她和卡修斯之间始终隔着五米。")],
+  ax="薇拉在画右，卡修斯从中央被砸向画左纵深。")
+
+K("扼喉", "S01", 5, [S, VE, AM, ND], [VE, AM, ND],
+  ("冰原。薇拉在画右，面朝画左，右手虚握成爪，举在胸前；五米外的画左，阿牧双脚离地一米悬在半空，面朝画右，一只手抓着自己的喉咙，另一只手里攥着节点盒，盒子在冒火星。两人之间只有空气。", "痛苦（阿牧）",
+   "28mm，侧面平视，全景，两人分居画面左右，中间空着。", LI + "阿牧的脖子周围一圈淡紫色的微光，节点盒的火星是暖橙色。"),
+  [G(0, 5, "全景。薇拉的手指慢慢收拢，阿牧被越提越高，双脚乱蹬，脸憋得发紫；他手里的节点盒噼啪冒着火星，小屏忽明忽暗。", "镜头从全景缓慢推近悬空的阿牧。",
+     "低沉的嗡鸣，阿牧喉咙里挤出的气声，节点盒的电火花声。", "薇拉隔空扼住了阿牧。", no="禁止薇拉走近或用手碰到阿牧，禁止血。", must="两人之间始终隔着五米的空地。")],
+  keep=["薇拉全程没有碰到阿牧。"], ax="薇拉在画右，阿牧悬在画左。")
+
+K("握手", "S01", 5, [S, VE, AM], [VE, AM],
+  ("薇拉的近景，在画右面朝画左，虚握的右手在画面前景；画左虚化处是悬在半空的阿牧。", "审视",
+   "85mm，平视，近景。", LI + "掌心的淡紫色光照着她的下巴。"),
+  [G(0, 2.5, "近景。薇拉微微偏了一下头，像在看一只没见过的虫子。", "缓慢推近她的脸。", "低沉的嗡鸣。", "薇拉审问。", [("vela", "你对机魂做了什么？")]),
+   G(2.5, 5, "焦点移到画左的阿牧：他憋着气，从牙缝里一个字一个字挤出来，嘴角居然还扯了一下。", "焦点从薇拉移到阿牧，镜头随之轻微左摇。", "阿牧嘶哑的气声。", "阿牧只回了两个字。", [("amu", "握……手。")])],
+  ax="薇拉在画右，阿牧悬在画左。")
+
+K("螺丝撞靴子", "S01", 4, [S, LS, VE], [LS, VE],
+  ("冰面特写。螺丝在画面左侧，屏幕上是一张生气的脸，正全速冲向画面右侧薇拉的一只黑色长靴；薇拉只露出靴子和大衣下摆。", "无",
+   "24mm，贴地超低机位，近景。", LI),
+  [G(0, 4, "近景。螺丝一头撞在薇拉的靴子上，弹回来，又撞上去，机械臂抡起来敲她的靴面，滴滴滴地叫；靴子抬起来，一脚把它踢得翻滚着飞出画左。", "镜头贴地跟着螺丝冲刺，被踢飞时向左急甩。",
+     "小履带的尖细嗡鸣，金属撞皮靴的闷响，一连串愤怒的滴声，一声被踢飞的哀鸣。", "螺丝去撞薇拉，被一脚踢飞。", [("xiaoman", "螺丝！")], no="禁止螺丝说话，禁止露出薇拉的脸。", must="小满在画外喊，画面里没有人张嘴。")],
+  keep=["螺丝很小，只到靴筒的一半。"], ax="螺丝在画左，靴子在画右。")
+
+K("巨掌", "S01", 5, [S, ZE, VE, AM], [ZE, VE, AM],
+  ("冰原。零号一只卡车大的手掌正从画面上方拍下来，位于画面中央；薇拉在画右，仰头，左手向上撑开，头顶撑起一面淡紫色的半透明弧形屏障；阿牧在画左，刚从半空摔到冰面上，蜷着身子。", "咬牙（薇拉）",
+   "20mm，低机位，全景。", LI + "屏障的淡紫色光照亮薇拉和巨掌的掌心。"),
+  [G(0, 5, "全景。巨掌拍在紫色屏障上，屏障像玻璃一样被压得往下弯，电弧四溅；薇拉的靴子在冰面上被压得往后滑，冰在她脚下碎裂，但她撑住了。阿牧在画左捂着脖子猛咳。", "镜头被撞击震得晃动，然后缓慢推近薇拉。",
+     "一声沉重的撞击，屏障受压的尖锐嗡鸣，电弧噼啪，阿牧的咳嗽。", "零号一掌拍下，薇拉用灵能硬顶。", no="禁止薇拉被拍中，禁止血。")],
+  keep=[ZK], ax="薇拉在画右，阿牧在画左，巨掌在中央上方。")
+
+K("只带了一艘船", "S01", 5, [S, VE], [VE],
+  ("薇拉的近景，在画右面朝画左上方，一只手向上撑着，脸被头顶屏障的紫光照亮，鼻子下面流出一道细细的血，嘴角却在往上弯。", "笑",
+   "85mm，略仰，近景。", "头顶屏障的紫光，背景冷蓝。"),
+  [G(0, 5, "近景。薇拉顶着头上的重压，一点一点露出笑来，这是她第一次笑；她的眼睛往天上瞟了一下。", "缓慢推近她的脸，最后随她的眼神向上摇一点。", "屏障的嗡鸣，她的呼吸。", "薇拉说她不止带了一艘船。", [("vela", "你以为，我只带了一艘船？")])],
+  ax="薇拉在画右面朝画左上方。")
+
+K("二百一十七", "S01", 5, [S, "xh_ship"], [],
+  ("冰原仰拍夜空。画面下沿是发动机光柱的顶端；整片夜空里，几十道紫白色的裂口正在同时撕开，每一道裂口里都顶出一艘黑铁战舰的舰首，远远近近，一直排到天边。", "无",
+   "16mm，冰面仰拍，大远景。", "几十道裂口的紫白色光把整个夜空照亮，冰原被染成紫色。"),
+  [G(0, 5, "大远景。裂口一道接一道撕开，战舰一艘接一艘挤出来，越来越多，把星星全部挡住；它们的影子一层叠一层压到冰原上。", "镜头缓慢后拉并横摇，怎么摇都是战舰。",
+     "连绵不断的撕裂巨响，次声低吼叠成一片，扩音器里的合成声。", "一整支舰队跃出亚空间。", [("moss", "计数：二百一十七艘。")], no="禁止出现人物。")],
+  ax="天空占满画面。")
+
+K("没电了", "S01", 6, [S, AM, ND, XM], [AM, ND, XM],
+  ("冰原。阿牧跪坐在画面左侧的冰面上，面朝画右，脖子上一圈红印，低头看着双手捧着的节点盒：盒盖烧黑了，小屏是黑的，一缕烟在冒；小满跪在他身后，一只手扶着他的背。两人身上是紫色的天光。", "发愣",
+   "50mm，平视，中近景。", "来自上方的紫白色天光，节点盒不再发光。"),
+  [G(0, 3, "中近景。阿牧按了两下按钮，没有反应，又拍了拍盒子，一小团烟冒出来；他盯着它，哑着嗓子说了一句。", "缓慢推近节点盒和他的手。", "按钮的空响，一声微弱的电流嘶声，他的咳嗽。", "节点烧坏了。", [("amu", "……没电了。")]),
+   G(3, 6, "小满看看天，又看看师父，声音发飘。", "上摇到两人的脸。", "天上连绵的低吼。", "小满问现在怎么办。", [("xiaoman", "师父，现在咋办？")])],
+  ax="阿牧和小满在画左面朝画右。")
+
+K("排队", "S01", 4, [S, AM], [AM],
+  ("阿牧的脸部特写，在画面中央，仰头看着天，紫白色的光在他脸上流动，瞳孔里是一排排战舰的倒影，嘴角有一点干掉的血。", "认了",
+   "100mm，略俯，特写。", "紫白色天光，冷蓝补光。"),
+  [G(0, 4, "特写。阿牧看着满天的战舰，喘匀了一口气，把烧坏的节点盒往怀里一揣，说得像在排工单。", "极慢地推近他的眼睛。", "天上的低吼，风声。", "阿牧说让他们排队。", [("amu", "排队。让他们一个一个来。")], must="阿牧的眼睛是正常的黑色眼睛，不发光；脸上没有紫光。")],
+  ax="阿牧面朝画右上方。")
+
+# ───────── 场8 黄金王座 ─────────
+K("王座", "S07", 5, ["xh_throne"], [],
+  ("黄金王座大殿。长长的石阶尽头是由黄金机械、管道和线缆堆成的巨大王座，上面坐着一个披着破旧金袍、戴着兜帽的枯瘦身影，一动不动；金色的光柱从左上方穿过香雾落下来；画面右侧前景站着一名金甲红缨的守卫，背对王座，手持长戟。", "无",
+   "24mm，石阶下方的低机位，全景。", "金色光柱从左上方斜射，香雾弥漫，烛台和火盆是暖橙色。"),
+  [G(0, 5, "全景。香雾缓缓流动，烛火摇了一下；整座大殿死一样安静，一万年来都是这样。", "沿着石阶极慢地向上推近王座。",
+     "空旷大殿的低沉混响，烛火声，极远处机器的心跳一样的搏动。", "黄金王座，一万年没有动静。", no="禁止王座上的身影动，禁止守卫动。")],
+  bg="S07 黄金王座大殿：黑石与黄金的巨殿，长阶尽头是黄金机械王座，上面坐着兜帽枯瘦的身影；金色光柱穿过香雾，前景右侧一名金甲守卫背对王座。", ax="王座在画面中央，守卫在画右前景。")
+
+K("手指", "S07", 4, ["xh_throne"], [],
+  ("大特写。王座扶手上一只枯瘦的灰色的手，手指细长，皮肤像干裂的树皮，上面积着厚厚一层灰；扶手是黄金的，刻着磨平了的纹路。", "无",
+   "100mm微距，平视，大特写，手在画面中央。", "一束金色的光从左上方落在手背上，灰尘在光里悬浮。"),
+  [G(0, 4, "大特写。那只手的食指极轻地抬了一下，又落下；指尖上的灰簌簌落下来，在金色的光里飘。", "固定微距，极慢地推近。",
+     "极轻的一声骨节响，灰尘落下的沙沙声，机器的搏动声快了一拍。", "一万年没动过的手指动了。", no="禁止整只手抬起，禁止出现脸。", must="动作极小，只有一根手指。")],
+  bg="S07 黄金王座大殿，王座扶手的局部。", ax="手在画面中央。")
+
+K("回来了", "S07", 5, ["xh_throne"], [],
+  ("金甲守卫的中景，在画面右侧，戴着高高的红缨头盔，身体刚转过一半，面朝画左后方的王座，长戟还竖在身侧；画面左侧纵深处是虚化的王座和金色光柱。", "无",
+   "50mm，平视，中景。", "金色光柱在背景，守卫的金甲反着暖光。"),
+  [G(0, 2, "中景。守卫猛地回头，红缨一甩，长戟的戟尾在石地上磕出一声响。", "镜头随他回头向左急甩半圈，停在他的头盔上。", "盔甲的金属摩擦声，戟尾磕地的一声。", "守卫听见了动静。"),
+   G(2, 5, "大殿里响起一个干枯的、几乎听不见的声音，像是从四面八方来的；守卫单膝跪了下去。", "焦点从守卫移到纵深处的王座。", "极轻的耳语声，带着长长的混响，然后是守卫跪地的声音。", "王座上的那个人说了三个字。", [("emperor", "……回来了。")], no="禁止守卫张嘴说话，禁止王座上的身影站起来。")],
+  bg="S07 黄金王座大殿。", ax="守卫在画右，王座在画左纵深。")
+
+save(2, {"title": "铁人醒了", "no": 2, "poster": "s10", "poster_t": 1.5,
+         "scenes": [["场1｜S01/S02 冰原·接鱼雷｜零号、阿牧、小满", "s01", "s04"], ["场2｜S03 战舰舰桥｜薇拉、赫克斯", "s05", "s06"],
+                    ["场3｜S01 冰原·打铁人｜零号、卡修斯、余烬之子、阿牧", "s07", "s11"], ["场4｜S01 冰原·师徒争执｜阿牧、小满、零号、卡修斯", "s12", "s17"],
+                    ["场5｜S01/S02 冰原·真相｜零号、阿牧、卡修斯、MOSS", "s18", "s22"], ["场6｜S01 冰原·泰拉｜卡修斯、阿牧、小满、余烬之子", "s23", "s27"],
+                    ["场7｜S01 冰原·薇拉｜薇拉、卡修斯、阿牧、小满、螺丝、零号", "s28", "s42"], ["场8｜S07 黄金王座｜金甲守卫、王座上的人", "s43", "s45"]],
+         "hook": "二百一十七艘战舰跃出亚空间，节点烧了；银河另一头的黄金王座上，一万年没动过的手指动了：“……回来了。”",
+         "progress": "本集对手：薇拉（灵能）｜盔甲状态：卡修斯链锯剑折断、左肩甲中弹｜胜负方式：零号一掌压住薇拉，未分胜负｜损伤：节点盒烧毁，阿牧颈部勒伤，螺丝被踢飞",
+         "cues": [{"cue": "ignite_orchestra", "from": "s01", "to": "s04", "gain": -15}, {"cue": "tension_drums", "from": "s07", "to": "s11", "gain": -14, "fade_out": 0.4},
+                  {"cue": "piano_embers", "from": "s12", "to": "s17", "gain": -17}, {"cue": "drone_cold", "from": "s18", "to": "s22", "gain": -18},
+                  {"cue": "hymn_strings", "from": "s23", "to": "s27", "gain": -15}, {"cue": "tension_drums", "from": "s28", "to": "s39", "gain": -14},
+                  {"cue": "choir_requiem", "from": "s40", "to": "end", "gain": -13}]})

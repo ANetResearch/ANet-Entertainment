@@ -1,32 +1,57 @@
-# xh02 s05_a  workflow=minimax_h3_adl_int8  duration=11s  seed=1946104796
-# input images: ['refs/locations/xh_surface.png', 'refs/characters/amu.png', 'refs/characters/xh_zero.png', 'refs/characters/xh_cassius.png', 'refs/characters/luosi.png']
-# voice references: ['refs/voices/amu.mp3', 'refs/voices/zero.mp3', 'refs/voices/cassius.mp3']
+# xh02 s05_a  workflow=minimax_h3_adl_int8_1080p  duration=6s  seed=1946104796
+# input images: ['episodes/xh02/storyboard/s05.png', 'refs/characters/xh_vela.png', 'refs/characters/xh_hex.png']
+# voice references: ['refs/voices/vela.mp3', 'refs/voices/hex.mp3']
 
-subject_definitions:
-<Subject 1> is the ice plain at the foot of the planetary engine (night, blowing snow) from <Picture 1>, serving as location, lighting and blocking reference. A frozen plain at night. Background, frame centre to frame left: a mountain-sized planetary engine firing a blue-white plasma column straight up into a black sky; the column is the key light, cold blue-white, coming from deep background. Midground: the heavy steel gate of an underground city set into a low ridge, warm sodium lamps along its top. Ground: hard blue-grey ice with wind-polished ridges, drifting powder snow at ankle height. Scattered steel floodlight pylons and one tall lattice communications mast; three black teardrop-shaped drop capsules with open petal doors stand smoking in shallow craters, ember-orange glow inside them. Palette: blue-white, black, ember orange. No signs, plates or any text. Blocking lock: the engine and its plasma column stay in the background; Amu and Luosi always on frame left facing right; the giant machine Zero stands behind Amu at frame left-centre; Cassius and his warriors always on frame right facing left; these sides never swap.
-<Subject 2> is Amu (code AM, 34 years old) from <Picture 2>, serving as the protagonist, a communications maintenance engineer. Male, Chinese, 34. Lean face, short messy black hair, a thin old scar through the left eyebrow, light stubble, tired intelligent eyes, slightly chapped lips. About 176cm, wiry build, shoulders a little rounded from desk work; he moves economically and never strikes a hero pose. Front view: tool pouch strapped diagonally across the chest, a small radio clipped on the left shoulder strap. Side view: stubble along the jaw, coverall collar turned up. Back view: grey panel across the shoulders with scuffed reflective strips. Costume lock: worn orange-and-grey insulated work coverall + canvas chest tool pouch + fingerless thermal gloves + heavy work boots; frost on shoulders and stubble when outdoors. Next to an armoured giant he reaches only to its chest plate. State lock: frost on his shoulders and stubble, breath steams.
-<Subject 3> is Zero, an Iron Man (code Z0) from <Picture 3>, serving as the ancient machine sleeping under the engine. A colossal ancient humanoid machine twelve metres tall. Sleek, seamless and minimal, nothing gothic: smooth gunmetal-grey and ivory-white plating with fine panel lines, long limbs, broad shoulders, a smooth faceless head with a single horizontal band of pale white light where eyes would be. Old ice and frost crust the shoulders and joints, dust streaks, a few ancient scorch marks. It moves slowly with immense weight; ice sheets slide off it. A human reaches only to its ankle. It has no mouth: when it speaks the band of light pulses. It stands at its full twelve metres; a human reaches only to its ankle. Its hand hangs a metre above the captain.
-<Subject 4> is Captain Cassius (code CA, appears about 50) from <Picture 4>, serving as the space-knight captain, the antagonist of this episode. Male, a 2.4-metre genetically enhanced super-soldier. Shaved head, broad heavy-boned weathered face, three small metal studs above the right eyebrow, a pale scar across the bridge of the nose, cold grey eyes, a mouth set like a line. Front view: massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips. Side view: huge rounded shoulder plates, the left one bearing a small orange flame inside a ring; a small speaker grille on the armour collar under the jaw. Back view: a bulky power pack with two round exhaust vents breathing heat haze. Costume lock: helmet off for the whole episode; a long chain-toothed sword at the left hip; a heavy blocky pistol in the right gauntlet when drawn. Every step is heavy and cracks the ice; armour joints growl. State lock: helmet off, bare head. Kneeling on one knee with the broken hilt.
-<Subject 5> is Luosi the small yellow tracked robot (code LS) from <Picture 5>, serving as Amu's maintenance robot, a silent companion. A knee-high tracked maintenance robot, about 45cm tall. Boxy scratched yellow steel body with chipped paint and hand-welded patches, two rubber tracks, one folded manipulator arm, a short whip antenna. Its head is a small square black screen showing a red rounded speech-bubble outline with a white smiley; the smiley is its only face and changes between a smile, round surprised eyes and a flat line. It never speaks, only short electronic beeps. Keep it small: it stays at the height of Amu's knee. Beside Amu's boot.
+资产图锚定：
+分镜首帧 的参考图是 <Picture 1>
+角色 薇拉 的参考图是 <Picture 2>
+角色 赫克斯贤者 的参考图是 <Picture 3>
+薇拉 的音色参考是 <Audio 1>
+赫克斯 的音色参考是 <Audio 2>
 
-summary:
-Amu vouches for the captain with a receipt; the giant accepts it and lifts its hand; the captain cannot believe a mortal asked and was obeyed. Amu opens with "他打过收条了。自己人。" The clip ends on "我请它的。" with the whole sentence completed, no cut-off; final frame: Amu at frame left in focus, shrugging; Cassius soft in the foreground at frame right.
+出场角色：
+薇拉，身高172cm
+赫克斯贤者，身高200cm
 
-retention_analysis:
-<Subject 1> (appears in all shots of this clip): fully_preserved — environment, lighting and layout retained as the location.
-<Subject 2> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 3> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 4> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 5> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
+---
 
-detailed_description:
-16:9 horizontal, single clip 11.0s, 24fps, 8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, no color noise or excessive flares, no extra people beyond those described.
-[Shot 1] At 0.0s, cut to medium shot, slow arc around Amu from his side to his front; pacing: original speed — 2.49s of lines in 3.80s: action at real speed, lines at a normal 4.3 characters per second. Amu at frame left, the kneeling Cassius beyond him at frame right. Start: he keeps the palm raised and looks up. Middle: he jerks his thumb back at Cassius. End: he lowers the palm. Mood: a man signing for a parcel. Blur: the kneeling captain is soft behind him. Amu says, <d>[Chinese] 他打过收条了。自己人。</d>; voice follows <Audio 1>
-[Shot 2] At 3.8s, cut to low-angle close-up, slow tilt up from the giant hand to the band of light; pacing: slightly stretched — 1.33s of lines in 3.00s: add breath before and between lines, play the action fully, do not slow the speech. the band of light at frame centre high above. Start: the hand hangs still. Middle: the band of light pulses with the words. End: the hand lifts away and lowers to the giant's side. Mood: a rule satisfied. Blur: frost on the plating is soft. Zero says, <d>[Chinese] 收条有效。</d>; voice follows <Audio 2>, immense and calm, from the giant's chest; no mouth moves
-[Shot 3] At 6.8s, cut to close-up, slow push-in, then a quick rack focus to Amu behind him; pacing: original speed — 2.66s of lines in 4.20s: action at real speed, lines at a normal 4.3 characters per second. Cassius at frame right in the foreground, Amu at frame left behind. Start: he stares up, breathing hard. Middle: he turns his head toward the mortal. End: focus pulls to Amu, who shrugs. Mood: the world rearranging itself. Blur: first Amu is soft, then Cassius. Captain Cassius says, <d>[Chinese] 你……命令它？</d>; voice follows <Audio 3> Amu says, <d>[Chinese] 我请它的。</d>; voice follows <Audio 1> Final line of this clip: end on "我请它的。", complete the whole sentence, no cut-off; after it nobody speaks. Final frame: Amu at frame left in focus, shrugging; Cassius soft in the foreground at frame right. Hold the last frame.
+背景场景：
+S03 战舰教堂式舰桥：黑铁肋拱顶，纵深尽头是尖拱巨窗，窗外是冰封的白色行星（冷蓝主光来自舷窗）；中央是五级台阶的指挥讲坛，两侧是黄铜控制台和成簇的蜡烛（暖金辅光）。
 
-overall_soundscape:
-Wind, a deep resonant synthetic voice, slow heavy servos as the hand lifts, small tracks whirring; every line is spoken once in Mandarin Chinese with the lips in sync; no background music.
+---
 
-non_diegetic_music:
-N/A
+参考图使用规则：
+分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。
+角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。
+道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。
+
+---
+
+本镜时长6秒，16:9横屏。
+
+0-2.5秒：
+画面：中景。薇拉盯着赫克斯，一字一顿。 薇拉说：“鱼雷呢？”（普通话，口语，自然语速，只说一遍；音色跟随 <Audio 1>）
+禁止：禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：口型对齐台词，说完整句，不抢不拖。
+站位与朝向：薇拉在画面中央，赫克斯在画左。
+运镜：缓慢推近薇拉。
+音效：烛火声，阴极屏的嗡嗡声。
+这段大概是薇拉追问鱼雷。
+
+2.5-6秒：
+画面：赫克斯的镜片一只一只暗下去又亮起来，触臂在按键上方犹豫，金属嗓音卡了一下。 赫克斯说：“被……接住了。”（普通话，口语，自然语速，只说一遍；音色跟随 <Audio 2>，隔着黄铜呼吸面罩的金属嗓，没有嘴，绿色镜片随声音闪烁）
+禁止：禁止兜帽里出现人脸。 禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：
+站位与朝向：薇拉在画面中央，赫克斯在画左。
+运镜：镜头横移到赫克斯，停在兜帽上。
+音效：触臂的咔哒声，带电流的金属嗓音。
+这段大概是赫克斯说鱼雷被接住了。
+
+---
+
+输出约束：
+1. 人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。
+2. 不生成任何字幕、文字和水印。
+3. 只有现场声和动作音效，没有背景音乐。
+
+[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]

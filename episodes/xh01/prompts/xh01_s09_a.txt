@@ -1,33 +1,45 @@
-# xh01 s09_a  workflow=minimax_h3_adl_int8  duration=14s  seed=1783468916
-# input images: ['refs/locations/xh_surface.png', 'refs/characters/amu.png', 'refs/characters/xh_cassius.png', 'refs/props/xh_loader.png', 'refs/props/prop_node.png']
-# voice references: ['refs/voices/amu.mp3']
+# xh01 s09_a  workflow=minimax_h3_adl_int8_1080p  duration=5s  seed=1783468916
+# input images: ['episodes/xh01/storyboard/s09.png', 'refs/characters/xh_hex.png']
+# voice references: ['refs/voices/hex.mp3']
 
-subject_definitions:
-<Subject 1> is the ice plain at the foot of the planetary engine (night, blowing snow) from <Picture 1>, serving as location, lighting and blocking reference. A frozen plain at night. Background, frame centre to frame left: a mountain-sized planetary engine firing a blue-white plasma column straight up into a black sky; the column is the key light, cold blue-white, coming from deep background. Midground: the heavy steel gate of an underground city set into a low ridge, warm sodium lamps along its top. Ground: hard blue-grey ice with wind-polished ridges, drifting powder snow at ankle height. Scattered steel floodlight pylons and one tall lattice communications mast; three black teardrop-shaped drop capsules with open petal doors stand smoking in shallow craters, ember-orange glow inside them. Palette: blue-white, black, ember orange. No signs, plates or any text. Blocking lock: the engine and its plasma column stay in the background; Amu and Luosi always on frame left facing right, Cassius and his warriors always on frame right facing left; these sides never swap. The fallen loader lies on its side at frame left; the cut pylon lies between them.
-<Subject 2> is Amu (code AM, 34 years old) from <Picture 2>, serving as the protagonist, a communications maintenance engineer. Male, Chinese, 34. Lean face, short messy black hair, a thin old scar through the left eyebrow, light stubble, tired intelligent eyes, slightly chapped lips. About 176cm, wiry build, shoulders a little rounded from desk work; he moves economically and never strikes a hero pose. Front view: tool pouch strapped diagonally across the chest, a small radio clipped on the left shoulder strap. Side view: stubble along the jaw, coverall collar turned up. Back view: grey panel across the shoulders with scuffed reflective strips. Costume lock: worn orange-and-grey insulated work coverall + canvas chest tool pouch + fingerless thermal gloves + heavy work boots; frost on shoulders and stubble when outdoors. Next to an armoured giant he reaches only to its chest plate. State lock: frost on his shoulders and stubble, breath steams. On hands and knees on the ice.
-<Subject 3> is Captain Cassius (code CA, appears about 50) from <Picture 3>, serving as the space-knight captain, the antagonist of this episode. Male, a 2.4-metre genetically enhanced super-soldier. Shaved head, broad heavy-boned weathered face, three small metal studs above the right eyebrow, a pale scar across the bridge of the nose, cold grey eyes, a mouth set like a line. Front view: massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips. Side view: huge rounded shoulder plates, the left one bearing a small orange flame inside a ring; a small speaker grille on the armour collar under the jaw. Back view: a bulky power pack with two round exhaust vents breathing heat haze. Costume lock: helmet off for the whole episode; a long chain-toothed sword at the left hip; a heavy blocky pistol in the right gauntlet when drawn. Every step is heavy and cracks the ice; armour joints growl. State lock: helmet off, bare head, chain-sword at the left hip. Chain-sword running in his right hand.
-<Subject 4> is the yellow industrial loader exoskeleton from <Picture 4>, serving as prop reference, a three-metre walking cargo loader. A three-metre walking cargo frame of scratched safety-yellow steel with worn black hazard stripes: two thick hydraulic legs with flat steel feet, two heavy hydraulic arms ending in flat two-finger clamp grippers, an open roll-cage cockpit in the chest with a padded seat, exposed hoses and pistons, one amber work lamp on the shoulder. Purely industrial, dented and oil-stained. Taller than a man, but its shoulder is only level with the captain's head. Empty, no pilot; it lies on its side until Amu wakes it.
-<Subject 5> is the handmade ANET node box from <Picture 5>, serving as prop reference, the thing Amu shakes hands with. A palm-wide device built from an old dented steel ammunition tin: a salvaged circuit board visible under a scratched clear cover, a small heat sink, three tiny indicator LEDs (two red, one white), a thumb-sized monochrome screen that shows only a waveform line, a short screw-on antenna. A worn round sticker of a red speech bubble with a white smiley on the lid. Must read as a real hand-made object: solder blobs, tape, scratches. Held in one gloved hand. Prohibited: glowing holograms, touch screens, any readable text. Amu slaps it onto the loader's leg, where it sticks.
+资产图锚定：
+分镜首帧 的参考图是 <Picture 1>
+角色 赫克斯贤者 的参考图是 <Picture 2>
+赫克斯 的音色参考是 <Audio 1>
 
-summary:
-Amu borrows the empty loader with his node; it stands up by itself and blocks the chain-sword, but the captain saws through it and stands over him. Amu opens with "借一下。" The clip ends on "借一下。" with the whole sentence completed, no cut-off; final frame: from the ice, Cassius towering over the camera with the chain-sword raised in both hands above his head.
+出场角色：
+赫克斯贤者，身高200cm
 
-retention_analysis:
-<Subject 1> (appears in all shots of this clip): fully_preserved — environment, lighting and layout retained as the location.
-<Subject 2> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 3> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 4> (appears in this clip): fully_preserved — shape, proportions and surface details retained as the prop.
-<Subject 5> (appears in this clip): fully_preserved — shape, proportions and surface details retained as the prop.
+---
 
-detailed_description:
-16:9 horizontal, single clip 14.0s, 24fps, 8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, no color noise or excessive flares, no extra people beyond those described.
-[Shot 1] At 0.0s, cut to low medium shot, handheld, tracking fast along the ice beside him; pacing: slightly stretched — 1.10s of lines in 3.50s: add breath before and between lines, play the action fully, do not slow the speech. Amu scrambles from frame centre to the loader at frame left. Start: he scrambles on hands and knees across the ice. Middle: he slaps the node onto the loader's steel leg; its white LED turns solid. End: the loader's amber work lamp snaps on. Mood: improvising under terror. Blur: ice chips fly past the lens. Amu says, <d>[Chinese] 借一下。</d>; voice follows <Audio 1>
-[Shot 2] At 3.5s, cut to low-angle medium wide shot, a quick half-orbit around the loader as it rises; pacing: original speed — 4.0s of action at real speed with physical weight, nothing rushed, no slow motion. the loader at frame left rising, Cassius at frame right striking down. Start: the empty loader lurches upright by itself, hoses hissing. Middle: Cassius brings the roaring sword down; the loader's steel arm swings up and catches the blade. End: sparks pour in a fountain where the teeth grind on steel. Mood: a breath of hope. Blur: the spark fountain blooms out of focus. Nobody speaks in this shot.
-[Shot 3] At 7.5s, cut to side-on medium shot, handheld with a hard shake on the impact; pacing: original speed — 3.5s of action at real speed with physical weight, nothing rushed, no slow motion. the loader at frame left, Cassius at frame right, locked together. Start: Cassius twists the blade and saws straight through the loader's arm. Middle: the severed arm drops; he drives his shoulder plate into the machine. End: the loader topples and slides away across the ice, lamp dying. Mood: hope removed. Blur: sliding wreckage blurs to frame left. Nobody speaks in this shot.
-[Shot 4] At 11.0s, cut to low-angle shot from the ice, Amu's point of view, slow tilt up from the captain's boots to the sword raised above his head; pacing: original speed — 3.0s of action at real speed with physical weight, nothing rushed, no slow motion. Cassius towers over the camera, the plasma column behind him. Start: his boots crack the ice a step from the lens. Middle: the tilt climbs his armour. End: he raises the chain-sword in both hands above his head. Mood: helpless. Blur: snow drifts across the lens, soft. Nobody speaks in this shot. Final line of this clip: end on "借一下。", complete the whole sentence, no cut-off; after it nobody speaks. Final frame: from the ice, Cassius towering over the camera with the chain-sword raised in both hands above his head. Hold the last frame.
+背景场景：
+S03 战舰教堂式舰桥：黑铁肋拱顶，纵深尽头是尖拱巨窗，窗外是冰封的白色行星（冷蓝主光来自舷窗）；中央是五级台阶的指挥讲坛，两侧是黄铜控制台和成簇的蜡烛（暖金辅光）。
 
-overall_soundscape:
-Scrabbling gloves on ice, a magnetic clunk, hydraulics hissing awake, chain-sword on steel in a long grinding shriek, a heavy crash and slide, the sword revving; every line is spoken once in Mandarin Chinese with the lips in sync; no background music.
+---
 
-non_diegetic_music:
-N/A
+参考图使用规则：
+分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。
+角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。
+道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。
+
+---
+
+本镜时长5秒，16:9横屏。
+
+0-5秒：
+画面：中近景。屏上的波形突然变得密集，赫克斯的触臂停在半空；他缓缓把兜帽转向画右，五只镜片依次亮起。 赫克斯说：“审判官。那上面，全是会思考的机器。”（普通话，口语，自然语速，只说一遍；音色跟随 <Audio 1>，隔着黄铜呼吸面罩的金属嗓，没有嘴，绿色镜片随声音闪烁）
+禁止：禁止兜帽里出现人脸。 禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：
+站位与朝向：赫克斯在画左面朝画右。
+运镜：镜头缓慢推近到兜帽里的镜片。
+音效：阴极屏的嗡嗡声，机械触臂的细碎咔哒声，金属嗓音带着电流。
+这段大概是赫克斯报告行星上全是智能机器。
+
+---
+
+输出约束：
+1. 人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。
+2. 不生成任何字幕、文字和水印。
+3. 只有现场声和动作音效，没有背景音乐。
+
+[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]

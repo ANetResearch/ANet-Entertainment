@@ -1,30 +1,58 @@
-# xh02 s14_a  workflow=minimax_h3_adl_int8  duration=12s  seed=1913173475
-# input images: ['refs/locations/xh_surface.png', 'refs/characters/xh_vela.png', 'refs/characters/amu.png', 'refs/props/prop_node.png']
-# voice references: ['refs/voices/amu.mp3', 'refs/voices/vela.mp3']
+# xh02 s14_a  workflow=minimax_h3_adl_int8_1080p  duration=6s  seed=1913173475
+# input images: ['episodes/xh02/storyboard/s14.png', 'refs/characters/xh_zero.png', 'refs/characters/amu.png']
+# voice references: ['refs/voices/zero.mp3', 'refs/voices/amu.mp3']
 
-subject_definitions:
-<Subject 1> is the ice plain at the foot of the planetary engine (night, blowing snow) from <Picture 1>, serving as location, lighting and blocking reference. A frozen plain at night. Background, frame centre to frame left: a mountain-sized planetary engine firing a blue-white plasma column straight up into a black sky; the column is the key light, cold blue-white, coming from deep background. Midground: the heavy steel gate of an underground city set into a low ridge, warm sodium lamps along its top. Ground: hard blue-grey ice with wind-polished ridges, drifting powder snow at ankle height. Scattered steel floodlight pylons and one tall lattice communications mast; three black teardrop-shaped drop capsules with open petal doors stand smoking in shallow craters, ember-orange glow inside them. Palette: blue-white, black, ember orange. No signs, plates or any text. Blocking lock: Amu and Luosi on frame left; Cassius at frame centre; Inquisitor Vela and her landed gunship (a dark angular gothic dropship with its ramp down and twin gun turrets on its roof) on frame right; the engine and plasma column in the background; these sides never swap. The gunship's twin roof turrets are behind Vela.
-<Subject 2> is Inquisitor Vela (code VE, about 40) from <Picture 2>, serving as the inquisitor who commands the warship. Female, about 40. Pale sharp-boned face, thin lips, ice-blue eyes with a level merciless stare, silver-white hair in a tight braid over the right shoulder. About 172cm, very straight posture, almost no gestures. Front view: long black leather greatcoat with a high stiff collar and crimson lining over a polished steel breastplate, a palm-sized red enamel badge shaped like a tall pillar with three short crossbars on the chest. Side view: wide-brimmed black hat shadowing the eyes, the braid falling forward. Back view: the long coat hanging straight to the boots, hat brim level. Costume lock: hat on, black gloves on, an ornate heavy pistol holstered at the right hip; this never changes. Left hand extended; pistol holstered again at her right hip; a brass device on her left wrist.
-<Subject 3> is Amu (code AM, 34 years old) from <Picture 3>, serving as the protagonist, a communications maintenance engineer. Male, Chinese, 34. Lean face, short messy black hair, a thin old scar through the left eyebrow, light stubble, tired intelligent eyes, slightly chapped lips. About 176cm, wiry build, shoulders a little rounded from desk work; he moves economically and never strikes a hero pose. Front view: tool pouch strapped diagonally across the chest, a small radio clipped on the left shoulder strap. Side view: stubble along the jaw, coverall collar turned up. Back view: grey panel across the shoulders with scuffed reflective strips. Costume lock: worn orange-and-grey insulated work coverall + canvas chest tool pouch + fingerless thermal gloves + heavy work boots; frost on shoulders and stubble when outdoors. Next to an armoured giant he reaches only to its chest plate. State lock: frost on his shoulders and stubble, breath steams. Held in the air until he drops.
-<Subject 4> is the handmade ANET node box from <Picture 4>, serving as prop reference, the thing Amu shakes hands with. A palm-wide device built from an old dented steel ammunition tin: a salvaged circuit board visible under a scratched clear cover, a small heat sink, three tiny indicator LEDs (two red, one white), a thumb-sized monochrome screen that shows only a waveform line, a short screw-on antenna. A worn round sticker of a red speech bubble with a white smiley on the lid. Must read as a real hand-made object: solder blobs, tape, scratches. Held in one gloved hand. Prohibited: glowing holograms, touch screens, any readable text. Hanging from the strap at Amu's chest, its screen lighting up.
+资产图锚定：
+分镜首帧 的参考图是 <Picture 1>
+角色 零号（铁人） 的参考图是 <Picture 2>
+角色 阿牧 的参考图是 <Picture 3>
+零号 的音色参考是 <Audio 1>
+阿牧 的音色参考是 <Audio 2>
 
-summary:
-The node starts shaking hands with every machine the inquisitor carries, and her own gunship turns its guns on her back; she smiles and asks if he thinks she brought only machines. Amu opens with "你身上，机器真多。" The clip ends on "你以为，我只带了机器？" with the whole sentence completed, no cut-off; final frame: close-up of Vela at frame right, faint smile, eyes lifted to the sky.
+出场角色：
+零号（铁人），高12米，人只到它脚踝
+阿牧，身高176cm
 
-retention_analysis:
-<Subject 1> (appears in all shots of this clip): fully_preserved — environment, lighting and layout retained as the location.
-<Subject 2> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 3> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 4> (appears in this clip): fully_preserved — shape, proportions and surface details retained as the prop.
+---
 
-detailed_description:
-16:9 horizontal, single clip 12.0s, 24fps, 8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, no color noise or excessive flares, no extra people beyond those described.
-[Shot 1] At 0.0s, cut to close-up, the camera tilts from the node up along the line of sight to her hip and chest; pacing: original speed — 4.0s of action at real speed with physical weight, nothing rushed, no slow motion. the node at Amu's chest at frame left. Start: one waveform after another lights up on the node's little screen, each with a soft chirp. Middle: the tilt finds the pistol at her hip, the badge on her chest and the brass device on her wrist, each giving a soft answering tone and a tiny green light. End: her eyes flick down to her own wrist. Mood: the tables turning by chirps. Blur: her coat is soft, the tiny lights sharp. Nobody speaks in this shot.
-[Shot 2] At 4.0s, cut to wide shot, slow push-in from behind Amu toward Vela and the gunship; pacing: slightly stretched — 2.03s of lines in 4.00s: add breath before and between lines, play the action fully, do not slow the speech. Amu's back at frame left, Vela at frame right, the gunship behind her. Start: behind her the twin gun turrets swivel round. Middle: their barrels settle on her back; her grip breaks and Amu drops to the ice on his knees. End: he coughs, one hand at his throat. Mood: dry triumph. Blur: Amu's shoulder is soft in the foreground. Amu says, <d>[Chinese] 你身上，机器真多。</d>; voice follows <Audio 1>
-[Shot 3] At 8.0s, cut to close-up, very slow push-in; pacing: original speed — 2.49s of lines in 4.00s: action at real speed, lines at a normal 4.3 characters per second. Vela at frame right, the gun barrels soft behind her hat. Start: she does not turn round. Middle: one corner of her mouth lifts slowly; her eyes stay cold. End: she looks up at the sky. Mood: she was never bluffing. Blur: the barrels behind her are dark soft circles. Inquisitor Vela says, <d>[Chinese] 你以为，我只带了机器？</d>; voice follows <Audio 2> Final line of this clip: end on "你以为，我只带了机器？", complete the whole sentence, no cut-off; after it nobody speaks. Final frame: close-up of Vela at frame right, faint smile, eyes lifted to the sky. Hold the last frame.
+背景场景：
+S01 行星发动机脚下的夜间冰原：正北（画面纵深）是山一样大的行星发动机，蓝白色等离子光柱直冲夜空，是全场主光；西侧（画左）四百米外是地下城闸门，东侧（画右）是三枚冒着余烬的黑色空降舱；冰面蓝灰，吹雪贴地流动。
 
-overall_soundscape:
-Soft electronic chirps answering each other, turret motors whirring and locking, a body dropping on ice, coughing, wind; every line is spoken once in Mandarin Chinese with the lips in sync; no background music.
+---
 
-non_diegetic_music:
-N/A
+参考图使用规则：
+分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。
+角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。
+道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。
+
+---
+
+本镜时长6秒，16:9横屏。
+
+0-2秒：
+画面：全景。零号的光带对着阿牧闪了一下。 零号说：“理由。”（普通话，口语，自然语速，只说一遍；音色跟随 <Audio 1>，巨大、平静、低沉的合成声，从巨人胸腔里传出，没有嘴，光带随声音脉动）
+禁止：禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：没有嘴，只有光带脉动。
+站位与朝向：阿牧在画左下，零号的头在画右上。
+运镜：缓慢上摇到零号的头。
+音效：巨大的机器转动声，胸腔里传出的合成声。
+这段大概是零号要一个不踩的理由。
+
+2-6秒：
+画面：阿牧挠了挠后脑勺，回头朝画右指了一下，又转回来仰着头说。 阿牧说：“他的盔甲回过“收到”。算半个自己人。”（普通话，口语，自然语速，只说一遍；音色跟随 <Audio 2>）
+禁止：禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：口型对齐台词，说完整句，不抢不拖。
+站位与朝向：阿牧在画左下，零号的头在画右上。
+运镜：镜头下摇并绕到阿牧的侧脸。
+音效：风声。
+这段大概是阿牧说盔甲回过收到。
+
+---
+
+输出约束：
+1. 零号高十二米，人只到它的脚踝。
+2. 人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。
+3. 不生成任何字幕、文字和水印。
+4. 只有现场声和动作音效，没有背景音乐。
+
+[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]

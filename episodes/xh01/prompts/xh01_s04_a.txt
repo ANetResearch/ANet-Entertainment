@@ -1,31 +1,56 @@
-# xh01 s04_a  workflow=minimax_h3_adl_int8  duration=14s  seed=1005369711
-# input images: ['refs/locations/xh_surface.png', 'refs/characters/xh_cassius.png', 'refs/characters/xh_marine.png', 'refs/props/xh_loader.png']
-# voice references: ['refs/voices/cassius.mp3']
+# xh01 s04_a  workflow=minimax_h3_adl_int8_1080p  duration=5s  seed=1005369711
+# input images: ['episodes/xh01/storyboard/s04.png', 'refs/characters/amu.png', 'refs/props/prop_node.png']
+# voice references: ['refs/voices/amu.mp3']
 
-subject_definitions:
-<Subject 1> is the ice plain at the foot of the planetary engine (night, blowing snow) from <Picture 1>, serving as location, lighting and blocking reference. A frozen plain at night. Background, frame centre to frame left: a mountain-sized planetary engine firing a blue-white plasma column straight up into a black sky; the column is the key light, cold blue-white, coming from deep background. Midground: the heavy steel gate of an underground city set into a low ridge, warm sodium lamps along its top. Ground: hard blue-grey ice with wind-polished ridges, drifting powder snow at ankle height. Scattered steel floodlight pylons and one tall lattice communications mast; three black teardrop-shaped drop capsules with open petal doors stand smoking in shallow craters, ember-orange glow inside them. Palette: blue-white, black, ember orange. No signs, plates or any text. Blocking lock: the engine and its plasma column stay in the background; Amu and Luosi always on frame left facing right, Cassius and his warriors always on frame right facing left; these sides never swap. The capsule stands at frame right; the city's defenders are on frame left.
-<Subject 2> is Captain Cassius (code CA, appears about 50) from <Picture 2>, serving as the space-knight captain, the antagonist of this episode. Male, a 2.4-metre genetically enhanced super-soldier. Shaved head, broad heavy-boned weathered face, three small metal studs above the right eyebrow, a pale scar across the bridge of the nose, cold grey eyes, a mouth set like a line. Front view: massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips. Side view: huge rounded shoulder plates, the left one bearing a small orange flame inside a ring; a small speaker grille on the armour collar under the jaw. Back view: a bulky power pack with two round exhaust vents breathing heat haze. Costume lock: helmet off for the whole episode; a long chain-toothed sword at the left hip; a heavy blocky pistol in the right gauntlet when drawn. Every step is heavy and cracks the ice; armour joints growl. State lock: helmet off, bare head, chain-sword at the left hip. He leads, walking out of the capsule.
-<Subject 3> is an Ember Sons warrior (code ES, helmeted) from <Picture 3>, serving as the captain's squad. A 2.4-metre armoured super-soldier in the same charcoal-black powered plate armour with ember-orange trim and the flame-in-ring emblem on the left shoulder plate, wearing a sealed helmet with a blunt snout-like breathing grille and two glowing red eye lenses; no face is ever visible. Bulky power pack with two round vents on the back. They move in unison, slow and heavy. Several identical warriors may appear; all match this picture. Four of them follow the captain in a loose wedge.
-<Subject 4> is the yellow industrial loader exoskeleton from <Picture 4>, serving as prop reference, a three-metre walking cargo loader. A three-metre walking cargo frame of scratched safety-yellow steel with worn black hazard stripes: two thick hydraulic legs with flat steel feet, two heavy hydraulic arms ending in flat two-finger clamp grippers, an open roll-cage cockpit in the chest with a padded seat, exposed hoses and pistons, one amber work lamp on the shoulder. Purely industrial, dented and oil-stained. Taller than a man, but its shoulder is only level with the captain's head. A defender pilots it from the open cockpit; it charges in from frame left.
+资产图锚定：
+分镜首帧 的参考图是 <Picture 1>
+角色 阿牧 的参考图是 <Picture 2>
+道具 ANET节点盒 的参考图是 <Picture 3>
+阿牧 的音色参考是 <Audio 1>
 
-summary:
-Armoured giants walk out of the capsule; bullets do nothing; the captain stops a three-metre loader with one hand and tells the mortals to kneel. Captain Cassius opens with "凡人。跪下。" The clip ends on "凡人。跪下。" with the whole sentence completed, no cut-off; final frame: Cassius in low-angle close-up at frame right, looking down, the blue plasma column blurred behind his head.
+出场角色：
+阿牧，身高176cm
+ANET节点盒，巴掌大
 
-retention_analysis:
-<Subject 1> (appears in all shots of this clip): fully_preserved — environment, lighting and layout retained as the location.
-<Subject 2> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 3> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 4> (appears in this clip): fully_preserved — shape, proportions and surface details retained as the prop.
+---
 
-detailed_description:
-16:9 horizontal, single clip 14.0s, 24fps, 8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, no color noise or excessive flares, no extra people beyond those described.
-[Shot 1] At 0.0s, cut to low-angle medium wide shot, the camera tracks backward at knee height as they walk straight at it; pacing: original speed — 3.5s of action at real speed with physical weight, nothing rushed, no slow motion. the capsule at frame right, the giants advancing toward camera and frame left. Start: the petal doors slam flat; red eye lenses brighten in the steam. Middle: Cassius steps out first, bare-headed, four helmeted warriors behind him, each step cracking the ice. End: they fill the frame, steam pouring off their armour. Mood: unstoppable. Blur: the steam behind them glows ember-orange, out of focus. Nobody speaks in this shot.
-[Shot 2] At 3.5s, cut to side-on medium shot, fast handheld tracking alongside the warriors, left to right; pacing: original speed — 3.5s of action at real speed with physical weight, nothing rushed, no slow motion. a few city defenders in grey thermal coats crouch behind steel pylons at frame left, seen from behind; the warriors at frame right. Start: the defenders open fire with rifles. Middle: rounds spark and ricochet off black armour plates; not one warrior slows or raises a weapon. End: a ricochet whines past the lens; the giants keep walking. Mood: futile, frightening. Blur: muzzle flashes in the foreground are soft white blooms. Nobody speaks in this shot.
-[Shot 3] At 7.0s, cut to medium shot, a whip pan from the warriors to the charging loader, then the camera holds, shaking on the impact; pacing: original speed — 3.5s of action at real speed with physical weight, nothing rushed, no slow motion. the loader swings in from frame left, Cassius at frame right. Start: the loader's steel arm swings at his head. Middle: Cassius catches the clamp in one gauntlet without shifting his feet and twists his wrist; the steel arm buckles. End: the whole loader is thrown onto its side on the ice; its pilot scrambles out and runs toward frame left. Mood: effortless brutality. Blur: sparks and ice spray blur across the frame. Nobody speaks in this shot.
-[Shot 4] At 10.5s, cut to low-angle close-up, slow push-in from below his chin; pacing: slightly stretched — 1.33s of lines in 3.50s: add breath before and between lines, play the action fully, do not slow the speech. Cassius at frame right, looking down past the camera toward frame left. Start: he lowers his hand, steam rising from the gauntlet. Middle: he looks down, jaw set, lowered brow. End: he holds the stare; snow settles on his shoulder plate. Mood: absolute authority. Blur: the plasma column behind his head is a soft blue pillar. Captain Cassius says, <d>[Chinese] 凡人。跪下。</d>; voice follows <Audio 1> Final line of this clip: end on "凡人。跪下。", complete the whole sentence, no cut-off; after it nobody speaks. Final frame: Cassius in low-angle close-up at frame right, looking down, the blue plasma column blurred behind his head. Hold the last frame.
+背景场景：
+S01 行星发动机脚下的夜间冰原：正北（画面纵深）是山一样大的行星发动机，蓝白色等离子光柱直冲夜空，是全场主光；西侧（画左）四百米外是地下城闸门，东侧（画右）是三枚冒着余烬的黑色空降舱；冰面蓝灰，吹雪贴地流动。
 
-overall_soundscape:
-Heavy doors slamming on ice, enormous slow footsteps, growling armour servos, sharp rifle cracks and ricochets, a shriek of bending steel, a crash, wind; every line is spoken once in Mandarin Chinese with the lips in sync; no background music.
+---
 
-non_diegetic_music:
-N/A
+参考图使用规则：
+分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。
+角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。
+道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。
+
+---
+
+本镜时长5秒，16:9横屏。
+
+0-2.5秒：
+画面：特写。节点盒的白灯越闪越快，波形屏上的线剧烈跳动，盒子发出一串急促的滴声。
+禁止：禁止屏幕上出现可读文字。 禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：本段没有人说话，所有人闭口。
+站位与朝向：阿牧在画左面朝画右上方。
+运镜：镜头从节点盒缓慢上摇到阿牧的脸。
+音效：一串越来越急的电子滴声，风声变小。
+这段大概是节点突然收到信号。
+
+2.5-5秒：
+画面：阿牧皱着眉盯着它，慢慢抬起头看向天上；一层紫白色的光从上方漫到他脸上，瞳孔里映出一道裂缝。 阿牧说：“……有人在敲门。”（普通话，口语，自然语速，只说一遍；音色跟随 <Audio 1>）
+禁止：禁止他大喊大叫。 禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：他是小声说给自己听的。 口型对齐台词，说完整句，不抢不拖。
+站位与朝向：阿牧在画左面朝画右上方。
+运镜：停在他的脸部特写，继续极慢地推近。
+音效：滴声戛然而止，极低的隆隆声从天上压下来。
+这段大概是阿牧发现信号来自天上。
+
+---
+
+输出约束：
+1. 人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。
+2. 不生成任何字幕、文字和水印。
+3. 只有现场声和动作音效，没有背景音乐。
+
+[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]

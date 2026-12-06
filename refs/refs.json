@@ -310,5 +310,13 @@
   "en_name": "the hall of the golden throne",
   "role": "location reference",
   "en": "Interior of an immense dark golden hall with a towering throne of gold machinery."
+ },
+ "xh_gate": {
+  "kind": "location",
+  "file": "refs/locations/xh_gate.png",
+  "zh": "地下城闸门外",
+  "en_name": "the city gate",
+  "role": "location",
+  "en": ""
  }
 }

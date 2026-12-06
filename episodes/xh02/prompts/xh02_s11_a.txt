@@ -1,30 +1,57 @@
-# xh02 s11_a  workflow=minimax_h3_adl_int8  duration=12s  seed=1034815024
-# input images: ['refs/locations/xh_surface.png', 'refs/characters/xh_vela.png', 'refs/characters/xh_cassius.png', 'refs/characters/xh_marine.png']
-# voice references: ['refs/voices/vela.mp3', 'refs/voices/cassius.mp3']
+# xh02 s11_a  workflow=minimax_h3_adl_int8_1080p  duration=5s  seed=1034815024
+# input images: ['episodes/xh02/storyboard/s11.png', 'refs/characters/xh_cassius.png', 'refs/characters/amu.png']
+# voice references: ['refs/voices/amu.mp3']
 
-subject_definitions:
-<Subject 1> is the ice plain at the foot of the planetary engine (night, blowing snow) from <Picture 1>, serving as location, lighting and blocking reference. A frozen plain at night. Background, frame centre to frame left: a mountain-sized planetary engine firing a blue-white plasma column straight up into a black sky; the column is the key light, cold blue-white, coming from deep background. Midground: the heavy steel gate of an underground city set into a low ridge, warm sodium lamps along its top. Ground: hard blue-grey ice with wind-polished ridges, drifting powder snow at ankle height. Scattered steel floodlight pylons and one tall lattice communications mast; three black teardrop-shaped drop capsules with open petal doors stand smoking in shallow craters, ember-orange glow inside them. Palette: blue-white, black, ember orange. No signs, plates or any text. Blocking lock: Amu and Luosi on frame left; Cassius at frame centre; Inquisitor Vela and her landed gunship (a dark angular gothic dropship with its ramp down and twin gun turrets on its roof) on frame right; the engine and plasma column in the background; these sides never swap. Cassius and his warriors kneel at frame centre with their backs to the gunship.
-<Subject 2> is Inquisitor Vela (code VE, about 40) from <Picture 2>, serving as the inquisitor who commands the warship. Female, about 40. Pale sharp-boned face, thin lips, ice-blue eyes with a level merciless stare, silver-white hair in a tight braid over the right shoulder. About 172cm, very straight posture, almost no gestures. Front view: long black leather greatcoat with a high stiff collar and crimson lining over a polished steel breastplate, a palm-sized red enamel badge shaped like a tall pillar with three short crossbars on the chest. Side view: wide-brimmed black hat shadowing the eyes, the braid falling forward. Back view: the long coat hanging straight to the boots, hat brim level. Costume lock: hat on, black gloves on, an ornate heavy pistol holstered at the right hip; this never changes. She walks down the gunship ramp at frame right.
-<Subject 3> is Captain Cassius (code CA, appears about 50) from <Picture 3>, serving as the space-knight captain, the antagonist of this episode. Male, a 2.4-metre genetically enhanced super-soldier. Shaved head, broad heavy-boned weathered face, three small metal studs above the right eyebrow, a pale scar across the bridge of the nose, cold grey eyes, a mouth set like a line. Front view: massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips. Side view: huge rounded shoulder plates, the left one bearing a small orange flame inside a ring; a small speaker grille on the armour collar under the jaw. Back view: a bulky power pack with two round exhaust vents breathing heat haze. Costume lock: helmet off for the whole episode; a long chain-toothed sword at the left hip; a heavy blocky pistol in the right gauntlet when drawn. Every step is heavy and cracks the ice; armour joints growl. State lock: helmet off, bare head. Kneeling, right hand bare on the ice, head bowed.
-<Subject 4> is an Ember Sons warrior (code ES, helmeted) from <Picture 4>, serving as the captain's squad. A 2.4-metre armoured super-soldier in the same charcoal-black powered plate armour with ember-orange trim and the flame-in-ring emblem on the left shoulder plate, wearing a sealed helmet with a blunt snout-like breathing grille and two glowing red eye lenses; no face is ever visible. Bulky power pack with two round vents on the back. They move in unison, slow and heavy. Several identical warriors may appear; all match this picture. Four of them kneeling behind the captain.
+资产图锚定：
+分镜首帧 的参考图是 <Picture 1>
+角色 卡修斯 的参考图是 <Picture 2>
+角色 阿牧 的参考图是 <Picture 3>
+阿牧 的音色参考是 <Audio 1>
 
-summary:
-The inquisitor lands and walks down the ramp to find her warriors kneeling to the ice; she asks what they kneel to and the captain answers: Terra. Inquisitor Vela opens with "连长。你在向什么下跪？" The clip ends on "余烬之子，向泰拉致敬。" with the whole sentence completed, no cut-off; final frame: close-up of Cassius with bowed head and bare hand on the ice, Vela's boots soft behind him.
+出场角色：
+卡修斯，身高240cm，凡人只到他胸甲
+阿牧，身高176cm
 
-retention_analysis:
-<Subject 1> (appears in all shots of this clip): fully_preserved — environment, lighting and layout retained as the location.
-<Subject 2> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 3> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 4> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
+---
 
-detailed_description:
-16:9 horizontal, single clip 12.0s, 24fps, 8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, no color noise or excessive flares, no extra people beyond those described.
-[Shot 1] At 0.0s, cut to low-angle wide shot, the camera tracks backward in front of her as she comes down the ramp; pacing: original speed — 3.5s of action at real speed with physical weight, nothing rushed, no slow motion. the gunship at frame right, Vela walking toward camera, engines blowing snow. Start: the ramp slams down on the ice. Middle: Vela walks down through the blowing snow, coat snapping, not hurrying. End: she steps onto the ice. Mood: the real danger arriving. Blur: blown snow blurs the foreground. Nobody speaks in this shot.
-[Shot 2] At 3.5s, cut to medium shot, slow lateral tracking shot along the kneeling line, ending on her; pacing: original speed — 2.49s of lines in 4.00s: action at real speed, lines at a normal 4.3 characters per second. the kneeling giants across the frame, Vela at frame right. Start: the camera passes kneeling warrior after kneeling warrior. Middle: Vela stops; her eyes move along the line. End: her eyes settle on the captain. Mood: contempt held very still. Blur: the kneeling armour in the foreground is soft. Inquisitor Vela says, <d>[Chinese] 连长。你在向什么下跪？</d>; voice follows <Audio 1>
-[Shot 3] At 7.5s, cut to close-up, slow push-in on his bowed head; pacing: slightly stretched — 2.49s of lines in 4.50s: add breath before and between lines, play the action fully, do not slow the speech. Cassius at frame centre, head bowed, bare hand on the ice. Start: he does not raise his head. Middle: snow settles on his scalp. End: he answers to the ice. Mood: certainty found. Blur: Vela's boots behind him are soft. Captain Cassius says, <d>[Chinese] 余烬之子，向泰拉致敬。</d>; voice follows <Audio 2> Final line of this clip: end on "余烬之子，向泰拉致敬。", complete the whole sentence, no cut-off; after it nobody speaks. Final frame: close-up of Cassius with bowed head and bare hand on the ice, Vela's boots soft behind him. Hold the last frame.
+背景场景：
+S01 行星发动机脚下的夜间冰原：正北（画面纵深）是山一样大的行星发动机，蓝白色等离子光柱直冲夜空，是全场主光；西侧（画左）四百米外是地下城闸门，东侧（画右）是三枚冒着余烬的黑色空降舱；冰面蓝灰，吹雪贴地流动。
 
-overall_soundscape:
-Gunship engines winding down, a ramp slamming on ice, wind, boot heels on ice, coat snapping; every line is spoken once in Mandarin Chinese with the lips in sync; no background music.
+---
 
-non_diegetic_music:
-N/A
+参考图使用规则：
+分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。
+角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。
+道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。
+
+---
+
+本镜时长5秒，16:9横屏。
+
+0-2.5秒：
+画面：全景。脚掌带着风压往下落，冰屑被吹得四散；卡修斯没有躲，把断剑横在胸前，闭上了眼。
+禁止：禁止踩中。 禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：本段没有人说话，所有人闭口。
+站位与朝向：卡修斯在画右下，阿牧从画左跑来。
+运镜：镜头贴着冰面，随脚掌下落缓慢下压。
+音效：巨大的机器运转声，风压。
+这段大概是铁人的脚踩向卡修斯。
+
+2.5-5秒：
+画面：阿牧的喊声传来，脚掌在离卡修斯胸甲一臂的高度猛地停住，悬在那里。 阿牧说：“零号！停！”（普通话，口语，自然语速，只说一遍；音色跟随 <Audio 1>）
+禁止：禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：口型对齐台词，说完整句，不抢不拖。
+站位与朝向：卡修斯在画右下，阿牧从画左跑来。
+运镜：镜头向左急摇到跑来的阿牧，他弯着腰直喘。
+音效：阿牧的喊声，机器急停的低鸣。
+这段大概是阿牧喊停了铁人。
+
+---
+
+输出约束：
+1. 零号高十二米，人只到它的脚踝。
+2. 人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。
+3. 不生成任何字幕、文字和水印。
+4. 只有现场声和动作音效，没有背景音乐。
+
+[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]

@@ -1,29 +1,47 @@
-# xh01 s02_a  workflow=minimax_h3_adl_int8  duration=13s  seed=559035442
-# input images: ['refs/locations/xh_bridge.png', 'refs/characters/xh_vela.png', 'refs/characters/xh_cassius.png']
-# voice references: ['refs/voices/vela.mp3', 'refs/voices/cassius.mp3']
+# xh01 s02_a  workflow=minimax_h3_adl_int8_1080p  duration=5s  seed=559035442
+# input images: ['episodes/xh01/storyboard/s02.png', 'refs/characters/amu.png', 'refs/props/prop_node.png']
+# voice references: ['refs/voices/amu.mp3']
 
-subject_definitions:
-<Subject 1> is the battleship's cathedral bridge (candle light) from <Picture 1>, serving as location, lighting and blocking reference. A vast gothic command bridge: a ribbed vault of dark iron, at the far end a towering pointed-arch viewport filled by a frozen white planet dotted with blue-white plumes (cold key light from the viewport). Along both sides tiers of brass consoles with round green cathode screens showing only abstract waveforms. Clusters of dripping candles and hanging censers give warm gold fill and drifting smoke. In the centre a raised command pulpit with an iron railing, reached by five steps. Palette: black iron, brass gold, cold blue-white. No text on any screen or banner. Blocking lock: the viewport is in the depth of the frame; Vela on the pulpit at frame centre, Hex at the consoles on frame left, Cassius on frame right; these sides never swap.
-<Subject 2> is Inquisitor Vela (code VE, about 40) from <Picture 2>, serving as the inquisitor who commands the warship. Female, about 40. Pale sharp-boned face, thin lips, ice-blue eyes with a level merciless stare, silver-white hair in a tight braid over the right shoulder. About 172cm, very straight posture, almost no gestures. Front view: long black leather greatcoat with a high stiff collar and crimson lining over a polished steel breastplate, a palm-sized red enamel badge shaped like a tall pillar with three short crossbars on the chest. Side view: wide-brimmed black hat shadowing the eyes, the braid falling forward. Back view: the long coat hanging straight to the boots, hat brim level. Costume lock: hat on, black gloves on, an ornate heavy pistol holstered at the right hip; this never changes. She stands at the foot of the viewport with her back to the bridge.
-<Subject 3> is Captain Cassius (code CA, appears about 50) from <Picture 3>, serving as the space-knight captain, the antagonist of this episode. Male, a 2.4-metre genetically enhanced super-soldier. Shaved head, broad heavy-boned weathered face, three small metal studs above the right eyebrow, a pale scar across the bridge of the nose, cold grey eyes, a mouth set like a line. Front view: massive gothic powered plate armour of charcoal-black ceramic-steel with ember-orange edge trim, broad chest plate with a spread-winged emblem, red wax seals with short blank parchment strips. Side view: huge rounded shoulder plates, the left one bearing a small orange flame inside a ring; a small speaker grille on the armour collar under the jaw. Back view: a bulky power pack with two round exhaust vents breathing heat haze. Costume lock: helmet off for the whole episode; a long chain-toothed sword at the left hip; a heavy blocky pistol in the right gauntlet when drawn. Every step is heavy and cracks the ice; armour joints growl. State lock: helmet off, bare head, chain-sword at the left hip. He kneels on one knee at frame right.
+资产图锚定：
+分镜首帧 的参考图是 <Picture 1>
+角色 阿牧 的参考图是 <Picture 2>
+道具 ANET节点盒 的参考图是 <Picture 3>
+阿牧 的音色参考是 <Audio 1>
 
-summary:
-On the cathedral bridge Inquisitor Vela looks down at the moving planet and sends the captain to confirm before she exterminates it. Inquisitor Vela opens with "一颗会跑的行星。" The clip ends on "连长，下去确认。确认了，就灭绝。" with the whole sentence completed, no cut-off; final frame: Vela in close-up, turned back toward the viewport, the white planet behind her.
+出场角色：
+阿牧，身高176cm
+ANET节点盒，巴掌大
 
-retention_analysis:
-<Subject 1> (appears in all shots of this clip): fully_preserved — environment, lighting and layout retained as the location.
-<Subject 2> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
-<Subject 3> (appears in this clip): fully_preserved — face, build, outfit, armour and design retained; only pose and expression change.
+---
 
-detailed_description:
-16:9 horizontal, single clip 13.0s, 24fps, 8K hyper-realistic live-action science-fiction war epic texture, large-format cinema camera, cinematic camera movement in every shot, shallow depth of field, cold blue-white ice light against warm ember-orange and candle-gold practicals, volumetric haze, real skin texture, real metal with soot and scratches, physically real weight and impact, restrained truthful acting; no hard subtitles, no burned-in captions, no logo/watermark/platform bugs, no on-screen text, no color noise or excessive flares, no extra people beyond those described.
-[Shot 1] At 0.0s, cut to wide shot, slow dolly forward along the central aisle at waist height, candles sliding past on both sides; pacing: slightly stretched — 2.03s of lines in 4.00s: add breath before and between lines, play the action fully, do not slow the speech. Vela a small black figure at frame centre against the huge viewport, back to camera. Start: candle smoke drifts across the aisle; she is motionless. Middle: the frozen planet turns slowly in the viewport, a blue-white plume crossing behind her hat. End: her gloved hands clasp behind her back. Mood: cold, ceremonial. Blur: foreground candles blurred into gold discs. Inquisitor Vela says, <d>[Chinese] 一颗会跑的行星。</d>; voice follows <Audio 1>
-[Shot 2] At 4.0s, cut to close-up, the camera arcs slowly from behind her shoulder round to her profile; pacing: slightly stretched — 2.03s of lines in 3.50s: add breath before and between lines, play the action fully, do not slow the speech. Vela's profile at frame centre facing frame left, hard blue side light from the viewport, the hat brim shadowing her eyes. Start: only the edge of her cheek is visible. Middle: the arc reveals her profile; her eyelids lower a fraction. End: nothing else in her face moves. Mood: quiet contempt. Blur: the bridge behind her melts into gold and black bokeh. Inquisitor Vela says, <d>[Chinese] 上面有憎恶智能。</d>; voice follows <Audio 1>
-[Shot 3] At 7.5s, cut to low-angle medium shot, slow tilt up from his armoured knee on the iron floor to his face; pacing: original speed — 1.80s of lines in 2.50s: action at real speed, lines at a normal 4.3 characters per second. Cassius at frame right, kneeling, facing frame left toward Vela. Start: his gauntlet rests on his raised knee, candle light on the orange trim. Middle: he bows his head a few degrees, armour joints growling. End: he lifts his eyes and waits. Mood: obedient, solemn. Blur: the consoles behind him out of focus. Captain Cassius says, <d>[Chinese] 审判官，请下令。</d>; voice follows <Audio 2>
-[Shot 4] At 10.0s, cut to close-up, slow push-in toward her mouth and eyes, frontal; pacing: slightly compressed — 3.19s of lines in 3.00s: action slightly lifted, lines brisk but every syllable clear, about 5 characters per second. Vela at frame centre, now half turned toward camera, the planet behind her hat. Start: she turns her head a quarter toward him. Middle: her lips barely move as she speaks. End: she turns back to the viewport before the last word has faded. Mood: final, without heat. Blur: the planet behind her a soft white disc. Inquisitor Vela says, <d>[Chinese] 连长，下去确认。确认了，就灭绝。</d>; voice follows <Audio 1> Final line of this clip: end on "连长，下去确认。确认了，就灭绝。", complete the whole sentence, no cut-off; after it nobody speaks. Final frame: Vela in close-up, turned back toward the viewport, the white planet behind her. Hold the last frame.
+背景场景：
+S01 行星发动机脚下的夜间冰原：正北（画面纵深）是山一样大的行星发动机，蓝白色等离子光柱直冲夜空，是全场主光；西侧（画左）四百米外是地下城闸门，东侧（画右）是三枚冒着余烬的黑色空降舱；冰面蓝灰，吹雪贴地流动。
 
-overall_soundscape:
-Vast reverberant hall, candle flames fluttering, a slow machine hum, armour servos, distant bells of the ship; every line is spoken once in Mandarin Chinese with the lips in sync; no background music.
+---
 
-non_diegetic_music:
-N/A
+参考图使用规则：
+分镜首帧：<Picture 1> 是本镜的第一帧，视频从这一帧开始；它锁定构图、站位朝向、道具状态和光线，之后按分时段描述运动。
+角色参考图：只参考此图中的角色形象；不参考角度、构图、姿势、表情；若此参考图是角色多视图，则必须确保角色不能重复出现。
+道具参考图：只参考此图中的道具大小、形状、结构；不参考角度、构图、位置。
+
+---
+
+本镜时长5秒，16:9横屏。
+
+0-5秒：
+画面：近景。阿牧眼睛盯着焊点，手上不停，嘴角撇了一下才开口；说完吹掉焊点上的烟。 阿牧说：“拉黑就拉黑。它管网，管不着我焊。”（普通话，口语，自然语速，只说一遍；音色跟随 <Audio 1>）
+禁止：禁止阿牧看镜头，禁止焊枪离手。 禁止多出人物，禁止人物左右换位，禁止字幕和文字。
+约束：他说话时眼睛不离开焊点，语气随意。 口型对齐台词，说完整句，不抢不拖。
+站位与朝向：阿牧在画左面朝画右，光柱在画右背景。
+运镜：轻微手持，从他肩侧缓慢绕到四分之三正面。
+音效：焊接的滋滋声，风声，安全带金属扣轻响。
+这段大概是阿牧边焊边回嘴。
+
+---
+
+输出约束：
+1. 人物的脸、服装、盔甲与参考图一致，全程不变形，不多出任何人。
+2. 不生成任何字幕、文字和水印。
+3. 只有现场声和动作音效，没有背景音乐。
+
+[视觉风格：大制作真人实拍科幻战争史诗，大画幅电影机，主体全程对焦锐利，真实皮肤纹理，真实金属的烟灰与划痕，冰原冷蓝白光对撞余烬橙与烛火金，体积雾，动作有真实的重量与冲击，表演克制可信，16:9横屏，24fps]
