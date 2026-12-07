@@ -32,6 +32,7 @@ The repository also hosts the public samples of **kLLM**, ANet Research's infere
 | <img src="site/public/media/series/poster.jpg" width="150" alt="" /> | **未熄之网** *The Net That Stayed Lit* | Series, 12 episodes, mockumentary | 77 min | 497 | [Play](https://anetresearch.github.io/ANet-Entertainment/watch/series/) | [`series-v1`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/series-v1) |
 | <img src="site/public/media/xinghuo/poster.jpg" width="150" alt="" /> | **星火燎银河** *A Spark Across the Galaxy* | Serial, 60 episodes scripted, 2 filmed (1080p, storyboard-first), 16:9, fan work | 7 min | 94 | [Play](https://anetresearch.github.io/ANet-Entertainment/watch/xinghuo/) · [Script](https://anetresearch.github.io/ANet-Entertainment/script/xinghuo/) | [`xinghuo-v1`](https://github.com/ANetResearch/ANet-Entertainment/releases/tag/xinghuo-v1) |
 | <img src="site/public/media/sp01/poster.jpg" width="150" alt="" /> | **第一页** *Page One* | Special, rough cut | 6:06 | 42 | [Play](https://anetresearch.github.io/ANet-Entertainment/watch/sp01/) | [`episodes/sp01`](episodes/sp01) |
+| <img src="site/public/media/we3/poster.jpg" width="150" alt="" /> | **流浪地球3 · ANet 版** *The Wandering Earth III — ANet Pilot* | Pilot screenplay and storyboard (concept, not filmed), 16:9 | 35:36 | 309 | [Storyboard](https://anetresearch.github.io/ANet-Entertainment/script/we3/) · [Script](series/we3/剧本.md) | — |
 
 The dialogue is in Mandarin. *未熄* ships with an `.srt` and an embedded subtitle track; episodes 5 to 12 of the series have `.srt` files in the release.
 

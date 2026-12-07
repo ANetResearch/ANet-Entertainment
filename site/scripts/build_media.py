@@ -123,6 +123,20 @@ img(f"{W}/episodes/xh01/storyboard/{_p1}.png", f"{PUB}/xinghuo/hero.jpg", 1920, 
 img(f"{W}/episodes/xh01/storyboard/{_p1}.png", f"{PUB}/xinghuo/poster.jpg", 960, 80, crop=16 / 9)
 json.dump(xo, open(f"{SITE}/src/data/xinghuo.json", "w"), ensure_ascii=False, indent=1)
 out["xinghuo"] = {"episodes": xeps, "seconds": sum(e["seconds"] for e in xeps), "shots": sum(e["shots"] for e in xeps)}
+# 《流浪地球3 · ANet 版》先导片台本：scenes, shots and storyboard thumbnails
+_w3 = f"{W}/series/we3/we3.json"
+if os.path.exists(_w3):
+    w3 = json.load(open(_w3))
+    for sc in w3["scenes"]:
+        for sh in sc["shots"]:
+            sb = f"{W}/episodes/we3/storyboard/{sh['id']}.png"
+            sh["poster"] = None
+            if os.path.exists(sb):
+                img(sb, f"{PUB}/we3/sb/{sh['id']}.jpg", 480, 72, crop=16 / 9); sh["poster"] = f"media/we3/sb/{sh['id']}.jpg"
+    _hero = f"{W}/episodes/we3/storyboard/{w3.get('hero', '025')}.png"
+    if os.path.exists(_hero):
+        img(_hero, f"{PUB}/we3/hero.jpg", 1920, 78, crop=16 / 9); img(_hero, f"{PUB}/we3/poster.jpg", 960, 80, crop=16 / 9)
+    json.dump(w3, open(f"{SITE}/src/data/we3.json", "w"), ensure_ascii=False, indent=1)
 os.makedirs(f"{SITE}/src/data", exist_ok=True)
 json.dump(out, open(f"{SITE}/src/data/generated.json", "w"), ensure_ascii=False, indent=1)
 print("media", round(sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(PUB) for f in fs) / 1e6), "MB;", "series", out["series"]["seconds"], "s; film", out["weixi"])

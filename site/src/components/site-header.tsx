@@ -12,7 +12,8 @@ import { cn } from "@/lib/utils"
 
 const nav = [
   { to: "/", label: "片库", match: (p: string) => p === "/" || p.startsWith("/watch") },
-  { to: "/script/xinghuo", label: "剧本", match: (p: string) => p.startsWith("/script") },
+  { to: "/script/xinghuo", label: "剧本", match: (p: string) => p.startsWith("/script") && p !== "/script/we3" },
+  { to: "/script/we3", label: "流浪地球3 台本", match: (p: string) => p === "/script/we3" },
   { to: "/lab/zm-u24", label: "实验室", match: (p: string) => p.startsWith("/lab") },
 ]
 
