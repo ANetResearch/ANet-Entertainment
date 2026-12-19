@@ -1,0 +1,83 @@
+/* TokenHub documentation: small adjustments to sphinx-rtd-theme. */
+
+/* Wrap long table cells instead of scrolling the table horizontally. */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+  white-space: normal;
+}
+
+.wy-table-responsive table td p,
+.wy-table-responsive table th p {
+  margin-bottom: 0.4em;
+}
+
+/* Keep the logo in the sidebar at a moderate size. */
+.wy-side-nav-search .wy-dropdown > a img.logo,
+.wy-side-nav-search > a img.logo {
+  max-width: 96px;
+}
+
+/* Screenshots: a thin border separates them from the page. */
+.rst-content img.screenshot {
+  border: 1px solid #e1e4e5;
+}
+
+/* ANet Prime palette: ink sidebar header, restrained red for the active entry, neutral links. */
+.wy-side-nav-search,
+.wy-nav-top {
+  background-color: #1c1c1a;
+}
+.wy-side-nav-search input[type="text"] {
+  border-color: #454542;
+}
+.wy-nav-side {
+  background-color: #1a1a19;
+}
+.wy-menu-vertical header,
+.wy-menu-vertical p.caption {
+  color: #8e8d87;
+}
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.toctree-l1.current > a {
+  border-left: 3px solid #ac3932;
+}
+.wy-menu-vertical a:hover {
+  background-color: #262624;
+}
+.wy-nav-content-wrap,
+.wy-body-for-nav {
+  background-color: #f0efeb;
+}
+.wy-nav-content {
+  background-color: #fafaf8;
+}
+a,
+a:visited {
+  color: #3d4f73;
+}
+.rst-content code.literal,
+.rst-content tt.literal {
+  color: #ac3932;
+}
+.rst-content .admonition-title,
+.rst-content .note .admonition-title {
+  background-color: #3d4f73;
+}
+.rst-content .note,
+.rst-content .seealso {
+  background-color: #eef0f4;
+}
+.btn-neutral {
+  background-color: #e8e6e1 !important;
+}
+
+/* Code blocks on the Prime layer colour instead of the Pygments default. */
+.rst-content div[class^="highlight"],
+.rst-content pre.literal-block,
+.highlight,
+.highlight pre {
+  background: #f3f2ee;
+}
+.rst-content div[class^="highlight"] {
+  border-color: #d8d6d0;
+}

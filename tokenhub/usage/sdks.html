@@ -1,0 +1,496 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connecting SDKs and tools &mdash; TokenHub 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/tokenhub.css?v=71ee1f44" />
+
+  
+    <link rel="shortcut icon" href="../_static/anet-smiley-dark.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=2caa9db7"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="The web console" href="../admin/console.html" />
+    <link rel="prev" title="The command-line client" href="cli.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #1c1c1a" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            TokenHub
+              <img src="../_static/anet-smiley-dark.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">First steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro/overview.html">TokenHub at a glance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../intro/overview.html#what-tokenhub-does">What TokenHub does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/overview.html#components">Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/overview.html#who-uses-tokenhub">Who uses TokenHub</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/overview.html#design-principles">Design principles</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../intro/installation.html">Installation guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#the-programs">The programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#obtaining-the-source">Obtaining the source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#building-the-gateway-and-the-command-line-client">Building the gateway and the command-line client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#building-the-container-image">Building the container image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#installing-the-command-line-client">Installing the command-line client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#building-the-desktop-client">Building the desktop client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#building-this-documentation">Building this documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../intro/quickstart.html">Quick start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-1-configure-the-gateway">Step 1: Configure the gateway</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-2-start-the-gateway">Step 2: Start the gateway</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-3-sign-in-to-the-console">Step 3: Sign in to the console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-4-create-an-employee-and-a-key">Step 4: Create an employee and a key</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-5-register-a-term">Step 5: Register a term</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-6-send-a-request">Step 6: Send a request</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-7-review-the-record">Step 7: Review the record</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Basic concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../topics/architecture.html">Architecture and the request pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/architecture.html#deployment">Deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/architecture.html#the-request-pipeline">The request pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/architecture.html#data-that-leaves-the-organisation">Data that leaves the organisation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/protocols.html">Protocols</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/protocols.html#what-is-masked-and-restored">What is masked and restored</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/protocols.html#streaming">Streaming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/protocols.html#tool-calls">Tool calls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/protocols.html#responses-api-conversation-state">Responses API conversation state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/protocols.html#anthropic-specifics">Anthropic specifics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/protocols.html#output-integrity">Output integrity</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/masking.html">Masking and restoration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#what-is-detected">What is detected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#surrogates">Surrogates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#restoration">Restoration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#severity">Severity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#honeytokens">Honeytokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#protection-level">Protection level</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#turning-masking-off">Turning masking off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#testing-masking">Testing masking</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/routing.html">Routing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/routing.html#explicit-model-names">Explicit model names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/routing.html#automatic-routing">Automatic routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/routing.html#channels">Channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/routing.html#budgets-and-routing">Budgets and routing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/budgets.html">Budgets and seats</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/budgets.html#token-budgets">Token budgets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/budgets.html#licensed-seats">Licensed seats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/records.html">Records and retention</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/records.html#what-is-recorded">What is recorded</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/records.html#flags">Flags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/records.html#detections">Detections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/records.html#access">Access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/records.html#retention">Retention</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/identity.html">Identity and sign-in</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/identity.html#accounts-and-roles">Accounts and roles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/identity.html#the-initial-administrator">The initial administrator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/identity.html#api-keys">API keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/identity.html#device-sign-in">Device sign-in</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/identity.html#the-local-endpoint">The local endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/identity.html#client-configuration">Client configuration</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Using TokenHub</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="desktop.html">The desktop client</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="desktop.html#signing-in">Signing in</a></li>
+<li class="toctree-l2"><a class="reference internal" href="desktop.html#the-main-window">The main window</a></li>
+<li class="toctree-l2"><a class="reference internal" href="desktop.html#menu-bar">Menu bar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="desktop.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">The command-line client</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#signing-in">Signing in</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#checking-the-account">Checking the account</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#configuring-tools">Configuring tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#running-the-local-endpoint">Running the local endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#sending-a-test-prompt">Sending a test prompt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#signing-out">Signing out</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Connecting SDKs and tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#openai-sdk">OpenAI SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#anthropic-sdk">Anthropic SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#claude-code">Claude Code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#other-tools">Other tools</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Administration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../admin/console.html">The web console</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../admin/console.html#monitoring">Monitoring</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin/console.html#overview">Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin/console.html#requests">Requests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin/console.html#detections">Detections</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/console.html#governance">Governance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin/console.html#users-and-keys">Users and keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin/console.html#models-and-channels">Models and channels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin/console.html#dictionary">Dictionary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin/console.html#settings">Settings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/console.html#account">Account</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin/console.html#my-keys">My keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin/console.html#device-sign-in">Device sign-in</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../admin/users.html">Users and keys</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../admin/users.html#creating-a-user">Creating a user</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/users.html#editing-a-user">Editing a user</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/users.html#service-accounts">Service accounts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/users.html#revoking-access">Revoking access</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../admin/dictionary.html">Dictionary and honeytokens</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../admin/dictionary.html#adding-terms">Adding terms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/dictionary.html#honeytokens">Honeytokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/dictionary.html#testing-masking">Testing masking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/dictionary.html#deleting-terms">Deleting terms</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../admin/models.html">Models and channels</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../admin/models.html#channels">Channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/models.html#adding-a-channel">Adding a channel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/models.html#routing-tiers">Routing tiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/models.html#prices">Prices</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../admin/settings.html">Settings and audit log</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../admin/settings.html#gateway">Gateway</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/settings.html#budget">Budget</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/settings.html#audit-log">Audit log</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Deployment</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/requirements.html">Requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#gateway-host">Gateway host</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#database">Database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#building">Building</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#clients">Clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#upstream-accounts">Upstream accounts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#ports">Ports</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/docker.html">Deploying with Docker Compose</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/docker.html#prepare-the-configuration">Prepare the configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/docker.html#start">Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/docker.html#volumes">Volumes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/docker.html#reverse-proxy-and-tls">Reverse proxy and TLS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/docker.html#upgrading">Upgrading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/docker.html#operations">Operations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/systemd.html">Deploying with systemd</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#build-and-install-the-programs">Build and install the programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#create-the-service-account">Create the service account</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#prepare-the-database">Prepare the database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#configure">Configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#install-the-service">Install the service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#reverse-proxy">Reverse proxy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#upgrading">Upgrading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/configuration.html">Configuration reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#top-level-keys">Top-level keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#license"><code class="docutils literal notranslate"><span class="pre">[license]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#retention"><code class="docutils literal notranslate"><span class="pre">[retention]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#masking"><code class="docutils literal notranslate"><span class="pre">[masking]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#router"><code class="docutils literal notranslate"><span class="pre">[router]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#channels"><code class="docutils literal notranslate"><span class="pre">[[channels]]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#prices"><code class="docutils literal notranslate"><span class="pre">[[prices]]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#admin"><code class="docutils literal notranslate"><span class="pre">[admin]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#environment-variables">Environment variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#complete-example">Complete example</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/http-api.html">Gateway HTTP API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#authentication">Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#model-endpoints">Model endpoints</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/http-api.html#request-headers">Request headers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/http-api.html#response-headers">Response headers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/http-api.html#behaviour">Behaviour</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#get-v1-models"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/v1/models</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#get-v1-me"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/v1/me</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#device-sign-in">Device sign-in</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/http-api.html#post-oauth-device-code"><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/oauth/device/code</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/http-api.html#post-oauth-token"><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/oauth/token</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#get-healthz"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/healthz</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#errors">Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/console-api.html">Console API summary</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/console-api.html#authentication">Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/console-api.html#endpoints">Endpoints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/console-api.html#example">Example</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/cli.html">CLI reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cli.html#tokenhub"><code class="docutils literal notranslate"><span class="pre">tokenhub</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#files-and-environment">Files and environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cli.html#tokenhubd"><code class="docutils literal notranslate"><span class="pre">tokenhubd</span></code></a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release notes and licence</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../news.html">Release notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../news.html#tokenhub-0-1-0-2026-12-19">TokenHub 0.1.0 (2026-12-19)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#gateway">Gateway</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#web-console">Web console</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#clients">Clients</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#deployment">Deployment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#verification">Verification</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">Licence</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../license.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../license.html#third-party-components">Third-party components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../license.html#contact">Contact</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #1c1c1a" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">TokenHub</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Connecting SDKs and tools</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="connecting-sdks-and-tools">
+<span id="sdks"></span><h1>Connecting SDKs and tools<a class="headerlink" href="#connecting-sdks-and-tools" title="Link to this heading"></a></h1>
+<p>Any tool that speaks the OpenAI or Anthropic protocol can use TokenHub. It needs two settings: the
+base URL and the key.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 36.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Directly to the gateway</p></th>
+<th class="head"><p>Through the local endpoint</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>OpenAI base URL</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">https://&lt;gateway&gt;/v1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:7489/v1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Anthropic base URL</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">https://&lt;gateway&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:7489</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Key</p></td>
+<td><p>Personal gateway key, <code class="docutils literal notranslate"><span class="pre">thk_...</span></code></p></td>
+<td><p>Local token, <code class="docutils literal notranslate"><span class="pre">thl_...</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The OpenAI base URL ends in <code class="docutils literal notranslate"><span class="pre">/v1</span></code>; the Anthropic base URL does not, because the Anthropic SDKs
+add <code class="docutils literal notranslate"><span class="pre">/v1/messages</span></code> themselves.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tokenhub</span> <span class="pre">env</span></code> and the <strong>Connect your tools</strong> panel of the desktop client print these values as
+the environment variables <code class="docutils literal notranslate"><span class="pre">OPENAI_BASE_URL</span></code>, <code class="docutils literal notranslate"><span class="pre">OPENAI_API_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">ANTHROPIC_BASE_URL</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ANTHROPIC_API_KEY</span></code>, which the official SDKs and many tools read. The <strong>My keys</strong> page of the
+console shows the base URLs of the gateway as well.</p>
+<p>Model names are those that <code class="docutils literal notranslate"><span class="pre">tokenhub</span> <span class="pre">models</span></code> lists. <code class="docutils literal notranslate"><span class="pre">auto</span></code> and its variants are available when
+the administrator has configured automatic routing; see <a class="reference internal" href="../topics/routing.html"><span class="doc">Routing</span></a>.</p>
+<section id="openai-sdk">
+<h2>OpenAI SDK<a class="headerlink" href="#openai-sdk" title="Link to this heading"></a></h2>
+<p>With the environment variables set, the SDK needs no further configuration:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">OpenAI</span><span class="p">()</span>  <span class="c1"># reads OPENAI_BASE_URL and OPENAI_API_KEY</span>
+
+<span class="n">reply</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span>
+    <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="s2">"Write a polite reminder to Zhang Wei about the Q3 report."</span><span class="p">}],</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">reply</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The values can also be passed explicitly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">client</span> <span class="o">=</span> <span class="n">OpenAI</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s2">"http://127.0.0.1:7489/v1"</span><span class="p">,</span> <span class="n">api_key</span><span class="o">=</span><span class="s2">"thl_..."</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The Responses API works the same way, including streaming, tool calls and
+<code class="docutils literal notranslate"><span class="pre">previous_response_id</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">first</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">responses</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="nb">input</span><span class="o">=</span><span class="s2">"Draft an agenda for the Polaris review."</span><span class="p">)</span>
+<span class="n">second</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">responses</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span>
+    <span class="n">previous_response_id</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+    <span class="nb">input</span><span class="o">=</span><span class="s2">"Add a section on budget risks."</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">second</span><span class="o">.</span><span class="n">output_text</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Embeddings:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vectors</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">embeddings</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"text-embedding-3-large"</span><span class="p">,</span> <span class="nb">input</span><span class="o">=</span><span class="p">[</span><span class="s2">"Contract with Northwind Ltd."</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>The same applies to the OpenAI SDKs for other languages, which read the same environment
+variables.</p>
+</section>
+<section id="anthropic-sdk">
+<h2>Anthropic SDK<a class="headerlink" href="#anthropic-sdk" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">anthropic</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">anthropic</span><span class="o">.</span><span class="n">Anthropic</span><span class="p">()</span>  <span class="c1"># reads ANTHROPIC_BASE_URL and ANTHROPIC_API_KEY</span>
+
+<span class="n">message</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">"deepseek-v4-pro"</span><span class="p">,</span>
+    <span class="n">max_tokens</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+    <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="s2">"Summarise the attached meeting notes for Zhang Wei."</span><span class="p">}],</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">content</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Explicitly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">client</span> <span class="o">=</span> <span class="n">anthropic</span><span class="o">.</span><span class="n">Anthropic</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s2">"http://127.0.0.1:7489"</span><span class="p">,</span> <span class="n">api_key</span><span class="o">=</span><span class="s2">"thl_..."</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Streaming (<code class="docutils literal notranslate"><span class="pre">client.messages.stream</span></code>), tool use and extended thinking work as with a direct
+connection. The model must be served by a channel with an Anthropic endpoint; see
+<a class="reference internal" href="../admin/models.html"><span class="doc">Models and channels</span></a>.</p>
+</section>
+<section id="claude-code">
+<h2>Claude Code<a class="headerlink" href="#claude-code" title="Link to this heading"></a></h2>
+<p>Claude Code uses the Anthropic protocol and reads its connection settings from the environment.
+Point it at TokenHub before starting it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>tokenhub<span class="w"> </span>env<span class="w"> </span>--local<span class="k">)</span><span class="s2">"</span><span class="w">   </span><span class="c1"># or: eval "$(tokenhub env)"</span>
+claude
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">ANTHROPIC_BASE_URL</span></code> directs Claude Code to TokenHub, and <code class="docutils literal notranslate"><span class="pre">ANTHROPIC_API_KEY</span></code> carries the
+local token or the gateway key. Claude Code requests its models by name; when the gateway serves
+other models than the ones Claude Code asks for by default, select a model that the gateway offers
+over the Anthropic protocol with <code class="docutils literal notranslate"><span class="pre">ANTHROPIC_MODEL</span></code> or the <code class="docutils literal notranslate"><span class="pre">--model</span></code> option:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_MODEL</span><span class="o">=</span>deepseek-v4-pro
+claude
+</pre></div>
+</div>
+<p>Tool calls that Claude Code executes, such as file edits and shell commands, receive the original
+values: TokenHub restores them in the tool-call arguments before Claude Code sees them.</p>
+</section>
+<section id="other-tools">
+<h2>Other tools<a class="headerlink" href="#other-tools" title="Link to this heading"></a></h2>
+<p>IDE assistants, chat clients and agent frameworks usually offer an “OpenAI-compatible” or
+“Anthropic-compatible” provider setting. Enter the base URL and the key from the table above.
+Tools that run as long-lived services on a server should use a key of a service account rather
+than an employee’s key; see <a class="reference internal" href="../admin/users.html"><span class="doc">Users and keys</span></a>.</p>
+<p>A client that manages its own sessions can name the conversation of each request with the request
+header <code class="docutils literal notranslate"><span class="pre">X-TokenHub-Session</span></code>. Requests of the same user and protocol with the same value belong to one
+conversation: they share surrogates and are carried by the same channel. See
+<a class="reference internal" href="../reference/http-api.html"><span class="doc">Gateway HTTP API</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cli.html" class="btn btn-neutral float-left" title="The command-line client" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../admin/console.html" class="btn btn-neutral float-right" title="The web console" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Agent Network Research.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
