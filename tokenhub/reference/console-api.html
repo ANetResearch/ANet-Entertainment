@@ -6,16 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Console API summary &mdash; TokenHub 0.1.0 documentation</title>
+  <title>Console API summary &mdash; TokenHub 0.2.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/tokenhub.css?v=71ee1f44" />
 
   
     <link rel="shortcut icon" href="../_static/anet-smiley-dark.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=2caa9db7"></script>
+      <script src="../_static/documentation_options.js?v=1be0d999"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -55,20 +55,25 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../intro/installation.html">Installation guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#the-programs">The programs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#obtaining-the-source">Obtaining the source</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#building-the-gateway-and-the-command-line-client">Building the gateway and the command-line client</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#building-the-container-image">Building the container image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#the-packages">The packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#downloads">Downloads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#which-package-to-install">Which package to install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#verifying-downloads">Verifying downloads</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#installing-the-command-line-client">Installing the command-line client</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#building-the-desktop-client">Building the desktop client</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#building-this-documentation">Building this documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#building-from-source">Building from source</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../intro/installation.html#gateway-and-command-line-client">Gateway and command-line client</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../intro/installation.html#id1">The packages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../intro/installation.html#container-image">Container image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../intro/installation.html#this-documentation">This documentation</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../intro/quickstart.html">Quick start</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-1-configure-the-gateway">Step 1: Configure the gateway</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-2-start-the-gateway">Step 2: Start the gateway</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-3-sign-in-to-the-console">Step 3: Sign in to the console</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-4-create-an-employee-and-a-key">Step 4: Create an employee and a key</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-1-install-tokenhub-server">Step 1: Install TokenHub Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-2-complete-the-setup-wizard">Step 2: Complete the setup wizard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-3-create-an-employee-account">Step 3: Create an employee account</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-4-sign-in-from-the-client">Step 4: Sign in from the client</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-5-register-a-term">Step 5: Register a term</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-6-send-a-request">Step 6: Send a request</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-7-review-the-record">Step 7: Review the record</a></li>
@@ -137,14 +142,21 @@
 <p class="caption" role="heading"><span class="caption-text">Using TokenHub</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../usage/desktop.html">The desktop client</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../usage/desktop.html#signing-in">Signing in</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/desktop.html#installing">Installing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/desktop.html#signing-in">Signing in</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../usage/desktop.html#certificate-verification">Certificate verification</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/desktop.html#the-main-window">The main window</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../usage/desktop.html#menu-bar">Menu bar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/desktop.html#menu-bar-and-notification-area">Menu bar and notification area</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/desktop.html#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../usage/cli.html">The command-line client</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../usage/cli.html#signing-in">Signing in</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/cli.html#signing-in">Signing in</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../usage/cli.html#verifying-the-server-s-certificate">Verifying the server’s certificate</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/cli.html#checking-the-account">Checking the account</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/cli.html#configuring-tools">Configuring tools</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/cli.html#running-the-local-endpoint">Running the local endpoint</a></li>
@@ -162,6 +174,18 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Administration</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../admin/setup.html">The setup wizard</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../admin/setup.html#opening-the-wizard">Opening the wizard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/setup.html#the-setup-code">The setup code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/setup.html#step-1-setup-code">Step 1: Setup code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/setup.html#step-2-organisation-and-administrator">Step 2: Organisation and administrator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/setup.html#step-3-address-for-employees">Step 3: Address for employees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/setup.html#step-4-first-model-provider">Step 4: First model provider</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/setup.html#step-5-review-and-finish">Step 5: Review and finish</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/setup.html#after-setup">After setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/setup.html#setup-without-the-wizard">Setup without the wizard</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../admin/console.html">The web console</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../admin/console.html#monitoring">Monitoring</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../admin/console.html#overview">Overview</a></li>
@@ -198,28 +222,160 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../admin/models.html">Models and channels</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../admin/models.html#channels">Channels</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../admin/models.html#adding-a-channel">Adding a channel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/models.html#model-providers">Model providers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/models.html#adding-a-model-provider">Adding a model provider</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/models.html#api-keys">API keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/models.html#editing-disabling-and-deleting">Editing, disabling and deleting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/models.html#order-and-failover">Order and failover</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/models.html#traffic-distribution">Traffic distribution</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../admin/models.html#routing-tiers">Routing tiers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../admin/models.html#prices">Prices</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../admin/security.html">Security checks and detection</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../admin/security.html#security-checks">Security checks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin/security.html#the-security-page">The Security page</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin/security.html#policy">Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/security.html#detection-model-endpoint">Detection model endpoint</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../admin/analysis.html">Waste, SOPs and work profiles</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../admin/analysis.html#waste">Waste</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/analysis.html#sops">SOPs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin/analysis.html#how-sops-are-distilled">How SOPs are distilled</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/analysis.html#work-profiles">Work profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/analysis.html#analysis-settings">Analysis settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/analysis.html#api">API</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../admin/settings.html">Settings and audit log</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../admin/settings.html#gateway">Gateway</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../admin/settings.html#budget">Budget</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/settings.html#organisation">Organisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/settings.html#licence">Licence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/settings.html#network-and-certificate">Network and certificate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/settings.html#routing">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/settings.html#prices">Prices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/settings.html#data">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/settings.html#service">Service</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../admin/settings.html#audit-log">Audit log</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../admin/licences.html">Licences</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../admin/licences.html#evaluation-terms">Evaluation terms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/licences.html#the-licence-text">The licence text</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/licences.html#installing-a-licence">Installing a licence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/licences.html#installing-a-licence-from-a-file">Installing a licence from a file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/licences.html#expiry">Expiry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/licences.html#removing-a-licence">Removing a licence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/licences.html#how-seats-are-counted">How seats are counted</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../admin/certificates.html">HTTPS and certificates</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../admin/certificates.html#the-server-s-certificate-authority">The server’s certificate authority</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin/certificates.html#the-fingerprint">The fingerprint</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/certificates.html#how-employees-computers-trust-the-server">How employees’ computers trust the server</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin/certificates.html#verification-in-the-tokenhub-clients">Verification in the TokenHub clients</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin/certificates.html#installing-the-authority-on-employees-computers">Installing the authority on employees’ computers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin/certificates.html#an-organisation-certificate">An organisation certificate</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/certificates.html#installing-an-organisation-certificate">Installing an organisation certificate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/certificates.html#when-the-authority-changes">When the authority changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/certificates.html#gateways-without-https">Gateways without HTTPS</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Deployment</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/macos.html">TokenHub Server on macOS</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#installing">Installing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#first-start">First start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#the-tokenhub-server-application">The TokenHub Server application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#keeping-the-mac-awake">Keeping the Mac awake</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#where-things-are">Where things are</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#upgrading">Upgrading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#removing">Removing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/windows.html">TokenHub Server on Windows</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#installing">Installing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#first-start">First start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#the-tokenhub-server-application">The TokenHub Server application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#managing-the-service">Managing the service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#where-things-are">Where things are</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#upgrading">Upgrading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#removing">Removing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/linux.html">TokenHub Server on Linux</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/linux.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/linux.html#installing">Installing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/linux.html#debian-and-ubuntu">Debian and Ubuntu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/linux.html#other-distributions">Other distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/linux.html#what-the-installation-does">What the installation does</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/linux.html#first-start">First start</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/linux.html#firewall">Firewall</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/linux.html#managing-the-service">Managing the service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/linux.html#where-things-are">Where things are</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/linux.html#upgrading">Upgrading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/linux.html#removing">Removing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/backups.html">Backups and restoration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/backups.html#automatic-backups">Automatic backups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/backups.html#files-to-keep-with-the-backups">Files to keep with the backups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/backups.html#copying-backups-off-the-computer">Copying backups off the computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/backups.html#writing-a-backup-at-any-time">Writing a backup at any time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/backups.html#restoring-on-the-same-computer">Restoring on the same computer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/backups.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/backups.html#macos">macOS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/backups.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/backups.html#restoring-on-a-new-computer">Restoring on a new computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/backups.html#when-secret-key-is-lost">When <code class="docutils literal notranslate"><span class="pre">secret.key</span></code> is lost</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../deploy/requirements.html">Requirements</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#gateway-host">Gateway host</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#database">Database</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#building">Building</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#clients">Clients</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#upstream-accounts">Upstream accounts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#ports">Ports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#server-computer">Server computer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/requirements.html#hardware">Hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/requirements.html#operation">Operation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#network">Network</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/requirements.html#ports">Ports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/requirements.html#access-from-employees-computers">Access from employees’ computers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/requirements.html#outbound-access">Outbound access</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#model-provider-accounts">Model provider accounts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#employees-computers">Employees’ computers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#deployments-from-source">Deployments from source</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/configuration.html">Configuration reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#location">Location</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#top-level-keys">Top-level keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#postgres"><code class="docutils literal notranslate"><span class="pre">[postgres]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#admin"><code class="docutils literal notranslate"><span class="pre">[admin]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#settings-imported-on-first-start">Settings imported on first start</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/configuration.html#channels-in-the-file">Channels in the file</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#environment-variables">Environment variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#example-external-database">Example: external database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#example-bundled-database">Example: bundled database</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../deploy/docker.html">Deploying with Docker Compose</a><ul>
@@ -237,21 +393,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#prepare-the-database">Prepare the database</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#configure">Configure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#install-the-service">Install the service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#complete-the-setup">Complete the setup</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#reverse-proxy">Reverse proxy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#upgrading">Upgrading</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../deploy/configuration.html">Configuration reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#top-level-keys">Top-level keys</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#license"><code class="docutils literal notranslate"><span class="pre">[license]</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#retention"><code class="docutils literal notranslate"><span class="pre">[retention]</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#masking"><code class="docutils literal notranslate"><span class="pre">[masking]</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#router"><code class="docutils literal notranslate"><span class="pre">[router]</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#channels"><code class="docutils literal notranslate"><span class="pre">[[channels]]</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#prices"><code class="docutils literal notranslate"><span class="pre">[[prices]]</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#admin"><code class="docutils literal notranslate"><span class="pre">[admin]</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#environment-variables">Environment variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#complete-example">Complete example</a></li>
 </ul>
 </li>
 </ul>
@@ -274,13 +418,15 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="http-api.html#get-healthz"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/healthz</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="http-api.html#get-ca-crt"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ca.crt</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="http-api.html#errors">Errors</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Console API summary</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#authentication">Authentication</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#endpoints">Endpoints</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#endpoints-outside-api">Endpoints outside <code class="docutils literal notranslate"><span class="pre">/api</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#examples">Examples</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="cli.html">CLI reference</a><ul>
@@ -288,17 +434,31 @@
 <li class="toctree-l3"><a class="reference internal" href="cli.html#files-and-environment">Files and environment</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="cli.html#tokenhubd"><code class="docutils literal notranslate"><span class="pre">tokenhubd</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#tokenhubd"><code class="docutils literal notranslate"><span class="pre">tokenhubd</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#options">Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#commands">Commands</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Release notes and licence</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../news.html">Release notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../news.html#tokenhub-0-2-0-2026-12-20">TokenHub 0.2.0 (2026-12-20)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#tokenhub-server">TokenHub Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#setup-and-console">Setup and console</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#security-and-detection">Security and detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#analysis">Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#clients">Clients</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#deployment-from-source">Deployment from source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#upgrading-from-0-1-0">Upgrading from 0.1.0</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../news.html#tokenhub-0-1-0-2026-12-19">TokenHub 0.1.0 (2026-12-19)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../news.html#gateway">Gateway</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../news.html#web-console">Web console</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../news.html#clients">Clients</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#id1">Clients</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../news.html#deployment">Deployment</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../news.html#verification">Verification</a></li>
 </ul>
@@ -343,15 +503,19 @@ who automate routine tasks. The API is designed for the console and may change b
 <section id="authentication">
 <h2>Authentication<a class="headerlink" href="#authentication" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/login</span></code> with <code class="docutils literal notranslate"><span class="pre">{&quot;username&quot;:</span> <span class="pre">&quot;...&quot;,</span> <span class="pre">&quot;password&quot;:</span> <span class="pre">&quot;...&quot;}</span></code> signs in and sets the session
-cookie <code class="docutils literal notranslate"><span class="pre">tokenhub_session</span></code> (HTTP-only, same-site strict, secure when <code class="docutils literal notranslate"><span class="pre">public_url</span></code> uses HTTPS).
-Sessions last twelve hours. <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/logout</span></code> ends the session. API keys are not accepted on the
-console API.</p>
+cookie <code class="docutils literal notranslate"><span class="pre">tokenhub_session</span></code> (HTTP-only, same-site strict, and secure when the request arrives on an
+HTTPS address of the gateway). Sessions last twelve hours. <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/logout</span></code> ends the session.
+API keys are not accepted on the console API.</p>
 <p>Errors use the format described in <a class="reference internal" href="http-api.html"><span class="doc">Gateway HTTP API</span></a>. Requests without a valid session
 yield HTTP 401; requests that need the administrator role yield HTTP 403 for members.</p>
+<p>Until the gateway is set up, every endpoint of the console API except those under <code class="docutils literal notranslate"><span class="pre">/api/setup</span></code>
+answers HTTP 503 with the error type <code class="docutils literal notranslate"><span class="pre">setup_required</span></code>; see <a class="reference internal" href="../admin/setup.html"><span class="doc">The setup wizard</span></a>.</p>
 </section>
 <section id="endpoints">
 <h2>Endpoints<a class="headerlink" href="#endpoints" title="Link to this heading"></a></h2>
-<p>Access: <strong>any</strong> means any signed-in user; <strong>admin</strong> means administrators only.</p>
+<p>Access: <strong>any</strong> means any signed-in user; <strong>admin</strong> means administrators only; <strong>code</strong> means
+that the request body carries the setup code and the endpoint answers only until setup is
+complete.</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 40.0%" />
@@ -365,6 +529,29 @@ yield HTTP 401; requests that need the administrator role yield HTTP 403 for mem
 </tr>
 </thead>
 <tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/setup</span></code></p></td>
+<td><p>none</p></td>
+<td><p>Setup state: <code class="docutils literal notranslate"><span class="pre">required</span></code>, the version, the host name, <code class="docutils literal notranslate"><span class="pre">suggested_urls</span></code> for employees,
+the certificate in use (<code class="docutils literal notranslate"><span class="pre">tls</span></code>) and whether the bundled database is used
+(<code class="docutils literal notranslate"><span class="pre">managed_database</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/setup/verify</span></code></p></td>
+<td><p>code</p></td>
+<td><p>Check a setup code: <code class="docutils literal notranslate"><span class="pre">code</span></code>. HTTP 403 for a wrong code; HTTP 429 after ten wrong codes,
+for ten minutes; HTTP 409 <code class="docutils literal notranslate"><span class="pre">already_set_up</span></code> once setup is complete.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/setup/test</span></code></p></td>
+<td><p>code</p></td>
+<td><p>Test a model provider before setup completes: <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">base_url</span></code>,
+<code class="docutils literal notranslate"><span class="pre">anthropic_base_url</span></code>, <code class="docutils literal notranslate"><span class="pre">api_key</span></code>. Same result as <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/channels/test</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/setup/complete</span></code></p></td>
+<td><p>code</p></td>
+<td><p>Complete setup: <code class="docutils literal notranslate"><span class="pre">code</span></code>, <code class="docutils literal notranslate"><span class="pre">organisation</span></code>, <code class="docutils literal notranslate"><span class="pre">username</span></code>, <code class="docutils literal notranslate"><span class="pre">display_name</span></code>, <code class="docutils literal notranslate"><span class="pre">password</span></code>
+(at least 10 characters), <code class="docutils literal notranslate"><span class="pre">public_url</span></code>, and optionally <code class="docutils literal notranslate"><span class="pre">channel</span></code> with <code class="docutils literal notranslate"><span class="pre">name</span></code>,
+<code class="docutils literal notranslate"><span class="pre">kind</span></code>, <code class="docutils literal notranslate"><span class="pre">base_url</span></code>, <code class="docutils literal notranslate"><span class="pre">anthropic_base_url</span></code>, <code class="docutils literal notranslate"><span class="pre">api_key</span></code>, <code class="docutils literal notranslate"><span class="pre">models</span></code> and <code class="docutils literal notranslate"><span class="pre">protocols</span></code>.
+Creates the administrator, signs in and sets the session cookie.</p></td>
+</tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/login</span></code></p></td>
 <td><p>none</p></td>
 <td><p>Sign in.</p></td>
@@ -436,32 +623,94 @@ contains the key once.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/channels</span></code></p></td>
 <td><p>admin</p></td>
-<td><p>Channels with models and health, routing tiers and prices.</p></td>
+<td><p>Model providers in their order, with configured and served models, <code class="docutils literal notranslate"><span class="pre">key_hint</span></code> (the last
+four characters of the key), <code class="docutils literal notranslate"><span class="pre">key_readable</span></code>, <code class="docutils literal notranslate"><span class="pre">enabled</span></code> and health; routing tiers and
+prices. API keys are never returned.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/channels/refresh</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/channels</span></code></p></td>
 <td><p>admin</p></td>
-<td><p>Refresh the model lists of wildcard channels.</p></td>
+<td><p>Add a provider: <code class="docutils literal notranslate"><span class="pre">name</span></code> (1 to 60 characters, unique), <code class="docutils literal notranslate"><span class="pre">kind</span></code> (<code class="docutils literal notranslate"><span class="pre">deepseek</span></code>, <code class="docutils literal notranslate"><span class="pre">openai</span></code>,
+<code class="docutils literal notranslate"><span class="pre">anthropic</span></code> or <code class="docutils literal notranslate"><span class="pre">custom</span></code>), <code class="docutils literal notranslate"><span class="pre">base_url</span></code>, <code class="docutils literal notranslate"><span class="pre">anthropic_base_url</span></code>, <code class="docutils literal notranslate"><span class="pre">api_key</span></code>
+(required), <code class="docutils literal notranslate"><span class="pre">models</span></code> (default <code class="docutils literal notranslate"><span class="pre">[&quot;*&quot;]</span></code>), <code class="docutils literal notranslate"><span class="pre">protocols</span></code> (default all four), <code class="docutils literal notranslate"><span class="pre">weight</span></code>
+(1 to 1000, default 1), <code class="docutils literal notranslate"><span class="pre">timeout_secs</span></code> (5 to 3600, default 900), <code class="docutils literal notranslate"><span class="pre">enabled</span></code> (default
+<code class="docutils literal notranslate"><span class="pre">true</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/dictionary</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PATCH</span> <span class="pre">/api/channels/{id}</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>Change any of the fields above. An absent or empty <code class="docutils literal notranslate"><span class="pre">api_key</span></code> keeps the stored key;
+<code class="docutils literal notranslate"><span class="pre">&quot;anthropic_base_url&quot;:</span> <span class="pre">null</span></code> removes the Anthropic-compatible URL.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">/api/channels/{id}</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>Delete a provider.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/channels/order</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>Set the order of the providers: <code class="docutils literal notranslate"><span class="pre">{&quot;ids&quot;:</span> <span class="pre">[...]}</span></code>, first to last.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/channels/test</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>List a provider’s models without saving anything: <code class="docutils literal notranslate"><span class="pre">id</span></code> of a stored provider, whose stored
+key and addresses are used unless <code class="docutils literal notranslate"><span class="pre">base_url</span></code>, <code class="docutils literal notranslate"><span class="pre">anthropic_base_url</span></code> or <code class="docutils literal notranslate"><span class="pre">api_key</span></code> are
+given; or these three fields alone. Answers <code class="docutils literal notranslate"><span class="pre">{&quot;ok&quot;:</span> <span class="pre">true,</span> <span class="pre">&quot;models&quot;:</span> <span class="pre">[...],</span>
+<span class="pre">&quot;latency_ms&quot;:</span> <span class="pre">...}</span></code> or <code class="docutils literal notranslate"><span class="pre">{&quot;ok&quot;:</span> <span class="pre">false,</span> <span class="pre">&quot;error&quot;:</span> <span class="pre">&quot;...&quot;}</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/channels/refresh</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>Refresh the model lists of providers that serve every model they list.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/dictionary</span></code></p></td>
 <td><p>admin</p></td>
 <td><p>Dictionary terms and the list of categories.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/dictionary</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/dictionary</span></code></p></td>
 <td><p>admin</p></td>
 <td><p>Add or update a term: <code class="docutils literal notranslate"><span class="pre">term</span></code>, <code class="docutils literal notranslate"><span class="pre">category</span></code>, <code class="docutils literal notranslate"><span class="pre">kind</span></code> (<code class="docutils literal notranslate"><span class="pre">term</span></code> or <code class="docutils literal notranslate"><span class="pre">honeytoken</span></code>),
 <code class="docutils literal notranslate"><span class="pre">note</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">/api/dictionary/{id}</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">/api/dictionary/{id}</span></code></p></td>
 <td><p>admin</p></td>
 <td><p>Delete a term.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/settings</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/settings</span></code></p></td>
 <td><p>admin</p></td>
-<td><p>Version, masking, retention, licence, organisation budget, public URL and dictionary size.</p></td>
+<td><p>Version, <code class="docutils literal notranslate"><span class="pre">organisation</span></code>, <code class="docutils literal notranslate"><span class="pre">public_url</span></code>, <code class="docutils literal notranslate"><span class="pre">retention_days</span></code>, <code class="docutils literal notranslate"><span class="pre">masking</span></code>, <code class="docutils literal notranslate"><span class="pre">license</span></code>,
+<code class="docutils literal notranslate"><span class="pre">org_monthly_token_budget</span></code>, <code class="docutils literal notranslate"><span class="pre">router_tiers</span></code>, <code class="docutils literal notranslate"><span class="pre">prices</span></code>, <code class="docutils literal notranslate"><span class="pre">keep_awake</span></code>, dictionary
+size, <code class="docutils literal notranslate"><span class="pre">network</span></code> (listening addresses, certificate, suggested addresses) and <code class="docutils literal notranslate"><span class="pre">service</span></code>
+(platform, bundled database, data directory).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/api/settings</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/api/settings</span></code></p></td>
 <td><p>admin</p></td>
-<td><p>Set <code class="docutils literal notranslate"><span class="pre">org_monthly_token_budget</span></code> (<code class="docutils literal notranslate"><span class="pre">null</span></code> clears it).</p></td>
+<td><p>Set any of <code class="docutils literal notranslate"><span class="pre">organisation</span></code> (1 to 120 characters), <code class="docutils literal notranslate"><span class="pre">public_url</span></code> (<code class="docutils literal notranslate"><span class="pre">null</span></code> clears it),
+<code class="docutils literal notranslate"><span class="pre">retention_days</span></code> (7 to 3650), <code class="docutils literal notranslate"><span class="pre">masking</span></code> (<code class="docutils literal notranslate"><span class="pre">enabled</span></code>, <code class="docutils literal notranslate"><span class="pre">level</span></code>: <code class="docutils literal notranslate"><span class="pre">internal</span></code>,
+<code class="docutils literal notranslate"><span class="pre">confidential</span></code> or <code class="docutils literal notranslate"><span class="pre">top_secret</span></code>), <code class="docutils literal notranslate"><span class="pre">router_tiers</span></code>, <code class="docutils literal notranslate"><span class="pre">prices</span></code>,
+<code class="docutils literal notranslate"><span class="pre">org_monthly_token_budget</span></code> (<code class="docutils literal notranslate"><span class="pre">null</span></code> clears it) and <code class="docutils literal notranslate"><span class="pre">keep_awake</span></code>. Fields that are
+absent are unchanged.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/license</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>Install a licence: <code class="docutils literal notranslate"><span class="pre">{&quot;text&quot;:</span> <span class="pre">&quot;-----BEGIN</span> <span class="pre">TOKENHUB</span> <span class="pre">LICENSE-----</span> <span class="pre">...&quot;}</span></code>. Returns the
+licence in force; HTTP 400 with the reason when the text is not a valid licence.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">/api/license</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>Remove the licence and return to evaluation terms.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/tls/certificate</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>Install an organisation certificate: <code class="docutils literal notranslate"><span class="pre">certificate</span></code> (PEM chain, server certificate first)
+and <code class="docutils literal notranslate"><span class="pre">private_key</span></code> (PEM). Returns the certificate’s <code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">fingerprint</span></code>,
+<code class="docutils literal notranslate"><span class="pre">subject</span></code>, <code class="docutils literal notranslate"><span class="pre">names</span></code> and <code class="docutils literal notranslate"><span class="pre">not_after</span></code>. HTTP 400 when HTTPS is not enabled or the two do
+not match.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">/api/tls/certificate</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>Remove the organisation certificate and return to the generated one.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/service/restart</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>Restart the gateway: it ends with exit code 75 half a second later, and the service
+manager starts it again.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/mask/preview</span></code></p></td>
 <td><p>admin</p></td>
@@ -482,15 +731,69 @@ contains the key once.</p></td>
 </tbody>
 </table>
 </section>
-<section id="example">
-<h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
+<section id="endpoints-outside-api">
+<h2>Endpoints outside <code class="docutils literal notranslate"><span class="pre">/api</span></code><a class="headerlink" href="#endpoints-outside-api" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 10.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Endpoint</p></th>
+<th class="head"><p>Access</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ca.crt</span></code></p></td>
+<td><p>none</p></td>
+<td><p>The server’s generated certificate authority in PEM format, as <code class="docutils literal notranslate"><span class="pre">TokenHub-CA.crt</span></code>. HTTP 404
+while an organisation certificate is in use. See <a class="reference internal" href="../admin/certificates.html"><span class="doc">HTTPS and certificates</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/local/status</span></code></p></td>
+<td><p>control</p></td>
+<td><p>State of the gateway for TokenHub Server: version, uptime, <code class="docutils literal notranslate"><span class="pre">setup_required</span></code>,
+organisation, addresses, certificate, licence, active users, requests in the last 24
+hours, providers in service and the data directory.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/local/restart</span></code></p></td>
+<td><p>control</p></td>
+<td><p>Restart the gateway, as <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/service/restart</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>control</strong> means that the request must come from the loopback interface of the server computer
+and carry the header <code class="docutils literal notranslate"><span class="pre">X-TokenHub-Control</span></code> with the token in the file <code class="docutils literal notranslate"><span class="pre">control-token</span></code> of the data
+directory, which only administrators of the computer can read. These endpoints exist only when the
+gateway runs as a service (<code class="docutils literal notranslate"><span class="pre">tokenhubd</span> <span class="pre">--service</span></code>); otherwise they answer HTTP 404.</p>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h2>
 <p>Sign in and list the requests flagged with a honeytoken:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-c<span class="w"> </span>cookies.txt<span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"username": "admin", "password": "..."}'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>https://tokenhub.example.com/api/login
-curl<span class="w"> </span>-b<span class="w"> </span>cookies.txt<span class="w"> </span><span class="s1">'https://tokenhub.example.com/api/requests?flag=honeytoken&amp;limit=20'</span>
+<span class="w">  </span>https://tokenhub-server.local:7443/api/login
+curl<span class="w"> </span>-b<span class="w"> </span>cookies.txt<span class="w"> </span><span class="s1">'https://tokenhub-server.local:7443/api/requests?flag=honeytoken&amp;limit=20'</span>
 </pre></div>
 </div>
+<p>Complete the setup of a new server without the browser, on the server computer:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-c<span class="w"> </span>cookies.txt<span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">    "code": "BCDF-GHJK",</span>
+<span class="s1">    "organisation": "Example Ltd.",</span>
+<span class="s1">    "username": "admin",</span>
+<span class="s1">    "password": "...",</span>
+<span class="s1">    "public_url": "https://tokenhub-server.local:7443",</span>
+<span class="s1">    "channel": {"name": "DeepSeek", "kind": "deepseek",</span>
+<span class="s1">                "base_url": "https://api.deepseek.com",</span>
+<span class="s1">                "anthropic_base_url": "https://api.deepseek.com/anthropic",</span>
+<span class="s1">                "protocols": ["chat", "responses", "messages"],</span>
+<span class="s1">                "api_key": "..."}</span>
+<span class="s1">  }'</span><span class="w"> </span>http://127.0.0.1:7480/api/setup/complete
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">curl</span></code> verifies HTTPS certificates against the system’s trusted authorities; for a server that
+uses its own certificate authority, add <code class="docutils literal notranslate"><span class="pre">--cacert</span> <span class="pre">TokenHub-CA.crt</span></code>.</p>
 </section>
 </section>
 

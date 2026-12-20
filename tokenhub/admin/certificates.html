@@ -1,0 +1,693 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTTPS and certificates &mdash; TokenHub 0.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/tokenhub.css?v=71ee1f44" />
+
+  
+    <link rel="shortcut icon" href="../_static/anet-smiley-dark.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=1be0d999"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TokenHub Server on macOS" href="../deploy/macos.html" />
+    <link rel="prev" title="Licences" href="licences.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #1c1c1a" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            TokenHub
+              <img src="../_static/anet-smiley-dark.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">First steps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro/overview.html">TokenHub at a glance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../intro/overview.html#what-tokenhub-does">What TokenHub does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/overview.html#components">Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/overview.html#who-uses-tokenhub">Who uses TokenHub</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/overview.html#design-principles">Design principles</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../intro/installation.html">Installation guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#the-packages">The packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#downloads">Downloads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#which-package-to-install">Which package to install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#verifying-downloads">Verifying downloads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#installing-the-command-line-client">Installing the command-line client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/installation.html#building-from-source">Building from source</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../intro/installation.html#gateway-and-command-line-client">Gateway and command-line client</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../intro/installation.html#id1">The packages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../intro/installation.html#container-image">Container image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../intro/installation.html#this-documentation">This documentation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../intro/quickstart.html">Quick start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-1-install-tokenhub-server">Step 1: Install TokenHub Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-2-complete-the-setup-wizard">Step 2: Complete the setup wizard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-3-create-an-employee-account">Step 3: Create an employee account</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-4-sign-in-from-the-client">Step 4: Sign in from the client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-5-register-a-term">Step 5: Register a term</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-6-send-a-request">Step 6: Send a request</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#step-7-review-the-record">Step 7: Review the record</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../intro/quickstart.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Basic concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../topics/architecture.html">Architecture and the request pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/architecture.html#deployment">Deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/architecture.html#the-request-pipeline">The request pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/architecture.html#data-that-leaves-the-organisation">Data that leaves the organisation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/protocols.html">Protocols</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/protocols.html#what-is-masked-and-restored">What is masked and restored</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/protocols.html#streaming">Streaming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/protocols.html#tool-calls">Tool calls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/protocols.html#responses-api-conversation-state">Responses API conversation state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/protocols.html#anthropic-specifics">Anthropic specifics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/protocols.html#output-integrity">Output integrity</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/masking.html">Masking and restoration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#what-is-detected">What is detected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#surrogates">Surrogates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#restoration">Restoration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#severity">Severity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#honeytokens">Honeytokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#protection-level">Protection level</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#turning-masking-off">Turning masking off</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/masking.html#testing-masking">Testing masking</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/routing.html">Routing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/routing.html#explicit-model-names">Explicit model names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/routing.html#automatic-routing">Automatic routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/routing.html#channels">Channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/routing.html#budgets-and-routing">Budgets and routing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/budgets.html">Budgets and seats</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/budgets.html#token-budgets">Token budgets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/budgets.html#licensed-seats">Licensed seats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/records.html">Records and retention</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/records.html#what-is-recorded">What is recorded</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/records.html#flags">Flags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/records.html#detections">Detections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/records.html#access">Access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/records.html#retention">Retention</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/identity.html">Identity and sign-in</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/identity.html#accounts-and-roles">Accounts and roles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/identity.html#the-initial-administrator">The initial administrator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/identity.html#api-keys">API keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/identity.html#device-sign-in">Device sign-in</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/identity.html#the-local-endpoint">The local endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/identity.html#client-configuration">Client configuration</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Using TokenHub</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../usage/desktop.html">The desktop client</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../usage/desktop.html#installing">Installing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/desktop.html#signing-in">Signing in</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../usage/desktop.html#certificate-verification">Certificate verification</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/desktop.html#the-main-window">The main window</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/desktop.html#menu-bar-and-notification-area">Menu bar and notification area</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/desktop.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../usage/cli.html">The command-line client</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../usage/cli.html#signing-in">Signing in</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../usage/cli.html#verifying-the-server-s-certificate">Verifying the server’s certificate</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/cli.html#checking-the-account">Checking the account</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/cli.html#configuring-tools">Configuring tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/cli.html#running-the-local-endpoint">Running the local endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/cli.html#sending-a-test-prompt">Sending a test prompt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/cli.html#signing-out">Signing out</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../usage/sdks.html">Connecting SDKs and tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../usage/sdks.html#openai-sdk">OpenAI SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/sdks.html#anthropic-sdk">Anthropic SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/sdks.html#claude-code">Claude Code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/sdks.html#other-tools">Other tools</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Administration</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="setup.html">The setup wizard</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="setup.html#opening-the-wizard">Opening the wizard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="setup.html#the-setup-code">The setup code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="setup.html#step-1-setup-code">Step 1: Setup code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="setup.html#step-2-organisation-and-administrator">Step 2: Organisation and administrator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="setup.html#step-3-address-for-employees">Step 3: Address for employees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="setup.html#step-4-first-model-provider">Step 4: First model provider</a></li>
+<li class="toctree-l2"><a class="reference internal" href="setup.html#step-5-review-and-finish">Step 5: Review and finish</a></li>
+<li class="toctree-l2"><a class="reference internal" href="setup.html#after-setup">After setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="setup.html#setup-without-the-wizard">Setup without the wizard</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="console.html">The web console</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="console.html#monitoring">Monitoring</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="console.html#overview">Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="console.html#requests">Requests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="console.html#detections">Detections</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#governance">Governance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="console.html#users-and-keys">Users and keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="console.html#models-and-channels">Models and channels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="console.html#dictionary">Dictionary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="console.html#settings">Settings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="console.html#account">Account</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="console.html#my-keys">My keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="console.html#device-sign-in">Device sign-in</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="users.html">Users and keys</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="users.html#creating-a-user">Creating a user</a></li>
+<li class="toctree-l2"><a class="reference internal" href="users.html#editing-a-user">Editing a user</a></li>
+<li class="toctree-l2"><a class="reference internal" href="users.html#service-accounts">Service accounts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="users.html#revoking-access">Revoking access</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dictionary.html">Dictionary and honeytokens</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="dictionary.html#adding-terms">Adding terms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dictionary.html#honeytokens">Honeytokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dictionary.html#testing-masking">Testing masking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dictionary.html#deleting-terms">Deleting terms</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="models.html">Models and channels</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="models.html#model-providers">Model providers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#adding-a-model-provider">Adding a model provider</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#api-keys">API keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#editing-disabling-and-deleting">Editing, disabling and deleting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#order-and-failover">Order and failover</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#traffic-distribution">Traffic distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#routing-tiers">Routing tiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#prices">Prices</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="security.html">Security checks and detection</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="security.html#security-checks">Security checks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="security.html#the-security-page">The Security page</a></li>
+<li class="toctree-l3"><a class="reference internal" href="security.html#policy">Policy</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="security.html#detection-model-endpoint">Detection model endpoint</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="analysis.html">Waste, SOPs and work profiles</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="analysis.html#waste">Waste</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analysis.html#sops">SOPs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="analysis.html#how-sops-are-distilled">How SOPs are distilled</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="analysis.html#work-profiles">Work profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analysis.html#analysis-settings">Analysis settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analysis.html#api">API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="settings.html">Settings and audit log</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="settings.html#organisation">Organisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html#licence">Licence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html#network-and-certificate">Network and certificate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html#routing">Routing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html#prices">Prices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html#data">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html#service">Service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html#audit-log">Audit log</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="licences.html">Licences</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="licences.html#evaluation-terms">Evaluation terms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="licences.html#the-licence-text">The licence text</a></li>
+<li class="toctree-l2"><a class="reference internal" href="licences.html#installing-a-licence">Installing a licence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="licences.html#installing-a-licence-from-a-file">Installing a licence from a file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="licences.html#expiry">Expiry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="licences.html#removing-a-licence">Removing a licence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="licences.html#how-seats-are-counted">How seats are counted</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">HTTPS and certificates</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-server-s-certificate-authority">The server’s certificate authority</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#the-fingerprint">The fingerprint</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#how-employees-computers-trust-the-server">How employees’ computers trust the server</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#verification-in-the-tokenhub-clients">Verification in the TokenHub clients</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#installing-the-authority-on-employees-computers">Installing the authority on employees’ computers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#an-organisation-certificate">An organisation certificate</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#installing-an-organisation-certificate">Installing an organisation certificate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#when-the-authority-changes">When the authority changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gateways-without-https">Gateways without HTTPS</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Deployment</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/macos.html">TokenHub Server on macOS</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#installing">Installing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#first-start">First start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#the-tokenhub-server-application">The TokenHub Server application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#keeping-the-mac-awake">Keeping the Mac awake</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#where-things-are">Where things are</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#upgrading">Upgrading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/macos.html#removing">Removing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/windows.html">TokenHub Server on Windows</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#installing">Installing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#first-start">First start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#the-tokenhub-server-application">The TokenHub Server application</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#managing-the-service">Managing the service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#where-things-are">Where things are</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#upgrading">Upgrading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/windows.html#removing">Removing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/linux.html">TokenHub Server on Linux</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/linux.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/linux.html#installing">Installing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/linux.html#debian-and-ubuntu">Debian and Ubuntu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/linux.html#other-distributions">Other distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/linux.html#what-the-installation-does">What the installation does</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/linux.html#first-start">First start</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/linux.html#firewall">Firewall</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/linux.html#managing-the-service">Managing the service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/linux.html#where-things-are">Where things are</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/linux.html#upgrading">Upgrading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/linux.html#removing">Removing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/backups.html">Backups and restoration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/backups.html#automatic-backups">Automatic backups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/backups.html#files-to-keep-with-the-backups">Files to keep with the backups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/backups.html#copying-backups-off-the-computer">Copying backups off the computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/backups.html#writing-a-backup-at-any-time">Writing a backup at any time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/backups.html#restoring-on-the-same-computer">Restoring on the same computer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/backups.html#linux">Linux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/backups.html#macos">macOS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/backups.html#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/backups.html#restoring-on-a-new-computer">Restoring on a new computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/backups.html#when-secret-key-is-lost">When <code class="docutils literal notranslate"><span class="pre">secret.key</span></code> is lost</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/requirements.html">Requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#server-computer">Server computer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/requirements.html#hardware">Hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/requirements.html#operation">Operation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#network">Network</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/requirements.html#ports">Ports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/requirements.html#access-from-employees-computers">Access from employees’ computers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/requirements.html#outbound-access">Outbound access</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#model-provider-accounts">Model provider accounts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#employees-computers">Employees’ computers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/requirements.html#deployments-from-source">Deployments from source</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/configuration.html">Configuration reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#location">Location</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#top-level-keys">Top-level keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#postgres"><code class="docutils literal notranslate"><span class="pre">[postgres]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#admin"><code class="docutils literal notranslate"><span class="pre">[admin]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#settings-imported-on-first-start">Settings imported on first start</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../deploy/configuration.html#channels-in-the-file">Channels in the file</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#environment-variables">Environment variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#example-external-database">Example: external database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#example-bundled-database">Example: bundled database</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/docker.html">Deploying with Docker Compose</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/docker.html#prepare-the-configuration">Prepare the configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/docker.html#start">Start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/docker.html#volumes">Volumes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/docker.html#reverse-proxy-and-tls">Reverse proxy and TLS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/docker.html#upgrading">Upgrading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/docker.html#operations">Operations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../deploy/systemd.html">Deploying with systemd</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#build-and-install-the-programs">Build and install the programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#create-the-service-account">Create the service account</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#prepare-the-database">Prepare the database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#configure">Configure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#install-the-service">Install the service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#complete-the-setup">Complete the setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#reverse-proxy">Reverse proxy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/systemd.html#upgrading">Upgrading</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/http-api.html">Gateway HTTP API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#authentication">Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#model-endpoints">Model endpoints</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/http-api.html#request-headers">Request headers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/http-api.html#response-headers">Response headers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/http-api.html#behaviour">Behaviour</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#get-v1-models"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/v1/models</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#get-v1-me"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/v1/me</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#device-sign-in">Device sign-in</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/http-api.html#post-oauth-device-code"><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/oauth/device/code</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/http-api.html#post-oauth-token"><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/oauth/token</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#get-healthz"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/healthz</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#get-ca-crt"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ca.crt</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/http-api.html#errors">Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/console-api.html">Console API summary</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/console-api.html#authentication">Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/console-api.html#endpoints">Endpoints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/console-api.html#endpoints-outside-api">Endpoints outside <code class="docutils literal notranslate"><span class="pre">/api</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/console-api.html#examples">Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/cli.html">CLI reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cli.html#tokenhub"><code class="docutils literal notranslate"><span class="pre">tokenhub</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#files-and-environment">Files and environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cli.html#tokenhubd"><code class="docutils literal notranslate"><span class="pre">tokenhubd</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#options">Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/cli.html#commands">Commands</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release notes and licence</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../news.html">Release notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../news.html#tokenhub-0-2-0-2026-12-20">TokenHub 0.2.0 (2026-12-20)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#tokenhub-server">TokenHub Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#setup-and-console">Setup and console</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#security-and-detection">Security and detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#analysis">Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#clients">Clients</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#deployment-from-source">Deployment from source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#upgrading-from-0-1-0">Upgrading from 0.1.0</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../news.html#tokenhub-0-1-0-2026-12-19">TokenHub 0.1.0 (2026-12-19)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#gateway">Gateway</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#web-console">Web console</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#id1">Clients</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#deployment">Deployment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#verification">Verification</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">Licence</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../license.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../license.html#third-party-components">Third-party components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../license.html#contact">Contact</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #1c1c1a" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">TokenHub</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">HTTPS and certificates</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="https-and-certificates">
+<span id="admin-certificates"></span><h1>HTTPS and certificates<a class="headerlink" href="#https-and-certificates" title="Link to this heading"></a></h1>
+<p>Employees’ computers connect to TokenHub Server over HTTPS on port 7443. The server needs a
+certificate for this. By default it issues one itself; an organisation can install its own
+certificate instead. Plain HTTP on port 7480 is available on the server computer only.</p>
+<section id="the-server-s-certificate-authority">
+<h2>The server’s certificate authority<a class="headerlink" href="#the-server-s-certificate-authority" title="Link to this heading"></a></h2>
+<p>When TokenHub Server starts for the first time, the gateway creates a certificate authority for
+this server, named <strong>TokenHub Server Certificate Authority (&lt;host name&gt;)</strong> and valid for ten years,
+and uses it to issue the server certificate:</p>
+<ul class="simple">
+<li><p>The server certificate names the computer’s host name, its host name with <code class="docutils literal notranslate"><span class="pre">.local</span></code>,
+<code class="docutils literal notranslate"><span class="pre">localhost</span></code>, and the computer’s private IP addresses. Addresses of container and virtual
+machine bridges are left out, because employees cannot reach them.</p></li>
+<li><p>The server certificate is valid for 397 days. The gateway issues a new one automatically 30 days
+before it expires, and whenever the computer’s names or addresses change. No action is needed.</p></li>
+<li><p>The authority, its private key and the server certificate are kept in the <code class="docutils literal notranslate"><span class="pre">tls</span></code> directory of
+the data directory. Include this directory in backups; see <a class="reference internal" href="../deploy/backups.html"><span class="doc">Backups and restoration</span></a>.</p></li>
+</ul>
+<p>The authority is restricted by name constraints. It can certify only local names (names ending in
+<code class="docutils literal notranslate"><span class="pre">.local</span></code>, <code class="docutils literal notranslate"><span class="pre">.lan</span></code>, <code class="docutils literal notranslate"><span class="pre">.internal</span></code> or <code class="docutils literal notranslate"><span class="pre">.home.arpa</span></code>, <code class="docutils literal notranslate"><span class="pre">localhost</span></code>, and the computer’s bare host
+name) and private addresses (<code class="docutils literal notranslate"><span class="pre">10.0.0.0/8</span></code>, <code class="docutils literal notranslate"><span class="pre">172.16.0.0/12</span></code>, <code class="docutils literal notranslate"><span class="pre">192.168.0.0/16</span></code>,
+<code class="docutils literal notranslate"><span class="pre">100.64.0.0/10</span></code>, <code class="docutils literal notranslate"><span class="pre">127.0.0.0/8</span></code>, <code class="docutils literal notranslate"><span class="pre">fc00::/7</span></code> and <code class="docutils literal notranslate"><span class="pre">::1</span></code>). A computer that trusts the
+authority therefore does not accept it for any public site.</p>
+<p>The same restriction means that the generated certificate cannot cover a name in the
+organisation’s public DNS domain, such as <code class="docutils literal notranslate"><span class="pre">tokenhub.example.com</span></code>. To use such a name as the
+address for employees, install an organisation certificate (below).</p>
+<section id="the-fingerprint">
+<h3>The fingerprint<a class="headerlink" href="#the-fingerprint" title="Link to this heading"></a></h3>
+<p>The SHA-256 fingerprint of the authority identifies it unambiguously. It is shown:</p>
+<ul class="simple">
+<li><p>in TokenHub Server on the server computer;</p></li>
+<li><p>in the setup wizard, on the step <strong>Address for employees</strong>;</p></li>
+<li><p>in the console, under <strong>Settings</strong>, <strong>Network and certificate</strong>.</p></li>
+</ul>
+<p>A fingerprint is written as 32 pairs of hexadecimal digits separated by colons, for example
+<code class="docutils literal notranslate"><span class="pre">91:B7:91:7A:A6:31:4A:33:...:B7:5C:25:51</span></code>. Give the fingerprint to employees through a channel
+they trust, such as the organisation’s intranet or the message that announces the address.</p>
+</section>
+</section>
+<section id="how-employees-computers-trust-the-server">
+<h2>How employees’ computers trust the server<a class="headerlink" href="#how-employees-computers-trust-the-server" title="Link to this heading"></a></h2>
+<p>There are three ways, which can be combined.</p>
+<section id="verification-in-the-tokenhub-clients">
+<h3>Verification in the TokenHub clients<a class="headerlink" href="#verification-in-the-tokenhub-clients" title="Link to this heading"></a></h3>
+<p>The desktop client and the command-line client check the server’s certificate when they sign in.
+If it is issued by an authority the computer does not yet trust, the client shows the authority’s
+name and fingerprint and asks the employee to compare the fingerprint with the one provided by the
+administrator:</p>
+<ul class="simple">
+<li><p>the desktop client shows a verification step; <strong>Trust and continue</strong> accepts the authority;</p></li>
+<li><p>the command-line client asks <code class="docutils literal notranslate"><span class="pre">Trust</span> <span class="pre">this</span> <span class="pre">certificate</span> <span class="pre">authority?</span> <span class="pre">[y/N]</span></code>.</p></li>
+</ul>
+<p>The client then keeps the authority in its configuration file and trusts it for connections to
+this gateway only. Certificates are still verified in full, including the host name. See
+<a class="reference internal" href="../usage/desktop.html"><span class="doc">The desktop client</span></a> and <a class="reference internal" href="../usage/cli.html"><span class="doc">The command-line client</span></a>.</p>
+<p>For a scripted rollout, the fingerprint can be given in advance, so that the command-line client
+does not ask:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>tokenhub<span class="w"> </span>login<span class="w"> </span>--server<span class="w"> </span>https://tokenhub-server.local:7443<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--trust<span class="w"> </span><span class="m">91</span>:B7:91:7A:A6:31:4A:33:2C:1F:1B:91:7C:BC:52:01:AC:94:F8:F2:12:C8:A0:25:18:AB:35:4A:B7:5C:25:51
+</pre></div>
+</div>
+<p>The sign-in continues only if the server presents an authority with exactly this fingerprint.</p>
+<p>Verification in the clients is sufficient for employees who use TokenHub through the clients and
+the local endpoint.</p>
+</section>
+<section id="installing-the-authority-on-employees-computers">
+<h3>Installing the authority on employees’ computers<a class="headerlink" href="#installing-the-authority-on-employees-computers" title="Link to this heading"></a></h3>
+<p>Browsers, and tools that connect to the gateway directly rather than through the local endpoint,
+use the trusted certificate authorities of the operating system. Until the server’s authority is
+installed there, browsers warn when they open <code class="docutils literal notranslate"><span class="pre">https://&lt;server&gt;:7443</span></code>, for example the console
+or the device sign-in page.</p>
+<p>The authority certificate can be downloaded:</p>
+<ul class="simple">
+<li><p>from <code class="docutils literal notranslate"><span class="pre">https://&lt;server&gt;:7443/ca.crt</span></code>, where the browser warns once, because the authority is
+not trusted yet;</p></li>
+<li><p>from <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:7480/ca.crt</span></code> on the server computer;</p></li>
+<li><p>with <strong>Download certificate authority</strong> under <strong>Settings</strong>, <strong>Network and certificate</strong>.</p></li>
+</ul>
+<p>The file is named <code class="docutils literal notranslate"><span class="pre">TokenHub-CA.crt</span></code>. Before installing it, compare its fingerprint with the one
+shown in TokenHub Server or the console:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>openssl<span class="w"> </span>x509<span class="w"> </span>-in<span class="w"> </span>TokenHub-CA.crt<span class="w"> </span>-noout<span class="w"> </span>-fingerprint<span class="w"> </span>-sha256
+</pre></div>
+</div>
+<p>In PowerShell on Windows:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nv">$c</span> <span class="p">=</span> <span class="no">[System.Security.Cryptography.X509Certificates.X509Certificate2]</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="s2">"$PWD\TokenHub-CA.crt"</span><span class="p">)</span>
+<span class="no">[BitConverter]</span><span class="p">::</span><span class="n">ToString</span><span class="p">(</span><span class="no">[System.Security.Cryptography.SHA256]</span><span class="p">::</span><span class="n">Create</span><span class="p">().</span><span class="n">ComputeHash</span><span class="p">(</span><span class="nv">$c</span><span class="p">.</span><span class="n">RawData</span><span class="p">)).</span><span class="n">Replace</span><span class="p">(</span><span class="s1">'-'</span><span class="p">,</span> <span class="s1">':'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>On macOS, install it in the System keychain and trust it:</p>
+<ul>
+<li><p>in <strong>Keychain Access</strong>, choose <strong>File</strong> &gt; <strong>Import Items</strong>, select the file and the keychain
+<strong>System</strong>; open the imported certificate, expand <strong>Trust</strong> and set <strong>When using this
+certificate</strong> to <strong>Always Trust</strong>; or</p></li>
+<li><p>in Terminal:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>security<span class="w"> </span>add-trusted-cert<span class="w"> </span>-d<span class="w"> </span>-r<span class="w"> </span>trustRoot<span class="w"> </span>-k<span class="w"> </span>/Library/Keychains/System.keychain<span class="w"> </span>TokenHub-CA.crt
+</pre></div>
+</div>
+</li>
+</ul>
+<p>On Windows, install it in the computer’s store of trusted root authorities:</p>
+<ul class="simple">
+<li><p>run <code class="docutils literal notranslate"><span class="pre">certlm.msc</span></code>, open <strong>Trusted Root Certification Authorities</strong>, <strong>Certificates</strong>, and choose
+<strong>All Tasks</strong> &gt; <strong>Import</strong>; or</p></li>
+<li><p>in an elevated Command Prompt: <code class="docutils literal notranslate"><span class="pre">certutil</span> <span class="pre">-addstore</span> <span class="pre">Root</span> <span class="pre">TokenHub-CA.crt</span></code>.</p></li>
+</ul>
+<p>For many computers, distribute the certificate centrally: with a Group Policy object (<strong>Computer
+Configuration</strong> &gt; <strong>Policies</strong> &gt; <strong>Windows Settings</strong> &gt; <strong>Security Settings</strong> &gt; <strong>Public Key
+Policies</strong> &gt; <strong>Trusted Root Certification Authorities</strong>), or with a configuration profile of the
+organisation’s device management.</p>
+<p>Some programming environments, for example Python and Node.js, use their own list of trusted
+authorities rather than the operating system’s. Tools built on them either need the authority
+configured as their environment documents, or should use the local endpoint of a TokenHub client,
+which verifies the server itself; see <a class="reference internal" href="../usage/sdks.html"><span class="doc">Connecting SDKs and tools</span></a>.</p>
+</section>
+<section id="an-organisation-certificate">
+<h3>An organisation certificate<a class="headerlink" href="#an-organisation-certificate" title="Link to this heading"></a></h3>
+<p>An organisation that operates its own public key infrastructure, or holds a certificate for a name
+in its own domain, can install that certificate instead. Employees’ computers that already trust
+the issuing authority then need no further step. Install an organisation certificate only when the
+employees’ computers trust its issuing authority; otherwise keep the generated certificate, whose
+fingerprint employees can verify.</p>
+</section>
+</section>
+<section id="installing-an-organisation-certificate">
+<h2>Installing an organisation certificate<a class="headerlink" href="#installing-an-organisation-certificate" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Open <strong>Settings</strong> and, in the <strong>Network and certificate</strong> section, choose <strong>Install
+organisation certificate</strong>.</p></li>
+<li><p>In <strong>Certificate chain</strong>, paste or load the certificate in PEM format: the server certificate
+first, followed by any intermediate certificates.</p></li>
+<li><p>In <strong>Private key</strong>, paste or load the private key of the server certificate in PEM format.</p></li>
+<li><p>Confirm.</p></li>
+</ol>
+<p>The gateway checks that the certificate and the key belong together and uses them at once for new
+connections; no restart is needed. The private key is stored on the server only, in the <code class="docutils literal notranslate"><span class="pre">tls</span></code>
+directory. The section then shows the certificate’s subject, names, expiry date and SHA-256
+fingerprint, and <code class="docutils literal notranslate"><span class="pre">/ca.crt</span></code> answers HTTP 404, because there is no generated authority to
+distribute. The audit log records <strong>Certificate installed</strong>.</p>
+<p>The certificate must name the address for employees, and it must be renewed before it expires:
+the gateway does not renew organisation certificates. Install the renewed certificate the same
+way. If the installed certificate cannot be used when the gateway starts, the gateway logs an error
+and serves the generated certificate instead.</p>
+<p><strong>Use generated certificate</strong> removes the organisation certificate and returns to the certificate
+issued by the server’s own authority. Employees whose computers do not trust that authority are
+asked to verify its fingerprint at their next sign-in. The audit log records <strong>Certificate
+removed</strong>.</p>
+</section>
+<section id="when-the-authority-changes">
+<h2>When the authority changes<a class="headerlink" href="#when-the-authority-changes" title="Link to this heading"></a></h2>
+<p>The authority stays the same for the life of the server’s data directory. A new authority is
+created only if the <code class="docutils literal notranslate"><span class="pre">tls</span></code> directory is lost, for example when TokenHub Server is reinstalled on
+another computer without restoring it. Employees’ clients then no longer accept the server until
+the employees sign in again and verify the new fingerprint, and the new authority must be
+distributed again. Restoring the <code class="docutils literal notranslate"><span class="pre">tls</span></code> directory from a backup avoids this; see
+<a class="reference internal" href="../deploy/backups.html"><span class="doc">Backups and restoration</span></a>.</p>
+</section>
+<section id="gateways-without-https">
+<h2>Gateways without HTTPS<a class="headerlink" href="#gateways-without-https" title="Link to this heading"></a></h2>
+<p>A gateway built from source serves HTTPS only when its configuration file lists an
+<code class="docutils literal notranslate"><span class="pre">https_listen</span></code> address; see <a class="reference internal" href="../deploy/configuration.html"><span class="doc">Configuration reference</span></a>. Without it, the <strong>Network and
+certificate</strong> section shows <strong>HTTPS is not enabled</strong>, and HTTPS is usually provided by a reverse
+proxy; see <a class="reference internal" href="../deploy/docker.html"><span class="doc">Deploying with Docker Compose</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="licences.html" class="btn btn-neutral float-left" title="Licences" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../deploy/macos.html" class="btn btn-neutral float-right" title="TokenHub Server on macOS" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Agent Network Research.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
