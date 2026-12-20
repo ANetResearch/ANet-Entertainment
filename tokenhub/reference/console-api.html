@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Console API summary &mdash; TokenHub 0.2.0 documentation</title>
+  <title>Console API summary &mdash; TokenHub 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/tokenhub.css?v=71ee1f44" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/anet-smiley-dark.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=1be0d999"></script>
+      <script src="../_static/documentation_options.js?v=0926e583"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -238,6 +238,11 @@
 <li class="toctree-l3"><a class="reference internal" href="../admin/security.html#policy">Policy</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/security.html#built-in-detection-model">Built-in detection model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin/security.html#label-actions">Label actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin/security.html#model-packs">Model packs</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../admin/security.html#detection-model-endpoint">Detection model endpoint</a></li>
 </ul>
 </li>
@@ -368,6 +373,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#location">Location</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#top-level-keys">Top-level keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#postgres"><code class="docutils literal notranslate"><span class="pre">[postgres]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#models"><code class="docutils literal notranslate"><span class="pre">[models]</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#admin"><code class="docutils literal notranslate"><span class="pre">[admin]</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#settings-imported-on-first-start">Settings imported on first start</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../deploy/configuration.html#channels-in-the-file">Channels in the file</a></li>
@@ -445,6 +451,12 @@
 <p class="caption" role="heading"><span class="caption-text">Release notes and licence</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../news.html">Release notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../news.html#tokenhub-0-3-0-2026-12-21">TokenHub 0.3.0 (2026-12-21)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#built-in-detection-model">Built-in detection model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#masking">Masking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#packages">Packages</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../news.html#tokenhub-0-2-0-2026-12-20">TokenHub 0.2.0 (2026-12-20)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../news.html#tokenhub-server">TokenHub Server</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../news.html#setup-and-console">Setup and console</a></li>
@@ -716,15 +728,43 @@ manager starts it again.</p></td>
 <td><p>admin</p></td>
 <td><p>Mask a sample <code class="docutils literal notranslate"><span class="pre">text</span></code> and return the masked text and the detections. Nothing is stored.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/audit</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/models/builtin</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>The built-in detection model: state, settings, installed and unusable packs, the ONNX
+Runtime library, the label actions of the model line in use, statistics since start and
+detection counts.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/api/models/builtin</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>Set any of <code class="docutils literal notranslate"><span class="pre">enabled</span></code>, <code class="docutils literal notranslate"><span class="pre">active</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;id&#64;version&quot;</span></code>; <code class="docutils literal notranslate"><span class="pre">null</span></code> selects the newest pack),
+<code class="docutils literal notranslate"><span class="pre">budget_ms</span></code> (100 to 60,000) and <code class="docutils literal notranslate"><span class="pre">threads</span></code> (1 to 64; <code class="docutils literal notranslate"><span class="pre">null</span></code> for automatic), and label
+actions: <code class="docutils literal notranslate"><span class="pre">actions</span></code> (label to <code class="docutils literal notranslate"><span class="pre">mask</span></code>, <code class="docutils literal notranslate"><span class="pre">record</span></code> or <code class="docutils literal notranslate"><span class="pre">off</span></code>) with <code class="docutils literal notranslate"><span class="pre">actions_for</span></code>, the
+model identifier they apply to.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/models/builtin/import</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>Install a model pack sent as the request body (<code class="docutils literal notranslate"><span class="pre">application/octet-stream</span></code>, at most
+4 GiB). Returns <code class="docutils literal notranslate"><span class="pre">imported</span></code> (<code class="docutils literal notranslate"><span class="pre">id&#64;version</span></code>); HTTP 400 with the reason when the pack is
+rejected.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">/api/models/builtin/{id}/{version}</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>Delete an imported pack that is not selected or in use.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/models/builtin/test</span></code></p></td>
+<td><p>admin</p></td>
+<td><p>Examine <code class="docutils literal notranslate"><span class="pre">text</span></code> (up to 20,000 characters; a built-in sample when absent) with the running
+model and return the spans, their actions and the masked text. Nothing is stored.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/audit</span></code></p></td>
 <td><p>admin</p></td>
 <td><p>The latest 200 audit log entries.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/device/{code}</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/device/{code}</span></code></p></td>
 <td><p>any</p></td>
 <td><p>The client name and status of a device sign-in code.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/device/{code}</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/device/{code}</span></code></p></td>
 <td><p>any</p></td>
 <td><p>Approve or decline a device sign-in for the signed-in user: <code class="docutils literal notranslate"><span class="pre">{&quot;approve&quot;:</span> <span class="pre">true}</span></code>.</p></td>
 </tr>

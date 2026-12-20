@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TokenHub Server on Linux &mdash; TokenHub 0.2.0 documentation</title>
+  <title>TokenHub Server on Linux &mdash; TokenHub 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/tokenhub.css?v=71ee1f44" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/anet-smiley-dark.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=1be0d999"></script>
+      <script src="../_static/documentation_options.js?v=0926e583"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -238,6 +238,11 @@
 <li class="toctree-l3"><a class="reference internal" href="../admin/security.html#policy">Policy</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/security.html#built-in-detection-model">Built-in detection model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin/security.html#label-actions">Label actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin/security.html#model-packs">Model packs</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../admin/security.html#detection-model-endpoint">Detection model endpoint</a></li>
 </ul>
 </li>
@@ -368,6 +373,7 @@
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#location">Location</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#top-level-keys">Top-level keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#postgres"><code class="docutils literal notranslate"><span class="pre">[postgres]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#models"><code class="docutils literal notranslate"><span class="pre">[models]</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#admin"><code class="docutils literal notranslate"><span class="pre">[admin]</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#settings-imported-on-first-start">Settings imported on first start</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="configuration.html#channels-in-the-file">Channels in the file</a></li>
@@ -445,6 +451,12 @@
 <p class="caption" role="heading"><span class="caption-text">Release notes and licence</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../news.html">Release notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../news.html#tokenhub-0-3-0-2026-12-21">TokenHub 0.3.0 (2026-12-21)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#built-in-detection-model">Built-in detection model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#masking">Masking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#packages">Packages</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../news.html#tokenhub-0-2-0-2026-12-20">TokenHub 0.2.0 (2026-12-20)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../news.html#tokenhub-server">TokenHub Server</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../news.html#setup-and-console">Setup and console</a></li>
@@ -518,14 +530,14 @@ when it is missing.</p></li>
 <a class="reference internal" href="../intro/installation.html"><span class="doc">Installation guide</span></a>.</p>
 <section id="debian-and-ubuntu">
 <h3>Debian and Ubuntu<a class="headerlink" href="#debian-and-ubuntu" title="Link to this heading"></a></h3>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>./tokenhub-server_0.2.0_amd64.deb
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>./tokenhub-server_0.3.0_amd64.deb
 </pre></div>
 </div>
 </section>
 <section id="other-distributions">
 <h3>Other distributions<a class="headerlink" href="#other-distributions" title="Link to this heading"></a></h3>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>tar<span class="w"> </span>xzf<span class="w"> </span>tokenhub-server-0.2.0-linux-x86_64.tar.gz
-<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>tokenhub-server-0.2.0-linux-x86_64
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>tar<span class="w"> </span>xzf<span class="w"> </span>tokenhub-server-0.3.0-linux-x86_64.tar.gz
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>tokenhub-server-0.3.0-linux-x86_64
 <span class="gp">$ </span>sudo<span class="w"> </span>./install.sh
 </pre></div>
 </div>
@@ -536,7 +548,8 @@ when it is missing.</p></li>
 <p>Both forms install the same files and service:</p>
 <ul class="simple">
 <li><p>the system account and group <code class="docutils literal notranslate"><span class="pre">tokenhub</span></code>, without a login shell;</p></li>
-<li><p>the programs in <code class="docutils literal notranslate"><span class="pre">/opt/tokenhub</span></code>: <code class="docutils literal notranslate"><span class="pre">bin/tokenhubd</span></code> and the PostgreSQL programs in <code class="docutils literal notranslate"><span class="pre">pgsql</span></code>;</p></li>
+<li><p>the programs in <code class="docutils literal notranslate"><span class="pre">/opt/tokenhub</span></code>: <code class="docutils literal notranslate"><span class="pre">bin/tokenhubd</span></code>, the PostgreSQL programs in <code class="docutils literal notranslate"><span class="pre">pgsql</span></code>, the
+ONNX Runtime library in <code class="docutils literal notranslate"><span class="pre">lib</span></code> and the built-in detection model in <code class="docutils literal notranslate"><span class="pre">models</span></code>;</p></li>
 <li><p>a link to <code class="docutils literal notranslate"><span class="pre">tokenhubd</span></code> in <code class="docutils literal notranslate"><span class="pre">/usr/bin</span></code> (Debian package) or <code class="docutils literal notranslate"><span class="pre">/usr/local/bin</span></code> (archive);</p></li>
 <li><p>the configuration file <code class="docutils literal notranslate"><span class="pre">/etc/tokenhub/tokenhub.toml</span></code>, owned by <code class="docutils literal notranslate"><span class="pre">root:tokenhub</span></code> with mode
 0640. An existing file is never replaced;</p></li>
@@ -608,37 +621,41 @@ employees. It does not change the firewall itself. Run the command that applies:
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Programs</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/opt/tokenhub/bin/tokenhubd</span></code> and the PostgreSQL programs in <code class="docutils literal notranslate"><span class="pre">/opt/tokenhub/pgsql</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/opt/tokenhub/bin/tokenhubd</span></code>, the PostgreSQL programs in <code class="docutils literal notranslate"><span class="pre">/opt/tokenhub/pgsql</span></code> and the
+ONNX Runtime library in <code class="docutils literal notranslate"><span class="pre">/opt/tokenhub/lib</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>systemd unit</p></td>
+<tr class="row-odd"><td><p>Shipped models</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/opt/tokenhub/models</span></code>; imported models in <code class="docutils literal notranslate"><span class="pre">/var/lib/tokenhub/models</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>systemd unit</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tokenhub.service</span></code> in <code class="docutils literal notranslate"><span class="pre">/lib/systemd/system</span></code> (Debian package) or
 <code class="docutils literal notranslate"><span class="pre">/etc/systemd/system</span></code> (archive)</p></td>
 </tr>
-<tr class="row-even"><td><p>Service account</p></td>
+<tr class="row-odd"><td><p>Service account</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tokenhub</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Configuration file</p></td>
+<tr class="row-even"><td><p>Configuration file</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/etc/tokenhub/tokenhub.toml</span></code>; see <a class="reference internal" href="configuration.html"><span class="doc">Configuration reference</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>Data directory</p></td>
+<tr class="row-odd"><td><p>Data directory</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/var/lib/tokenhub</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Database</p></td>
+<tr class="row-even"><td><p>Database</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">pgdata</span></code> in the data directory; PostgreSQL listens only on a Unix socket in <code class="docutils literal notranslate"><span class="pre">run</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Daily backups</p></td>
+<tr class="row-odd"><td><p>Daily backups</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">backups</span></code> in the data directory; see <a class="reference internal" href="backups.html"><span class="doc">Backups and restoration</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Certificates</p></td>
+<tr class="row-even"><td><p>Certificates</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tls</span></code> in the data directory</p></td>
 </tr>
-<tr class="row-even"><td><p>Credential key</p></td>
+<tr class="row-odd"><td><p>Credential key</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">secret.key</span></code> in the data directory</p></td>
 </tr>
-<tr class="row-odd"><td><p>Service log</p></td>
+<tr class="row-even"><td><p>Service log</p></td>
 <td><p>The systemd journal: <code class="docutils literal notranslate"><span class="pre">journalctl</span> <span class="pre">-u</span> <span class="pre">tokenhub</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Database log</p></td>
+<tr class="row-odd"><td><p>Database log</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/var/lib/tokenhub/logs/postgresql.log</span></code></p></td>
 </tr>
 </tbody>

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Release notes &mdash; TokenHub 0.2.0 documentation</title>
+  <title>Release notes &mdash; TokenHub 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/tokenhub.css?v=71ee1f44" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="_static/anet-smiley-dark.svg"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=1be0d999"></script>
+      <script src="_static/documentation_options.js?v=0926e583"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -238,6 +238,11 @@
 <li class="toctree-l3"><a class="reference internal" href="admin/security.html#policy">Policy</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="admin/security.html#built-in-detection-model">Built-in detection model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="admin/security.html#label-actions">Label actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="admin/security.html#model-packs">Model packs</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="admin/security.html#detection-model-endpoint">Detection model endpoint</a></li>
 </ul>
 </li>
@@ -368,6 +373,7 @@
 <li class="toctree-l2"><a class="reference internal" href="deploy/configuration.html#location">Location</a></li>
 <li class="toctree-l2"><a class="reference internal" href="deploy/configuration.html#top-level-keys">Top-level keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="deploy/configuration.html#postgres"><code class="docutils literal notranslate"><span class="pre">[postgres]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="deploy/configuration.html#models"><code class="docutils literal notranslate"><span class="pre">[models]</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="deploy/configuration.html#admin"><code class="docutils literal notranslate"><span class="pre">[admin]</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="deploy/configuration.html#settings-imported-on-first-start">Settings imported on first start</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="deploy/configuration.html#channels-in-the-file">Channels in the file</a></li>
@@ -445,6 +451,12 @@
 <p class="caption" role="heading"><span class="caption-text">Release notes and licence</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Release notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#tokenhub-0-3-0-2026-12-21">TokenHub 0.3.0 (2026-12-21)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#built-in-detection-model">Built-in detection model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#masking">Masking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#packages">Packages</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#tokenhub-0-2-0-2026-12-20">TokenHub 0.2.0 (2026-12-20)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#tokenhub-server">TokenHub Server</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#setup-and-console">Setup and console</a></li>
@@ -498,6 +510,57 @@
              
   <section id="release-notes">
 <span id="news"></span><h1>Release notes<a class="headerlink" href="#release-notes" title="Link to this heading"></a></h1>
+<section id="tokenhub-0-3-0-2026-12-21">
+<h2>TokenHub 0.3.0 (2026-12-21)<a class="headerlink" href="#tokenhub-0-3-0-2026-12-21" title="Link to this heading"></a></h2>
+<p>A built-in privacy detection model. TokenHub Server now recognises personal and financial values in
+Chinese and English text with a model that runs inside the gateway, on the server’s processor,
+alongside the built-in recognisers, the dictionary and the optional detection model endpoint.</p>
+<section id="built-in-detection-model">
+<h3>Built-in detection model<a class="headerlink" href="#built-in-detection-model" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>The privacy detection model <code class="docutils literal notranslate"><span class="pre">privacy-zh-en</span></code> (version 2026.12.15) is shipped with TokenHub
+Server on macOS, Windows and Linux and used by default. It recognises names, addresses, phone
+numbers, email addresses, account and card numbers, credentials, payment accounts and
+credentials, transaction references and counterparties. No graphics card and no network access
+are needed. See <a class="reference internal" href="admin/security.html"><span class="doc">Security checks and detection</span></a>.</p></li>
+<li><p><strong>Detections</strong>, <strong>Built-in detection model</strong>: state, model in use, time budget, inference
+threads, statistics, and a test box that shows the values found and the masked sample.</p></li>
+<li><p>An action for every label of the model: <strong>Mask</strong>, <strong>Record only</strong> or <strong>Off</strong>. Recorded values are
+listed under <strong>Detections</strong> with the note <strong>Recorded only, not masked</strong>; the text is sent
+unchanged. Amounts, dates and other figures are off by default.</p></li>
+<li><p>A time budget per request, 3 seconds by default. Short messages are examined before long
+documents, and text that recurs in later turns, such as a long system prompt, is not examined
+again. A text the model has not finished in time is masked with the other sources and the
+request is flagged <strong>Detector unavailable</strong>; the result is used from the next turn of the
+conversation.</p></li>
+<li><p>Signed model packs (<code class="docutils literal notranslate"><span class="pre">.thmodel</span></code>). Newer models are installed in the console (<strong>Import a model
+pack</strong>) or with <code class="docutils literal notranslate"><span class="pre">tokenhubd</span> <span class="pre">models</span> <span class="pre">import</span></code>, without updating the server, and take effect
+without a restart. Packs signed by Agent Network Research are accepted; organisations can add
+their own signing keys in <code class="docutils literal notranslate"><span class="pre">[models]</span> <span class="pre">trusted_keys</span></code>. See <a class="reference internal" href="deploy/configuration.html"><span class="doc">Configuration reference</span></a> and
+<a class="reference internal" href="reference/cli.html"><span class="doc">CLI reference</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tokenhubd</span> <span class="pre">models</span> <span class="pre">list</span></code>, <code class="docutils literal notranslate"><span class="pre">tokenhubd</span> <span class="pre">models</span> <span class="pre">verify</span></code> and <code class="docutils literal notranslate"><span class="pre">tokenhubd</span> <span class="pre">models</span> <span class="pre">import</span></code>.</p></li>
+<li><p>New console API endpoints under <code class="docutils literal notranslate"><span class="pre">/api/models/builtin</span></code>; see <a class="reference internal" href="reference/console-api.html"><span class="doc">Console API summary</span></a>.</p></li>
+</ul>
+</section>
+<section id="masking">
+<h3>Masking<a class="headerlink" href="#masking" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>New masking category <strong>Address</strong>. Addresses are replaced by fictitious addresses with the same
+level of detail (a city, a street address, a building and floor). The detection model endpoint
+label <code class="docutils literal notranslate"><span class="pre">ADDRESS</span></code> now maps to this category.</p></li>
+</ul>
+</section>
+<section id="packages">
+<h3>Packages<a class="headerlink" href="#packages" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>TokenHub Server packages include ONNX Runtime 1.23.2 and the model, and need about 1 GB of
+additional memory when the model is in use. The Windows package includes the Visual C++ runtime
+libraries that ONNX Runtime needs.</p></li>
+<li><p>The model pack is also published as a separate release asset for servers that are updated by
+importing the pack.</p></li>
+</ul>
+</section>
+</section>
 <section id="tokenhub-0-2-0-2026-12-20">
 <h2>TokenHub 0.2.0 (2026-12-20)<a class="headerlink" href="#tokenhub-0-2-0-2026-12-20" title="Link to this heading"></a></h2>
 <p>TokenHub Server: the gateway as an installable server for macOS, Windows and Linux, configured

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Security checks and detection &mdash; TokenHub 0.2.0 documentation</title>
+  <title>Security checks and detection &mdash; TokenHub 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/tokenhub.css?v=71ee1f44" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/anet-smiley-dark.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=1be0d999"></script>
+      <script src="../_static/documentation_options.js?v=0926e583"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -238,6 +238,11 @@
 <li class="toctree-l3"><a class="reference internal" href="#policy">Policy</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#built-in-detection-model">Built-in detection model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#label-actions">Label actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#model-packs">Model packs</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#detection-model-endpoint">Detection model endpoint</a></li>
 </ul>
 </li>
@@ -368,6 +373,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#location">Location</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#top-level-keys">Top-level keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#postgres"><code class="docutils literal notranslate"><span class="pre">[postgres]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#models"><code class="docutils literal notranslate"><span class="pre">[models]</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#admin"><code class="docutils literal notranslate"><span class="pre">[admin]</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../deploy/configuration.html#settings-imported-on-first-start">Settings imported on first start</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../deploy/configuration.html#channels-in-the-file">Channels in the file</a></li>
@@ -445,6 +451,12 @@
 <p class="caption" role="heading"><span class="caption-text">Release notes and licence</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../news.html">Release notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../news.html#tokenhub-0-3-0-2026-12-21">TokenHub 0.3.0 (2026-12-21)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#built-in-detection-model">Built-in detection model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#masking">Masking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#packages">Packages</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../news.html#tokenhub-0-2-0-2026-12-20">TokenHub 0.2.0 (2026-12-20)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../news.html#tokenhub-server">TokenHub Server</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../news.html#setup-and-console">Setup and console</a></li>
@@ -603,13 +615,81 @@ expect. A practical introduction is to keep blocking off for one or two weeks, r
 findings with the teams concerned, and then turn it on.</p>
 </section>
 </section>
+<section id="built-in-detection-model">
+<h2>Built-in detection model<a class="headerlink" href="#built-in-detection-model" title="Link to this heading"></a></h2>
+<p>TokenHub Server includes a privacy detection model that runs inside the gateway, on the server’s
+processor, without a network connection and without a graphics card. It recognises personal and
+financial values in Chinese and English text that rules alone do not find reliably, such as names
+in free text, postal addresses, account and card numbers written in unusual forms, payment
+credentials, transaction references and counterparties. It works alongside the built-in
+recognisers, the dictionary and, if configured, the detection model endpoint; a value found by
+any of them is masked.</p>
+<p>The model is managed under <strong>Detections</strong>, <strong>Built-in detection model</strong>.</p>
+<dl class="simple">
+<dt>Use the built-in model for masking</dt><dd><p>On by default. When off, the model is not loaded and masking uses the other sources only.</p>
+</dd>
+<dt>Model</dt><dd><p>The model pack in use. By default the gateway uses the newest installed pack; selecting a pack
+keeps that pack in use when newer ones are installed.</p>
+</dd>
+<dt>Time budget</dt><dd><p>In milliseconds, 100 to 60,000; 3,000 by default. The time a request waits for the model. A
+text the model has not finished within the budget is masked with the other sources, and the
+request is recorded with the flag <strong>Detector unavailable</strong>. The model still completes the text,
+and its result is used for the following turns of the conversation, which repeat the text.</p>
+</dd>
+<dt>Inference threads</dt><dd><p>The processor threads the model uses, 1 to 64. Empty selects half of the processor’s cores, at
+most 16.</p>
+</dd>
+</dl>
+<p><strong>Test the running model</strong> examines the sample text in the form, or a built-in sample, and shows
+the values found, their labels, scores and actions, and the sample as it would be sent to the
+model provider. Nothing is recorded.</p>
+<section id="label-actions">
+<h3>Label actions<a class="headerlink" href="#label-actions" title="Link to this heading"></a></h3>
+<p>Each label of the model has an action:</p>
+<dl class="simple">
+<dt>Mask</dt><dd><p>The value is replaced by a surrogate before the request leaves TokenHub and restored in the
+answer, like any other detection.</p>
+</dd>
+<dt>Record only</dt><dd><p>The text is sent unchanged. The value is listed under <strong>Detections</strong> with the label and the
+note <strong>Recorded only, not masked</strong>, so administrators can see where such values occur before
+deciding to mask them.</p>
+</dd>
+<dt>Off</dt><dd><p>The label is ignored.</p>
+</dd>
+</dl>
+<p>By default, personal identifiers, contact details, addresses, account numbers, credentials,
+transaction references and counterparties are masked. Amounts, balances, dates, rates and other
+figures are off: replacing them would change the results of the calculations employees ask the
+model for. Actions are kept per model and stay in force when a newer version of the same model is
+installed.</p>
+</section>
+<section id="model-packs">
+<h3>Model packs<a class="headerlink" href="#model-packs" title="Link to this heading"></a></h3>
+<p>A model is distributed as a model pack, a file with the extension <code class="docutils literal notranslate"><span class="pre">.thmodel</span></code>. Packs are signed:
+the gateway installs only packs signed by Agent Network Research, or by a key listed in the
+configuration file (see <a class="reference internal" href="../deploy/configuration.html"><span class="doc">Configuration reference</span></a>), and checks the signature and every file
+again before it loads a model. A pack that fails these checks is listed with the reason and is not
+used.</p>
+<p>The packs shipped with TokenHub Server are installed with it and are updated with it. A newer
+model can be installed without updating the server: <strong>Import a model pack</strong> uploads the file, and
+<code class="docutils literal notranslate"><span class="pre">tokenhubd</span> <span class="pre">models</span> <span class="pre">import</span></code> installs it from the command line (see <a class="reference internal" href="../reference/cli.html"><span class="doc">CLI reference</span></a>).
+Imported packs that are not in use can be deleted. The model in use changes without a restart;
+requests continue with the previous model until the new one has loaded.</p>
+<p>The model needs about 1 GB of memory in addition to the gateway. On a current server processor, a
+message of a few hundred characters is examined in a fraction of a second; long documents take
+longer and are covered by the time budget. Short messages are examined before long documents, so
+that a long document does not delay other employees’ requests, and text that recurs in later
+turns of a conversation is not examined again.</p>
+</section>
+</section>
 <section id="detection-model-endpoint">
 <h2>Detection model endpoint<a class="headerlink" href="#detection-model-endpoint" title="Link to this heading"></a></h2>
 <p>Masking finds personal data, credentials and registered terms with the rules and dictionaries
 built into the gateway. An organisation that operates its own entity recognition model, for
 example one trained on its customer and project names, can add it under <strong>Detections</strong>,
 <strong>Detection model endpoint</strong>. The gateway then asks the model for every request and masks what it
-finds in addition to what the rules and dictionaries find.</p>
+finds in addition to what the rules, the dictionaries and the built-in model find. The endpoint and
+the built-in model are asked at the same time.</p>
 <p>The endpoint must accept this request:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>POST &lt;endpoint address&gt;
 Authorization: Bearer &lt;access key&gt;
@@ -623,9 +703,9 @@ Content-Type: application/json
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">end</span></code> count Unicode characters (code points) of <code class="docutils literal notranslate"><span class="pre">text</span></code>, <code class="docutils literal notranslate"><span class="pre">end</span></code> exclusive. The
-labels <code class="docutils literal notranslate"><span class="pre">PERSON</span></code>, <code class="docutils literal notranslate"><span class="pre">PHONE</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL</span></code>, <code class="docutils literal notranslate"><span class="pre">ID_CARD</span></code>, <code class="docutils literal notranslate"><span class="pre">BANK_CARD</span></code>, <code class="docutils literal notranslate"><span class="pre">ORGANIZATION</span></code>,
-<code class="docutils literal notranslate"><span class="pre">CREDIT_CODE</span></code>, <code class="docutils literal notranslate"><span class="pre">SECRET</span></code> and <code class="docutils literal notranslate"><span class="pre">PASSWORD</span></code> map to the masking categories of the same name; any
-other label is masked as <strong>Custom</strong>. The <code class="docutils literal notranslate"><span class="pre">Authorization</span></code> header is sent only when an access key
+labels <code class="docutils literal notranslate"><span class="pre">PERSON</span></code>, <code class="docutils literal notranslate"><span class="pre">PHONE</span></code>, <code class="docutils literal notranslate"><span class="pre">EMAIL</span></code>, <code class="docutils literal notranslate"><span class="pre">ID_CARD</span></code>, <code class="docutils literal notranslate"><span class="pre">BANK_CARD</span></code>, <code class="docutils literal notranslate"><span class="pre">ADDRESS</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ORGANIZATION</span></code>, <code class="docutils literal notranslate"><span class="pre">CREDIT_CODE</span></code>, <code class="docutils literal notranslate"><span class="pre">SECRET</span></code> and <code class="docutils literal notranslate"><span class="pre">PASSWORD</span></code> map to the masking categories of the
+same name; any other label is masked as <strong>Custom</strong>. The <code class="docutils literal notranslate"><span class="pre">Authorization</span></code> header is sent only when an access key
 is set.</p>
 <dl class="simple">
 <dt>Endpoint address</dt><dd><p>The URL the gateway sends the request to, <code class="docutils literal notranslate"><span class="pre">https://</span></code> or <code class="docutils literal notranslate"><span class="pre">http://</span></code>.</p>

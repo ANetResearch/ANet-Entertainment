@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TokenHub Server on macOS &mdash; TokenHub 0.2.0 documentation</title>
+  <title>TokenHub Server on macOS &mdash; TokenHub 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/tokenhub.css?v=71ee1f44" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/anet-smiley-dark.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=1be0d999"></script>
+      <script src="../_static/documentation_options.js?v=0926e583"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -238,6 +238,11 @@
 <li class="toctree-l3"><a class="reference internal" href="../admin/security.html#policy">Policy</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../admin/security.html#built-in-detection-model">Built-in detection model</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin/security.html#label-actions">Label actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin/security.html#model-packs">Model packs</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../admin/security.html#detection-model-endpoint">Detection model endpoint</a></li>
 </ul>
 </li>
@@ -368,6 +373,7 @@
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#location">Location</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#top-level-keys">Top-level keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#postgres"><code class="docutils literal notranslate"><span class="pre">[postgres]</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#models"><code class="docutils literal notranslate"><span class="pre">[models]</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#admin"><code class="docutils literal notranslate"><span class="pre">[admin]</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="configuration.html#settings-imported-on-first-start">Settings imported on first start</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="configuration.html#channels-in-the-file">Channels in the file</a></li>
@@ -445,6 +451,12 @@
 <p class="caption" role="heading"><span class="caption-text">Release notes and licence</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../news.html">Release notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../news.html#tokenhub-0-3-0-2026-12-21">TokenHub 0.3.0 (2026-12-21)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#built-in-detection-model">Built-in detection model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#masking">Masking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../news.html#packages">Packages</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../news.html#tokenhub-0-2-0-2026-12-20">TokenHub 0.2.0 (2026-12-20)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../news.html#tokenhub-server">TokenHub Server</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../news.html#setup-and-console">Setup and console</a></li>
@@ -513,7 +525,7 @@ it starts when the Mac starts, before anyone signs in, and runs with its own dat
 <section id="installing">
 <h2>Installing<a class="headerlink" href="#installing" title="Link to this heading"></a></h2>
 <ol class="arabic simple">
-<li><p>Download <code class="docutils literal notranslate"><span class="pre">TokenHub-Server-0.2.0-macos-arm64.dmg</span></code> and verify its checksum; see
+<li><p>Download <code class="docutils literal notranslate"><span class="pre">TokenHub-Server-0.3.0-macos-arm64.dmg</span></code> and verify its checksum; see
 <a class="reference internal" href="../intro/installation.html"><span class="doc">Installation guide</span></a>. The disk image is signed with a Developer ID and notarized by
 Apple.</p></li>
 <li><p>Open the disk image and drag <strong>TokenHub Server</strong> to the <strong>Applications</strong> folder.</p></li>
@@ -588,38 +600,43 @@ the service next starts; choose <strong>Restart service</strong> in the same sec
 <tbody>
 <tr class="row-even"><td><p>Application</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/Applications/TokenHub</span> <span class="pre">Server.app</span></code>; the gateway is <code class="docutils literal notranslate"><span class="pre">Contents/MacOS/tokenhubd</span></code>, the
-PostgreSQL programs are in <code class="docutils literal notranslate"><span class="pre">Contents/Resources/pgsql</span></code></p></td>
+PostgreSQL programs are in <code class="docutils literal notranslate"><span class="pre">Contents/Resources/pgsql</span></code>, the ONNX Runtime library in
+<code class="docutils literal notranslate"><span class="pre">Contents/Resources/onnxruntime</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Launch daemon</p></td>
+<tr class="row-odd"><td><p>Shipped models</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Contents/Resources/models</span></code> in the application; imported models in <code class="docutils literal notranslate"><span class="pre">models</span></code> under the
+data directory</p></td>
+</tr>
+<tr class="row-even"><td><p>Launch daemon</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">com.anetresearch.tokenhub.server</span></code>, registered by TokenHub Server</p></td>
 </tr>
-<tr class="row-even"><td><p>Service account</p></td>
+<tr class="row-odd"><td><p>Service account</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">_tokenhub</span></code> (hidden)</p></td>
 </tr>
-<tr class="row-odd"><td><p>Data directory</p></td>
+<tr class="row-even"><td><p>Data directory</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/Library/Application</span> <span class="pre">Support/TokenHub</span></code>, owned by <code class="docutils literal notranslate"><span class="pre">_tokenhub</span></code> and readable by the
 <code class="docutils literal notranslate"><span class="pre">admin</span></code> group</p></td>
 </tr>
-<tr class="row-even"><td><p>Configuration file</p></td>
+<tr class="row-odd"><td><p>Configuration file</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/Library/Application</span> <span class="pre">Support/TokenHub/tokenhub.toml</span></code>; see <a class="reference internal" href="configuration.html"><span class="doc">Configuration reference</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Database</p></td>
+<tr class="row-even"><td><p>Database</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">pgdata</span></code> in the data directory; PostgreSQL listens only on a Unix socket in <code class="docutils literal notranslate"><span class="pre">run</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Daily backups</p></td>
+<tr class="row-odd"><td><p>Daily backups</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">backups</span></code> in the data directory; see <a class="reference internal" href="backups.html"><span class="doc">Backups and restoration</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Certificates</p></td>
+<tr class="row-even"><td><p>Certificates</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tls</span></code> in the data directory</p></td>
 </tr>
-<tr class="row-even"><td><p>Credential key</p></td>
+<tr class="row-odd"><td><p>Credential key</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">secret.key</span></code> in the data directory</p></td>
 </tr>
-<tr class="row-odd"><td><p>Service log</p></td>
+<tr class="row-even"><td><p>Service log</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/Library/Logs/TokenHub</span> <span class="pre">Server.log</span></code>; <strong>Open logs</strong> in TokenHub Server opens it in the
 Console application</p></td>
 </tr>
-<tr class="row-even"><td><p>Database log</p></td>
+<tr class="row-odd"><td><p>Database log</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">logs/postgresql.log</span></code> in the data directory</p></td>
 </tr>
 </tbody>
